@@ -9,6 +9,13 @@ import type { ViewerStrings } from "@/lib/aura/viewer-dictionary";
 export type HoverSource = "stage" | "list" | "legend";
 
 /**
+ * Mobile chrome that covers the stage reports where it ends, so the building fits in the
+ * free area at any font size. px is measured from that edge of the viewport: "top" = the
+ * element's bottom y, "bottom" = innerHeight − its top y, "right" = innerWidth − its left x.
+ */
+export type InsetEdge = "top" | "bottom" | "right";
+
+/**
  * Everything a viewer component needs. Provided by <ViewerProvider>; read with useViewer().
  * URL-backed: sideId, selectedId, view, filters (see src/lib/aura/viewer-state.ts).
  */
@@ -49,6 +56,18 @@ export type ViewerContextValue = {
   /** Units passing the filters. */
   matchCount: number;
   activeFilterCount: number;
+
+  /* ── mobile: floor sheet, zoom, chrome insets ── */
+  /** Floor whose sheet is open (mobile floor buttons, URL `nivo`), or null. */
+  floorSheet: number | null;
+  /** Open a floor's sheet (history entry: back closes it), or close it with null. */
+  openFloor: (floor: number | null) => void;
+  /** The stage is zoomed in (pinch / double-tap); one finger pans instead of turning. */
+  zoomed: boolean;
+  /** Animate back to the whole facade. */
+  resetZoom: () => void;
+  /** See InsetEdge. Pass null when the element is gone or closed. */
+  reportInset: (key: string, edge: InsetEdge, px: number | null) => void;
 
   /* ── layout ── */
   view: ViewMode;

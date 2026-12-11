@@ -1,6 +1,7 @@
 /**
  * Viewer state that lives in the URL, shared by /stanovi and /en/apartments:
- *   ?strana=jug&stan=A1-500&prikaz=lista&sobe=2,3&sprat=1-5&m2=40-80&slobodni=1
+ *   ?strana=jug&stan=A1-500&prikaz=lista&sobe=2,3&sprat=1-5&m2=40-80&slobodni=1&nivo=3
+ * (`nivo` = the floor sheet opened from the mobile floor buttons; `sprat` is the filter range.)
  * Same keys in both locales so a shared link survives a language switch.
  */
 import {
@@ -29,6 +30,8 @@ export type Filters = {
 export type UrlState = {
   side: SideId | null;
   unitId: string | null;
+  /** Floor whose sheet is open (mobile floor buttons), or null. */
+  floorSheet: number | null;
   view: ViewMode;
   filters: Filters;
 };
@@ -48,6 +51,7 @@ export const PARAM = {
   floor: "sprat",
   area: "m2",
   available: "slobodni",
+  floorSheet: "nivo",
 } as const;
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
@@ -68,9 +72,13 @@ export function parseUrlState(params: URLSearchParams): UrlState {
     .split(",")
     .map(Number)
     .filter((n) => (ROOM_COUNTS as readonly number[]).includes(n));
+  const nivo = params.get(PARAM.floorSheet);
+  const floorSheet = nivo !== null && nivo !== "" ? Number(nivo) : NaN;
   return {
     side: isSideId(side) ? side : null,
     unitId: unit && unitsById.has(unit) ? unit : null,
+    floorSheet:
+      Number.isInteger(floorSheet) && floorSheet >= FLOOR_RANGE.min && floorSheet <= FLOOR_RANGE.max ? floorSheet : null,
     view: params.get(PARAM.view) === "lista" ? "lista" : "zgrada",
     filters: {
       rooms: [...new Set(rooms)].sort(),
@@ -89,6 +97,7 @@ export function writeUrlState(base: URLSearchParams, s: UrlState): URLSearchPara
   const d = DEFAULT_FILTERS;
   set(PARAM.side, s.side && s.side !== SIDE_IDS[0] ? s.side : null);
   set(PARAM.unit, s.unitId);
+  set(PARAM.floorSheet, s.floorSheet === null ? null : String(s.floorSheet));
   set(PARAM.view, s.view === "lista" ? "lista" : null);
   set(PARAM.rooms, f.rooms.length ? f.rooms.join(",") : null);
   set(PARAM.floor, f.floor[0] !== d.floor[0] || f.floor[1] !== d.floor[1] ? `${f.floor[0]}-${f.floor[1]}` : null);

@@ -82,7 +82,7 @@ Sold units stay visible and clickable, but de-emphasised. Filtered-out units dro
 - Spacing: 4px base — 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64.
 - Radius: controls 10px (`--aura-radius-control`), panels and sheets 16px
   (`--aura-radius-panel`), chips pill. One radius per nesting level.
-- Controls 36–40px tall, 44px hit target on touch.
+- Controls 36–40px tall on desktop; on the mobile viewer every target is ≥ 48px (see below).
 - Layers (viewer): stage 0 · hotspots 10 · stage chrome 20 · list / filters 30 · unit sheet 40 ·
   header 50. Site-wide: WhatsApp 40 · site header 50 · drawer scrim 60 / drawer 70 ·
   enquiry scrim 80 / sheet 90.
@@ -92,11 +92,53 @@ Sold units stay visible and clickable, but de-emphasised. Filtered-out units dro
   so polygons can never drift. Desktop: cover, but the side's `focus` box is never cropped
   (falls back to fit + blurred ambient of the same still). Panels open → the frame re-centres
   in the free area and keeps the selected unit visible (transform only).
-- Narrow screens: zoom so a typical unit is ≥ 44px tall (from the median hotspot height), drag
-  pans along the facade, overscroll past the edge turns the building (orbit scrub).
+- Narrow screens (< 1024px): see **Mobile viewer** below. One gesture, one meaning: a
+  horizontal swipe always turns the building; the facade is never panned at default zoom.
 - Side change: orbit frames when the segment is ≥ 85% decoded, else crossfade + parallax;
   wrapping an open orbit always crossfades. One step per wheel gesture; arrows / ←→ queue to
   the latest target. Hover cards are desktop-only; touch selects straight into the sheet.
+
+## Mobile viewer (< 1024px; portrait and phone landscape)
+For buyers aged 40–65 who are often not tech-savvy: obvious, forgiving, readable, one-handed.
+Audit and evidence: `docs/research/auravozdovac/mobile-viewer-audit.md`.
+
+- **Targets:** every control ≥ 48×48px with ≥ 8px between targets. Buttons carry words, not
+  only icons (icon + text; icon-only is allowed only for the WhatsApp brand mark with a label).
+- **Type (touch steps):** `text-aura-label` 15px (smallest meaningful text, captions),
+  `text-aura-md` 16px body, `text-aura-body` 17px primary labels and rows,
+  `text-aura-lead` 18px control labels that must read at a glance. Nothing important under
+  15px; `ink-faint` never carries meaning (use `ink-muted`, 7:1). Layout survives 130–150% font
+  scaling: no fixed heights around text; chrome reports its size (`useReportInset`) and the
+  stage fits into what is left.
+- **Gestures:** one gesture = one meaning.
+  - Horizontal swipe on the stage = turn the building: the orbit frames follow the finger,
+    commit past 30% or on a fling, otherwise snap back. Wrapping (Dvorište → Ulica) crossfades.
+  - Each side is fitted to its own width (whole facade visible, no sideways pan) and the zoom
+    is blended during the turn, so the wide street side zooms out and the narrow side zooms in.
+  - Pinch or double-tap zooms (up to 3×). Only while zoomed does one finger pan; turning is
+    off; "Vrati ceo prikaz" (text button) resets. Side buttons reset the zoom, then turn.
+  - Tap = select the nearest unit (inside the polygon, else the closest within 28 CSS px; the
+    floor that is open wins ties). Mouse keeps exact polygon clicks.
+  - Every drag has a button alternative (WCAG 2.5.7): side buttons, floor buttons, list view.
+- **Layout:** compact legend always visible at the top (room colour + word, status pattern +
+  word); elevator-style floor buttons on the right (P at the bottom, the top floor on top);
+  bottom: three named side buttons (Ulica · Bočna fasada · Dvorište, direction underneath) and
+  a large Zgrada / Lista switch. The compass is desktop-only.
+- **Sheets** (`viewer/MobileSheet.tsx`): bottom sheet with a drag handle that says what it
+  does ("Prikaži više / manje") and a text "Zatvori"; peek about half the screen, full 92dvh;
+  the system back gesture closes it (history entry); phone landscape docks it on the right.
+  Floor sheet = big rows (room swatch + id 17–18px, rooms and m² 16px, status pattern + word,
+  price). Unit sheet = id, then four big facts (sprat, sobe, m², status), price, then
+  "Pošalji upit" (primary), "Pozovi" and "WhatsApp", then the neighbours on the same floor.
+- **Surfaces:** solid `bg-aura-surface` instead of glass; no backdrop blur and no blurred
+  ambient image on mobile (GPU cost on mid-range Android). Stage letterbox is plain paper.
+- **Scroll:** stage `touch-action: none`; sheet content `pan-y` + `overscroll-behavior:
+  contain`; `html:has(.aura-viewer)` has `overscroll-behavior: none` (no pull-to-refresh, no
+  history swipe). `h-dvh`, `viewport-fit=cover` and safe-area insets on the viewer routes.
+- **Media:** phones get 1080px-wide renders through the Next image optimizer, every second
+  orbit frame, a 1080px canvas; the full 1920px still loads only above 1.6× zoom.
+- **First visit:** one dismissible hint with an animated hand ("Prevucite levo-desno da
+  okrenete zgradu"), remembered in localStorage; static under reduced motion.
 
 ## Motion (GSAP)
 - Micro (hover, press, chip toggle): 150ms `power2.out`.

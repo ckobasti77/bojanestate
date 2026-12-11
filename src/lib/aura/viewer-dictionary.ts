@@ -11,7 +11,7 @@ const sr = {
     pointer: "Izaberite stan na zgradi",
     touch: "Dodirnite stan na zgradi",
     turn: "Prevucite ili koristite strelice da okrenete zgradu",
-    pan: "Prevucite fasadu, na ivici se zgrada okreće",
+    pan: "Prevucite levo-desno da okrenete zgradu",
   },
   sides: {
     group: "Strana zgrade",
@@ -145,6 +145,60 @@ const sr = {
     "Ulica - ka Auri II": "Ulica, ka Auri II",
     "Dečije igralište - dvorište": "Dečije igralište u dvorištu",
   } as Record<string, string>,
+  /** Mobile viewer (< 1024px): plain words for 40–65 year-old visitors. */
+  mobile: {
+    hint: {
+      swipe: "Prevucite levo-desno da okrenete zgradu",
+      floors: "Sprat birate dugmićima desno.",
+      ok: "U redu",
+    },
+    floors: {
+      label: "Sprat",
+      group: "Izaberite sprat",
+      ground: "P",
+      /** Accessible name of a floor button. */
+      button: "{floor}: slobodno {free} od {total}",
+      none: "{floor}: nema stanova na ovoj strani",
+    },
+    floorSheet: {
+      thisSide: "Na ovoj strani: {side}",
+      otherSide: "Strana: {side}",
+      empty: "Na ovom spratu nema stanova.",
+    },
+    sheet: {
+      close: "Zatvori",
+      expand: "Prikaži više",
+      collapse: "Prikaži manje",
+    },
+    units: {
+      one: "{n} stan",
+      few: "{n} stana",
+      many: "{n} stanova",
+    },
+    unit: {
+      area: "Površina",
+      call: "Pozovi",
+      whatsapp: "WhatsApp",
+      whatsappText: "Dobar dan, zanima me stan {id} u projektu Aura Voždovac.",
+      neighbors: "Susedni stanovi na istom spratu",
+      prev: "Stan levo",
+      next: "Stan desno",
+    },
+    zoom: {
+      reset: "Vrati ceo prikaz",
+    },
+    legend: {
+      filtersOn: "Uključeni filteri: {n}",
+      clear: "Poništi",
+    },
+    list: {
+      moreFilters: "Više filtera",
+      areaAny: "Sve površine",
+      areaUpTo: "Do {max} m²",
+      areaBetween: "{min}–{max} m²",
+      areaOver: "Preko {min} m²",
+    },
+  },
   header: {
     menu: "Otvori meni",
     home: "Aura Voždovac, početna",
@@ -162,7 +216,7 @@ const en: ViewerStrings = {
     pointer: "Pick an apartment on the building",
     touch: "Tap an apartment on the building",
     turn: "Drag or use the arrow keys to turn the building",
-    pan: "Drag along the facade; at the edge the building turns",
+    pan: "Swipe left or right to turn the building",
   },
   sides: {
     group: "Building side",
@@ -293,6 +347,58 @@ const en: ViewerStrings = {
     "Ulica - ka Auri II": "Street, towards Aura II",
     "Dečije igralište - dvorište": "Children's playground in the courtyard",
   },
+  mobile: {
+    hint: {
+      swipe: "Swipe left or right to turn the building",
+      floors: "Pick a floor with the buttons on the right.",
+      ok: "Got it",
+    },
+    floors: {
+      label: "Floor",
+      group: "Choose a floor",
+      ground: "G",
+      button: "{floor}: {free} of {total} available",
+      none: "{floor}: no apartments on this side",
+    },
+    floorSheet: {
+      thisSide: "On this side: {side}",
+      otherSide: "Side: {side}",
+      empty: "There are no apartments on this floor.",
+    },
+    sheet: {
+      close: "Close",
+      expand: "Show more",
+      collapse: "Show less",
+    },
+    units: {
+      one: "{n} apartment",
+      few: "{n} apartments",
+      many: "{n} apartments",
+    },
+    unit: {
+      area: "Area",
+      call: "Call",
+      whatsapp: "WhatsApp",
+      whatsappText: "Hello, I am interested in apartment {id} at Aura Voždovac.",
+      neighbors: "Neighbouring apartments on the same floor",
+      prev: "Apartment on the left",
+      next: "Apartment on the right",
+    },
+    zoom: {
+      reset: "Show the whole building",
+    },
+    legend: {
+      filtersOn: "Filters on: {n}",
+      clear: "Clear",
+    },
+    list: {
+      moreFilters: "More filters",
+      areaAny: "Any size",
+      areaUpTo: "Up to {max} m²",
+      areaBetween: "{min}–{max} m²",
+      areaOver: "Over {min} m²",
+    },
+  },
   header: {
     menu: "Open menu",
     home: "Aura Voždovac, home",
@@ -312,4 +418,13 @@ export function roomsText(t: ViewerStrings, n: number): string {
 /** "Prizemlje", "5. sprat" / "Ground floor", "Floor 5" */
 export function floorText(t: ViewerStrings, n: number): string {
   return n === 0 ? t.floor.ground : t.floor.nth.replace("{n}", String(n));
+}
+
+/** "1 stan", "3 stana", "12 stanova" / "1 apartment", "3 apartments" (Serbian one / few / many). */
+export function unitsText(t: ViewerStrings, n: number): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  const form =
+    m10 === 1 && m100 !== 11 ? t.mobile.units.one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? t.mobile.units.few : t.mobile.units.many;
+  return form.replace("{n}", String(n));
 }

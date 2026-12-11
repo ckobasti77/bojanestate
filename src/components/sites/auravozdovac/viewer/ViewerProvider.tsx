@@ -27,7 +27,7 @@ import {
   type ViewMode,
 } from "@/lib/aura/viewer-state";
 import { DESKTOP_MQ, REDUCED_MOTION_MQ } from "./layout";
-import { ViewerContext, type HoverSource, type ViewerContextValue } from "./ViewerContext";
+import { ViewerContext, type HoverSource, type InsetEdge, type ViewerContextValue } from "./ViewerContext";
 
 /* ── media queries ── */
 function useMedia(query: string): boolean {
@@ -53,6 +53,11 @@ export type ViewerInternals = {
   targetSideRef: React.RefObject<SideId>;
   enquiry: { open: boolean; unitId?: string };
   closeEnquiry: () => void;
+  /** Stage reports its zoom state and registers how to reset it. */
+  setZoomed: (v: boolean) => void;
+  resetZoomRef: React.RefObject<(() => void) | null>;
+  /** Chrome insets reported through reportInset, keyed by reporter. */
+  insets: Record<string, { edge: InsetEdge; px: number }>;
 };
 
 const InternalsContext = createContext<ViewerInternals | null>(null);
@@ -82,6 +87,10 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
   const [displayedSideId, setDisplayedSide] = useState<SideId>(initialSide);
   const [isTransitioning, setTransitioning] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(initial.unitId);
+  const [floorSheet, setFloorSheet] = useState<number | null>(initial.floorSheet);
+  const [zoomed, setZoomed] = useState(false);
+  const resetZoomRef = useRef<(() => void) | null>(null);
+  const [insets, setInsets] = useState<Record<string, { edge: InsetEdge; px: number }>>({});
   const [hovered, setHovered] = useState<{ id: string | null; source: HoverSource | null }>({
     id: null,
     source: null,
@@ -97,6 +106,7 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
   const targetSideRef = useRef<SideId>(initialSide);
   const wrapIntentRef = useRef(false);
   const pushedUnitRef = useRef(false);
+  const pushedFloorRef = useRef(false);
 
   /* ── bearing store (per-frame, outside React) ── */
   const bearingRef = useRef(bearingOfSide(initialSide));
@@ -116,8 +126,8 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
   /* ── URL sync ── */
   const stateRef = useRef<UrlState>(initial);
   useLayoutEffect(() => {
-    stateRef.current = { side: sideId, unitId: selectedId, view, filters };
-  }, [sideId, selectedId, view, filters]);
+    stateRef.current = { side: sideId, unitId: selectedId, floorSheet, view, filters };
+  }, [sideId, selectedId, floorSheet, view, filters]);
 
   const writeUrl = useCallback((mode: "replace" | "push", override?: Partial<UrlState>) => {
     const next = { ...stateRef.current, ...override };
@@ -138,8 +148,12 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
   useEffect(() => {
     const onPop = () => {
       const s = parseUrlState(new URLSearchParams(window.location.search));
+      // An entry we pushed is gone once its param is gone (back); forward re-adds it as
+      // a plain entry, which then closes with replaceState.
       pushedUnitRef.current = false;
+      if (s.floorSheet === null) pushedFloorRef.current = false;
       setSelectedId(s.unitId);
+      setFloorSheet(s.floorSheet);
       setFiltersState(s.filters);
       setViewState(s.view);
       const u = s.unitId ? unitsById.get(s.unitId) : undefined;
@@ -213,6 +227,56 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
     [writeUrl],
   );
 
+  /** Floor sheet: one history entry, so the back gesture closes it (and a unit opened from it). */
+  const openFloor = useCallback(
+    (floor: number | null) => {
+      const cur = stateRef.current;
+      if (floor === null) {
+        if (cur.floorSheet === null) return;
+        setFloorSheet(null);
+        if (pushedFloorRef.current && cur.unitId === null) {
+          pushedFloorRef.current = false;
+          window.history.back();
+        } else {
+          writeUrl("replace", { floorSheet: null });
+        }
+        return;
+      }
+      if (cur.floorSheet === floor && cur.unitId === null) return;
+      setFloorSheet(floor);
+      if (cur.unitId !== null) {
+        // Replace the unit's entry with the floor's: back still leaves the floor first.
+        setSelectedId(null);
+        pushedFloorRef.current = pushedUnitRef.current || pushedFloorRef.current;
+        pushedUnitRef.current = false;
+        writeUrl("replace", { floorSheet: floor, unitId: null });
+      } else if (cur.floorSheet !== null) {
+        writeUrl("replace", { floorSheet: floor });
+      } else {
+        pushedFloorRef.current = true;
+        writeUrl("push", { floorSheet: floor });
+      }
+    },
+    [writeUrl],
+  );
+
+  const resetZoom = useCallback(() => resetZoomRef.current?.(), []);
+
+  const reportInset = useCallback((key: string, edge: InsetEdge, px: number | null) => {
+    setInsets((cur) => {
+      const prev = cur[key];
+      if (px === null) {
+        if (!prev) return cur;
+        const next = { ...cur };
+        delete next[key];
+        return next;
+      }
+      const v = Math.round(px);
+      if (prev && prev.edge === edge && prev.px === v) return cur;
+      return { ...cur, [key]: { edge, px: v } };
+    });
+  }, []);
+
   const hoverUnit = useCallback((id: string | null, source: HoverSource = "stage") => {
     setHovered((h) => (h.id === id && h.source === (id ? source : null) ? h : { id, source: id ? source : null }));
   }, []);
@@ -252,6 +316,11 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
       matches,
       matchCount,
       activeFilterCount: countActive(filters),
+      floorSheet,
+      openFloor,
+      zoomed,
+      resetZoom,
+      reportInset,
       view,
       setView,
       filtersOpen,
@@ -278,6 +347,11 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
       resetFilters,
       matches,
       matchCount,
+      floorSheet,
+      openFloor,
+      zoomed,
+      resetZoom,
+      reportInset,
       view,
       setView,
       filtersOpen,
@@ -296,8 +370,11 @@ export function ViewerProvider({ locale, children }: { locale: Locale; children:
       targetSideRef,
       enquiry,
       closeEnquiry,
+      setZoomed,
+      resetZoomRef,
+      insets,
     }),
-    [setBearing, enquiry, closeEnquiry],
+    [setBearing, enquiry, closeEnquiry, insets],
   );
 
   return (

@@ -190,6 +190,41 @@ export function unitsOnSide(side: SideId): Unit[] {
   return building.units.filter((u) => u.hotspots[side]?.length);
 }
 
+/** Units drawn on a side on one floor, left to right as they appear on the facade. */
+export function unitsOnSideFloor(side: SideId, floor: number): Unit[] {
+  return building.units
+    .filter((u) => u.floor === floor && u.hotspots[side]?.length)
+    .sort((a, b) => polygonBox(a.hotspots[side]!)[0] - polygonBox(b.hotspots[side]!)[0]);
+}
+
+/** Every floor number of the building, lowest first (0 = ground floor). */
+export const FLOORS: number[] = [...new Set(building.units.map((u) => u.floor))].sort((a, b) => a - b);
+
+/**
+ * A floor's units grouped by side: the given side first, then the others in orbit order.
+ * Corner units drawn on two sides are listed once, under the first side that shows them.
+ */
+export function floorUnitsBySide(floor: number, first: SideId): { side: SideId; units: Unit[] }[] {
+  const order = [first, ...SIDE_IDS.filter((s) => s !== first)];
+  const seen = new Set<string>();
+  const groups: { side: SideId; units: Unit[] }[] = [];
+  for (const side of order) {
+    const units = unitsOnSideFloor(side, floor).filter((u) => !seen.has(u.id));
+    units.forEach((u) => seen.add(u.id));
+    if (units.length) groups.push({ side, units });
+  }
+  return groups;
+}
+
+/** The units left and right of a unit on the same floor, as seen from a side. */
+export function floorNeighbors(unitId: string, side: SideId): { left: Unit | null; right: Unit | null } {
+  const u = unitsById.get(unitId);
+  if (!u || !u.hotspots[side]?.length) return { left: null, right: null };
+  const row = unitsOnSideFloor(side, u.floor);
+  const i = row.findIndex((x) => x.id === unitId);
+  return { left: row[i - 1] ?? null, right: row[i + 1] ?? null };
+}
+
 /** Bounding box of a polygon. */
 export function polygonBox(points: Point[]): Box {
   const xs = points.map((p) => p[0]);

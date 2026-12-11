@@ -101,6 +101,13 @@
   --text-aura-2xl: 1.728rem;
   --text-aura-3xl: 2.0736rem;
   --text-aura-4xl: 2.4883rem;
+  /* Touch steps for the mobile viewer (DESIGN.md › Mobile viewer): 15 · 17 · 18px */
+  --text-aura-label: 0.9375rem;
+  --text-aura-label--line-height: 1.4;
+  --text-aura-body: 1.0625rem;
+  --text-aura-body--line-height: 1.45;
+  --text-aura-lead: 1.125rem;
+  --text-aura-lead--line-height: 1.35;
   /* Page display scale (DESIGN.md › Site): 1.25 above the app scale, fluid below md */
   --text-aura-5xl: clamp(2.25rem, 1.7rem + 2.2vw, 3.052rem);
   --text-aura-5xl--line-height: 1.08;
@@ -283,6 +290,9 @@ p { text-wrap: pretty; }
 .aura-viewer .num { font-variant-numeric: lining-nums tabular-nums; }
 .aura-viewer h1, .aura-viewer h2, .aura-viewer h3 { overflow-wrap: break-word; min-width: 0; font-synthesis: none; text-wrap: balance; }
 .aura-viewer, .aura-viewer * { scrollbar-color: var(--aura-ink-faint) transparent; scrollbar-width: thin; }
+/* The viewer owns every gesture on its page: no pull-to-refresh, no horizontal history swipe,
+   no rubber-band scroll of the document behind the stage (DESIGN.md › Mobile viewer). */
+html:has(.aura-viewer), html:has(.aura-viewer) body { overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .aura-viewer *, .aura-viewer *::before, .aura-viewer *::after {
     animation-duration: 0.01ms !important;

@@ -7,7 +7,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       "font-size": [
-        { text: ["aura-xs", "aura-sm", "aura-md", "aura-lg", "aura-xl", "aura-2xl", "aura-3xl", "aura-4xl", "aura-5xl", "aura-6xl", "aura-7xl"] },
+        { text: ["aura-xs", "aura-sm", "aura-md", "aura-lg", "aura-xl", "aura-2xl", "aura-3xl", "aura-4xl", "aura-5xl", "aura-6xl", "aura-7xl", "aura-label", "aura-body", "aura-lead"] },
       ],
     },
   },
