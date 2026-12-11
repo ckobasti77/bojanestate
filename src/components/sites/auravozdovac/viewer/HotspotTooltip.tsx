@@ -19,8 +19,9 @@ export function HotspotTooltip({
   hidden: boolean;
   containerWidth: number;
 }) {
-  const { t, locale, hoveredId, hoverSource, displayedSideId, selectedId } = useViewer();
-  if (hidden || !layout || hoverSource !== "stage" || !hoveredId || hoveredId === selectedId) return null;
+  const { t, locale, hoveredId, hoverSource, displayedSideId, selectedId, isDesktop } = useViewer();
+  // Touch layouts select on tap and show the sheet; a hover card would only get in the way.
+  if (!isDesktop || hidden || !layout || hoverSource !== "stage" || !hoveredId || hoveredId === selectedId) return null;
   const u = unitsById.get(hoveredId);
   const poly = u?.hotspots[displayedSideId];
   if (!u || !poly) return null;

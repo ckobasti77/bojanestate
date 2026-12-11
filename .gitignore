@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# Hallmark run records (before/after lint records, screenshots)
+.hallmark/

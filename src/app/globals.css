@@ -2,7 +2,10 @@
  * paper: oklch(0.223 0.006 78) · accent: oklch(0.719 0.093 50) · display: Cormorant Garamond · body: Manrope
  * nav: viewer top bar · signature: the building full-bleed, every unit on the facade at once · states: loading, empty (no filter match), full
  * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, 78 units on one facade compete; status moved to pattern and words in neutral ink so only room count carries colour */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, up to 38 units on one facade compete; status moved to pattern and words in neutral ink so only room count carries colour */
+/* Hallmark · waive 22 · zero-chroma greys live only in the shadcn scaffold :root block · the cloned site still draws its shadcn primitives from those greys until it moves onto the aura tokens */
+/* Hallmark · dismissed 28a · the lazy image is the floor plan inside the unit sheet, below the fold; the stage still is the LCP and loads eagerly */
+/* Hallmark · dropped {link.href}, onClick={() => setModalOpen(true)}, onClose={() => setModalOpen(false)}, onCta={() => setModalOpen(true)} · the site nav moved into the drawer at every width with the same hrefs, and enquiries open through the viewer context (openEnquiry) */
 /* Tokens for the redesign live in the --aura-* block below (docs/design/DESIGN.md). The rest of this file is the cloned site's, unchanged. */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -156,39 +159,7 @@
   --aura-dur-panel: 420ms;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
+/* (the unused shadcn .dark theme block was removed in the redesign: no page sets .dark) */
 
 @layer base {
   * {
@@ -254,7 +225,8 @@ html, body { overflow-x: clip; }
 .aura-viewer ::selection { background: color-mix(in oklab, var(--aura-accent) 28%, transparent); color: var(--aura-ink); }
 .aura-viewer :focus-visible { outline: 2px solid var(--aura-focus); outline-offset: 2px; }
 .aura-viewer .num { font-variant-numeric: tabular-nums; }
-.aura-viewer h1, .aura-viewer h2, .aura-viewer h3 { overflow-wrap: break-word; min-width: 0; font-synthesis: none; }
+.aura-viewer h1, .aura-viewer h2, .aura-viewer h3 { overflow-wrap: break-word; min-width: 0; font-synthesis: none; text-wrap: balance; }
+.aura-viewer, .aura-viewer * { scrollbar-color: var(--aura-ink-faint) transparent; scrollbar-width: thin; }
 @media (prefers-reduced-motion: reduce) {
   .aura-viewer *, .aura-viewer *::before, .aura-viewer *::after {
     animation-duration: 0.01ms !important;

@@ -21,7 +21,18 @@ import { bearingOfSide, useViewerInternals } from "./ViewerProvider";
 /* ── geometry ─────────────────────────────────────────────────────────── */
 
 type Rect = { x0: number; y0: number; x1: number; y1: number };
-export type FrameLayout = { x: number; y: number; s: number; w: number; h: number };
+export type FrameLayout = {
+  x: number;
+  y: number;
+  s: number;
+  w: number;
+  h: number;
+  /** x with the focus box centred (no pan). */
+  cx: number;
+  /** Allowed x range when the focus box is wider than the safe area (mobile pan); equal otherwise. */
+  panMin: number;
+  panMax: number;
+};
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
@@ -29,21 +40,54 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
  * Cover the stage, but never crop the side's focus box out of the safe area: the scale is
  * the smaller of "cover" and "focus box fits the safe area"; the focus box is centred in
  * the safe area and the frame is clamped so it still covers wherever it is large enough.
+ * `minScale` (narrow screens) keeps units big enough to tap; the facade then pans sideways.
  */
-function layoutFrame(cw: number, ch: number, w: number, h: number, focus: Box, safe: Rect): FrameLayout {
+function layoutFrame(
+  cw: number,
+  ch: number,
+  w: number,
+  h: number,
+  focus: Box,
+  safe: Rect,
+  minScale = 0,
+  panX = 0,
+): FrameLayout {
   const fw = Math.max((focus[2] - focus[0]) * w, 1);
   const fh = Math.max((focus[3] - focus[1]) * h, 1);
   const cover = Math.max(cw / w, ch / h);
   const fit = Math.min((safe.x1 - safe.x0) / fw, (safe.y1 - safe.y0) / fh);
-  const s = Math.max(0.05, Math.min(cover, fit));
+  const s = Math.max(0.05, Math.min(cover, Math.max(fit, minScale)));
   const W = w * s;
   const H = h * s;
-  let x = (safe.x0 + safe.x1) / 2 - ((focus[0] + focus[2]) / 2) * W;
+  let cx = (safe.x0 + safe.x1) / 2 - ((focus[0] + focus[2]) / 2) * W;
   let y = (safe.y0 + safe.y1) / 2 - ((focus[1] + focus[3]) / 2) * H;
-  if (W >= cw) x = clamp(x, cw - W, 0);
+  if (W >= cw) cx = clamp(cx, cw - W, 0);
   if (H >= ch) y = clamp(y, ch - H, 0);
-  return { x, y, s, w, h };
+  let panMin = cx;
+  let panMax = cx;
+  if (fw * s > safe.x1 - safe.x0 + 1) {
+    panMin = Math.min(cx, safe.x1 - focus[2] * W);
+    panMax = Math.max(cx, safe.x0 - focus[0] * W);
+  }
+  const x = clamp(cx + panX, panMin, panMax);
+  return { x, y, s, w, h, cx, panMin, panMax };
 }
+
+/** Median hotspot height (media px) per side, so narrow screens can zoom to a tappable size. */
+const TAP_PX = 44;
+const medianUnitHeight: Record<SideId, number> = Object.fromEntries(
+  SIDE_IDS.map((id) => {
+    const hs = building.units
+      .map((u) => u.hotspots[id])
+      .filter((p): p is NonNullable<typeof p> => !!p?.length)
+      .map((p) => {
+        const b = polygonBox(p);
+        return (b[3] - b[1]) * sidesById[id].media.height;
+      })
+      .sort((a, b) => a - b);
+    return [id, hs.length ? hs[Math.floor(hs.length / 2)] : 100];
+  }),
+) as Record<SideId, number>;
 
 /** Shift the frame (no zoom) so a box stays inside the visible region. */
 function keepVisible(l: FrameLayout, box: Box, region: Rect, m = 24): FrameLayout {
@@ -181,6 +225,10 @@ export function Stage() {
   /* ── frame placement (cover + safe area + keep the selected unit visible) ── */
   const browseOpen = isDesktop && (view === "lista" || filtersOpen);
   const panelOpen = !!selectedId;
+  // Sideways pan of the facade on narrow screens; resets when the side changes.
+  const [pan, setPan] = useState<{ side: SideId; x: number }>({ side: displayedSideId, x: 0 });
+  const panX = pan.side === displayedSideId ? pan.x : 0;
+
   const layout = useMemo<FrameLayout | null>(() => {
     if (!size) return null;
     const { cw, ch } = size;
@@ -193,7 +241,8 @@ export function Stage() {
           y1: ch - 84,
         }
       : { x0: 12, y0: 56, x1: cw - 12, y1: ch - MOBILE_BAR_H - 12 };
-    let l = layoutFrame(cw, ch, side.media.width, side.media.height, side.focus, safe);
+    const minScale = isDesktop ? 0 : TAP_PX / medianUnitHeight[displayedSideId];
+    let l = layoutFrame(cw, ch, side.media.width, side.media.height, side.focus, safe, minScale, panX);
     const unit = selectedId ? unitsById.get(selectedId) : undefined;
     const poly = unit?.hotspots[displayedSideId];
     if (panelOpen && poly) {
@@ -208,7 +257,7 @@ export function Stage() {
       l = keepVisible(l, polygonBox(poly), region);
     }
     return l;
-  }, [size, displayedSideId, isDesktop, browseOpen, panelOpen, selectedId]);
+  }, [size, displayedSideId, isDesktop, browseOpen, panelOpen, selectedId, panX]);
 
   const placedOnce = useRef(false);
   const lastSize = useRef<string>("");
@@ -421,7 +470,10 @@ export function Stage() {
     lastT: number;
     vx: number;
     active: boolean;
-    mode: "scrub" | "rubber" | null;
+    mode: "pan" | "scrub" | "rubber" | null;
+    /** Frame x at drag start, and the current panned x. */
+    startX: number;
+    panX: number;
     dir: 1 | -1;
     progress: number;
     neighbor: SideId | null;
@@ -449,6 +501,8 @@ export function Stage() {
       vx: 0,
       active: false,
       mode: null,
+      startX: layoutRef.current?.x ?? 0,
+      panX: layoutRef.current?.x ?? 0,
       dir: 1,
       progress: 0,
       neighbor: null,
@@ -473,20 +527,41 @@ export function Stage() {
       d.active = true;
       engine.current.scrubbing = true;
       containerRef.current?.setPointerCapture(e.pointerId);
+    }
+    const frame = frameRef.current;
+    const l = layoutRef.current;
+
+    // 1) Pan along a facade wider than the screen; only the overscroll turns the building.
+    let rot = dx;
+    if (l && l.panMax - l.panMin > 1) {
+      const want = d.startX + dx;
+      const x = clamp(want, l.panMin, l.panMax);
+      d.panX = x;
+      const over = want - x;
+      if (d.mode === null || d.mode === "pan") {
+        if (Math.abs(over) < 24) {
+          d.mode = "pan";
+          if (frame) gsap.set(frame, { x });
+          return;
+        }
+      }
+      rot = Math.abs(over) < 24 ? 0 : over - Math.sign(over) * 24;
+    }
+
+    // 2) Turn the building: scrub the orbit frames, or rubber-band where there are none.
+    if (d.mode !== "scrub" && d.mode !== "rubber") {
       setHotspotsHidden(true);
       v.hoverUnit(null);
     }
-    const dir: 1 | -1 = dx < 0 ? 1 : -1; // dragging left walks the camera to the next side
+    const dir: 1 | -1 = rot < 0 ? 1 : -1; // dragging left walks the camera to the next side
     const n = neighborOf(engine.current.displayed, dir);
     const canScrub = !!orbit && !n.wraps && !reducedRef.current;
     d.dir = dir;
     d.neighbor = n.id;
     d.mode = canScrub ? "scrub" : "rubber";
-    d.progress = clamp(Math.abs(dx) / (size.cw * 0.55), 0, 1);
-    const frame = frameRef.current;
-    const l = layoutRef.current;
+    d.progress = clamp(Math.abs(rot) / (size.cw * 0.55), 0, 1);
     if (d.mode === "scrub" && orbit) {
-      if (frame && l) gsap.set(frame, { x: l.x });
+      if (frame && l) gsap.set(frame, { x: d.panX });
       const fa = orbit.sideFrame[engine.current.displayed];
       const fb = orbit.sideFrame[n.id];
       const f = fa + (fb - fa) * d.progress;
@@ -496,7 +571,7 @@ export function Stage() {
       internals.setBearing(bearingAtFrame(f));
     } else if (frame && l) {
       gsap.set(canvasRef.current, { opacity: 0 });
-      gsap.set(frame, { x: l.x + clamp(dx * 0.2, -48, 48) });
+      gsap.set(frame, { x: d.panX + clamp(rot * 0.2, -48, 48) });
     }
   };
 
@@ -506,6 +581,13 @@ export function Stage() {
     if (!d || d.id !== e.pointerId || !d.active) return;
     suppressClick.current = true;
     window.setTimeout(() => (suppressClick.current = false), 0);
+    const l0 = layoutRef.current;
+    if (d.mode === "pan") {
+      engine.current.scrubbing = false;
+      if (l0) setPan({ side: engine.current.displayed, x: d.panX - l0.cx });
+      return;
+    }
+    if (l0 && l0.panMax - l0.panMin > 1) setPan({ side: engine.current.displayed, x: d.panX - l0.cx });
     const fling = Math.abs(d.vx) > 0.45 && Math.sign(-d.vx) === d.dir;
     const commit = !cancelled && d.neighbor !== null && (d.progress > 0.3 || fling);
     const frame = frameRef.current;
@@ -529,7 +611,7 @@ export function Stage() {
       engine.current.frame = orbit.sideFrame[engine.current.displayed];
       gsap.set(canvasRef.current, { opacity: 0 });
     } else {
-      if (frame && l) gsap.to(frame, { x: l.x, duration: 0.35, ease: "power3.out" });
+      if (frame && l) gsap.to(frame, { x: d.panX, duration: 0.35, ease: "power3.out" });
       if (commit) {
         engine.current.scrubbing = false;
         stepSide(d.dir);

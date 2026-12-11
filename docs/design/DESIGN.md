@@ -86,6 +86,17 @@ Sold units stay visible and clickable, but de-emphasised. Filtered-out units dro
 - Layers (viewer): stage 0 · hotspots 10 · stage chrome 20 · list / filters 30 · unit sheet 40 ·
   header 50 · drawer / modal keep their existing z-index.
 
+## Stage behaviour (viewer)
+- The still / frame sequence and the hotspot SVG share one transformed box sized to the media,
+  so polygons can never drift. Desktop: cover, but the side's `focus` box is never cropped
+  (falls back to fit + blurred ambient of the same still). Panels open → the frame re-centres
+  in the free area and keeps the selected unit visible (transform only).
+- Narrow screens: zoom so a typical unit is ≥ 44px tall (from the median hotspot height), drag
+  pans along the facade, overscroll past the edge turns the building (orbit scrub).
+- Side change: orbit frames when the segment is ≥ 85% decoded, else crossfade + parallax;
+  wrapping an open orbit always crossfades. One step per wheel gesture; arrows / ←→ queue to
+  the latest target. Hover cards are desktop-only; touch selects straight into the sheet.
+
 ## Motion (GSAP)
 - Micro (hover, press, chip toggle): 150ms `power2.out`.
 - Short (tooltip, popover, legend): 240ms `power3.out`.

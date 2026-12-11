@@ -107,7 +107,7 @@ function Hint() {
       }`}
     >
       {isDesktop ? t.hint.pointer : t.hint.touch}
-      <span className="text-aura-ink-muted">{isDesktop ? `. ${t.hint.turn}.` : ""}</span>
+      <span className="text-aura-ink-muted">. {isDesktop ? t.hint.turn : t.hint.pan}.</span>
     </p>
   );
 }
@@ -123,7 +123,7 @@ export function StageControls() {
     return (
       <>
         {view === "zgrada" && (
-          <div className="pointer-events-none absolute inset-x-0 top-[68px] z-20 flex justify-center px-16">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[76px] z-20 flex justify-center px-4">
             <Hint />
           </div>
         )}

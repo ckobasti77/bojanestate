@@ -78,7 +78,12 @@ export function UnitPanel() {
       if (!el) return;
       const wasOpen = wasOpenRef.current;
       wasOpenRef.current = open;
-      if (!open && !wasOpen) return;
+      // If this context is reverted (unmount, or StrictMode's dev double-mount), the tweens
+      // below are undone too — forget that we were open so the next mount animates in again.
+      const forget = () => {
+        wasOpenRef.current = wasOpen;
+      };
+      if (!open && !wasOpen) return forget;
 
       if (isDesktop) {
         gsap.set(el, { y: 0, clearProps: "y" });
@@ -105,7 +110,7 @@ export function UnitPanel() {
             },
           });
         }
-        return;
+        return forget;
       }
 
       // Mobile bottom sheet
@@ -132,6 +137,7 @@ export function UnitPanel() {
           },
         });
       }
+      return forget;
     },
     { dependencies: [open, isDesktop, reducedMotion], scope: rootRef },
   );

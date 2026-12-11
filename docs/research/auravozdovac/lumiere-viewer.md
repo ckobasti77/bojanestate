@@ -41,7 +41,14 @@ GET https://lumiere.onreman.com/api/view/7etfecp2vyOmpPuNDb8xUK
   of its keyframe (all 78 are rectangles). Drawn on the canvas, not in the DOM — not focusable,
   no keyboard access.
 
-## Unit data (78 units; the marketing site says 71)
+## Unit data (78 records = 71 units, matching the marketing site's 71)
+
+Lumiere stores a **corner unit once per side** it is visible from: 7 numbers appear twice with
+identical data and a different polygon (A1-001, A1-102, A1-202, A1-302, A1-402, A1-502, A1-601,
+south + east). The importer merges them into one unit with a polygon per side → **71 units**.
+Two records look like data-entry slips: `A1-23` and `A1-24` (north side, floor 2, sold, price 0,
+**all areas 0**, non-standard numbers). They are kept as found and shown with "—" for area.
+
 
 | Field | Notes |
 | --- | --- |

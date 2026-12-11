@@ -11,6 +11,7 @@ const sr = {
     pointer: "Izaberite stan na zgradi",
     touch: "Dodirnite stan na zgradi",
     turn: "Prevucite ili koristite strelice da okrenete zgradu",
+    pan: "Prevucite fasadu, na ivici se zgrada okreće",
   },
   sides: {
     group: "Strana zgrade",
@@ -161,6 +162,7 @@ const en: ViewerStrings = {
     pointer: "Pick an apartment on the building",
     touch: "Tap an apartment on the building",
     turn: "Drag or use the arrow keys to turn the building",
+    pan: "Drag along the facade; at the edge the building turns",
   },
   sides: {
     group: "Building side",
