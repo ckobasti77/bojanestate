@@ -1,3 +1,9 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (Grafit i bakar) · redesign: full · scope: /stanovi viewer only
+ * paper: oklch(0.223 0.006 78) · accent: oklch(0.719 0.093 50) · display: Cormorant Garamond · body: Manrope
+ * nav: viewer top bar · signature: the building full-bleed, every unit on the facade at once · states: loading, empty (no filter match), full
+ * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, 78 units on one facade compete; status moved to pattern and words in neutral ink so only room count carries colour */
+/* Tokens for the redesign live in the --aura-* block below (docs/design/DESIGN.md). The rest of this file is the cloned site's, unchanged. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -51,6 +57,42 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Aura redesign tokens → utilities (bg-aura-paper, text-aura-ink, font-aura-display …) */
+  --color-aura-paper: var(--aura-paper);
+  --color-aura-surface: var(--aura-surface);
+  --color-aura-surface-2: var(--aura-surface-2);
+  --color-aura-raised: var(--aura-raised);
+  --color-aura-glass: var(--aura-glass);
+  --color-aura-line: var(--aura-line);
+  --color-aura-line-strong: var(--aura-line-strong);
+  --color-aura-ink: var(--aura-ink);
+  --color-aura-ink-muted: var(--aura-ink-muted);
+  --color-aura-ink-faint: var(--aura-ink-faint);
+  --color-aura-accent: var(--aura-accent);
+  --color-aura-accent-hi: var(--aura-accent-hi);
+  --color-aura-on-accent: var(--aura-on-accent);
+  --color-aura-focus: var(--aura-focus);
+  --color-aura-danger: var(--aura-danger);
+  --color-aura-scrim: var(--aura-scrim);
+  --color-aura-room-1: var(--aura-room-1);
+  --color-aura-room-2: var(--aura-room-2);
+  --color-aura-room-3: var(--aura-room-3);
+  --color-aura-room-4: var(--aura-room-4);
+  --font-aura-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-aura-ui: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-aura-control: 10px;
+  --radius-aura-panel: 16px;
+  --text-aura-xs: 0.8333rem;
+  --text-aura-sm: 0.9167rem;
+  --text-aura-md: 1rem;
+  --text-aura-lg: 1.2rem;
+  --text-aura-xl: 1.44rem;
+  --text-aura-2xl: 1.728rem;
+  --text-aura-3xl: 2.0736rem;
+  --text-aura-4xl: 2.4883rem;
+  --ease-aura-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-aura-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 :root {
@@ -86,6 +128,32 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* ── Aura "Grafit i bakar" (docs/design/DESIGN.md) — viewer scope for now ── */
+  --aura-paper: oklch(0.223 0.006 78);        /* #1D1B18 */
+  --aura-surface: oklch(0.25 0.007 68);       /* #24211E */
+  --aura-surface-2: oklch(0.275 0.008 75);    /* #2A2723 */
+  --aura-raised: oklch(0.311 0.01 81);        /* #33302B */
+  --aura-glass: oklch(0.223 0.006 78 / 0.82);
+  --aura-scrim: oklch(0.16 0.005 78 / 0.6);
+  --aura-line: oklch(0.951 0.012 80 / 0.12);
+  --aura-line-strong: oklch(0.951 0.012 80 / 0.24);
+  --aura-ink: oklch(0.951 0.012 80);          /* #F3EEE6 */
+  --aura-ink-muted: oklch(0.725 0.018 79);    /* #ACA59A */
+  --aura-ink-faint: oklch(0.613 0.018 79);    /* #8A8378 */
+  --aura-accent: oklch(0.719 0.093 50);       /* #D4936F copper, from the logo */
+  --aura-accent-hi: oklch(0.782 0.075 47);    /* #E1AA8F */
+  --aura-on-accent: oklch(0.223 0.006 78);
+  --aura-focus: oklch(0.719 0.093 50);
+  --aura-danger: oklch(0.665 0.149 30.5);     /* #E06C5A */
+  --aura-sold: oklch(0.552 0.013 72);         /* #77716A */
+  --aura-room-1: oklch(0.679 0.13 253.5);     /* #5B9BE6 blue */
+  --aura-room-2: oklch(0.689 0.134 74.8);     /* #CB8D24 ochre */
+  --aura-room-3: oklch(0.655 0.165 355.4);    /* #DB5F95 rose */
+  --aura-room-4: oklch(0.653 0.163 294.6);    /* #9878E8 violet */
+  --aura-dur-micro: 150ms;
+  --aura-dur-short: 240ms;
+  --aura-dur-panel: 420ms;
 }
 
 .dark {
@@ -169,3 +237,28 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Floor: never clip horizontal overflow with hidden / 100vw. */
+html, body { overflow-x: clip; }
+
+/* ── Aura viewer base (scoped; the rest of the site is untouched) ── */
+.aura-viewer {
+  background: var(--aura-paper);
+  color: var(--aura-ink);
+  font-family: var(--font-aura-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--aura-accent);
+}
+.aura-viewer ::selection { background: color-mix(in oklab, var(--aura-accent) 28%, transparent); color: var(--aura-ink); }
+.aura-viewer :focus-visible { outline: 2px solid var(--aura-focus); outline-offset: 2px; }
+.aura-viewer .num { font-variant-numeric: tabular-nums; }
+.aura-viewer h1, .aura-viewer h2, .aura-viewer h3 { overflow-wrap: break-word; min-width: 0; font-synthesis: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aura-viewer *, .aura-viewer *::before, .aura-viewer *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -35,10 +35,7 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 - Responsive: mobile-first
 
 ## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
-- **Beauty-first** — every pixel matters
+- **Redesign phase** — design decisions follow `docs/design/DESIGN.md` and the Hallmark skill; keep real content and routes.
 
 ## Project Structure
 ```
