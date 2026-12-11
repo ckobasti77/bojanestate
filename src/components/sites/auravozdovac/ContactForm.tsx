@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
-import { btnPrimary, h3 } from "@/lib/aura/ui";
+import { btnPrimary, btnSecondary, h3 } from "@/lib/aura/ui";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
 import { Honeypot } from "./Honeypot";
 
@@ -62,6 +62,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         }),
       });
       if (!res.ok) throw new Error("request failed");
+      setFields({ firstName: "", lastName: "", email: "", phone: "", message: "", consent1: false, consent2: false });
       setStatus("success");
     } catch {
       setStatus("idle");
@@ -71,9 +72,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
   if (status === "success") {
     return (
-      <p role="status" className={`${h3} py-8`}>
-        {d.messages.success}
-      </p>
+      <div className="flex flex-col items-start gap-6 py-4">
+        <p role="status" className={h3}>
+          {d.messages.success}
+        </p>
+        <button type="button" onClick={() => setStatus("idle")} className={btnSecondary}>
+          {locale === "en" ? "Send another message" : "Pošalji novu poruku"}
+        </button>
+      </div>
     );
   }
 

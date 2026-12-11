@@ -30,13 +30,15 @@ export const summary = adminQuery({
       for (const u of l.unitIds) unitCounts.set(u, (unitCounts.get(u) ?? 0) + 1);
     }
 
-    const overdue = await ctx.db
+    // Walk the follow-up index oldest first and keep only open leads, so closed
+    // leads with a stale follow-up never crowd out the count.
+    const overdueOpen: Doc<"leads">[] = [];
+    for await (const l of ctx.db
       .query("leads")
-      .withIndex("by_nextFollowUp", (q) => q.gte("nextFollowUpAt", 0).lt("nextFollowUpAt", now))
-      .take(200);
-    const overdueOpen = overdue
-      .filter((l) => l.status !== "prodato" && l.status !== "izgubljen")
-      .sort((a, b) => (a.nextFollowUpAt ?? 0) - (b.nextFollowUpAt ?? 0));
+      .withIndex("by_nextFollowUp", (q) => q.gte("nextFollowUpAt", 0).lt("nextFollowUpAt", now))) {
+      if (l.status !== "prodato" && l.status !== "izgubljen") overdueOpen.push(l);
+      if (overdueOpen.length >= 1000) break;
+    }
 
     const upcoming = await ctx.db
       .query("leads")

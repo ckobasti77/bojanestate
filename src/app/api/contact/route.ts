@@ -10,9 +10,13 @@ import { toIngestLead } from "@/lib/leads/payload";
 const MAX_BODY = 20_000;
 
 function clientIp(request: Request): string {
+  // Vercel sets these itself and strips client-supplied values; a spoofed
+  // x-forwarded-for is only used as a last resort (non-Vercel hosting).
+  const trusted = request.headers.get("x-vercel-forwarded-for") ?? request.headers.get("x-real-ip");
+  if (trusted) return trusted.split(",")[0]!.trim();
   const fwd = request.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0]!.trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
+  if (fwd) return fwd.split(",").pop()!.trim();
+  return "unknown";
 }
 
 export async function POST(request: Request) {

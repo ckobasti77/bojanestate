@@ -44,6 +44,17 @@ function text(value: string | null | undefined): Cell {
   return FORMULA_START.test(value) ? `'${value}` : value;
 }
 
+/**
+ * Phone numbers: a leading "+" is legitimate here, so instead of a visible
+ * apostrophe the cell is written as a text formula (="+381..."), which Excel
+ * and Sheets show as the plain number. Only digits, spaces and + - ( ) / . pass;
+ * anything else falls back to the generic escaping.
+ */
+function phone(value: string | null | undefined): Cell {
+  if (!value) return "";
+  return /^\+?[\d\s\-().\/]+$/.test(value) ? `="${value}"` : text(value);
+}
+
 /** Generated (non-user) values: passed through untouched. */
 const num = (n: number | undefined): Cell => (n === undefined ? "" : String(n));
 const yesNo = (b: boolean): Cell => (b ? "Da" : "Ne");
@@ -61,7 +72,7 @@ const COLUMNS: ReadonlyArray<{ header: string; cell: (row: LeadExportRow) => Cel
   { header: "Ažurirano", cell: (r) => formatStamp(r.updatedAt) },
   { header: "Ime", cell: (r) => text(r.name) },
   { header: "Email", cell: (r) => text(r.email) },
-  { header: "Telefon", cell: (r) => text(r.phone) },
+  { header: "Telefon", cell: (r) => phone(r.phone) },
   { header: "Status", cell: (r) => text(STATUS_LABEL[r.status]) },
   { header: "Razlog gubitka", cell: (r) => text(r.lostReason) },
   { header: "Temperatura", cell: (r) => text(r.temperature ? TEMPERATURE_LABEL[r.temperature] : undefined) },

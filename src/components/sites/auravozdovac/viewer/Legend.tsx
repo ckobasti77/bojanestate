@@ -1,14 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { useViewer } from "./ViewerContext";
 import { RoomSwatch, StatusSwatch } from "./swatches";
 import { ROOM_COUNTS, unitsOnSide } from "@/lib/aura/units";
 import { roomsText } from "@/lib/aura/viewer-dictionary";
 import { cn } from "@/lib/utils";
 
+/** Below xl the unit panel leaves too little room for the full legend card. */
+const NARROW_MQ = "(max-width: 79.99rem)";
+function useNarrow(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(NARROW_MQ);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(NARROW_MQ).matches,
+    () => false,
+  );
+}
+
 export function Legend() {
-  const { t, filters, setFilters, hoverUnit, displayedSideId, isDesktop, view, filtersOpen } = useViewer();
+  const { t, filters, setFilters, hoverUnit, displayedSideId, isDesktop, view, filtersOpen, selectedId } = useViewer();
+  const narrow = useNarrow();
   const [open, setOpen] = useState(false);
 
   const counts = useMemo(() => {
@@ -62,9 +77,11 @@ export function Legend() {
     </div>
   );
 
-  if (!isDesktop) {
+  const compact = !isDesktop || (narrow && selectedId !== null);
+
+  if (compact) {
     return (
-      <div className="absolute left-3 top-[68px] z-20 flex flex-col items-start gap-2">
+      <div className={cn("absolute z-20 flex items-start gap-2", isDesktop ? "bottom-4 left-4 flex-col-reverse" : "left-3 top-[68px] flex-col")}>
         <button
           type="button"
           aria-expanded={open}

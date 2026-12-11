@@ -18,7 +18,7 @@ export function OnamaSections({ locale }: { locale: Locale }) {
   return (
     <>
       <PageIntro className="grid grid-cols-1 pt-16 lg:min-h-svh lg:grid-cols-12 lg:pt-18">
-        <div className="aura-light flex bg-aura-paper px-5 py-16 md:px-8 md:py-20 lg:col-span-5 lg:items-center lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-1240px)/2))] xl:pr-16">
+        <div className="flex bg-aura-paper px-5 py-16 md:px-8 md:py-20 lg:col-span-5 lg:items-center lg:px-12 lg:py-24 xl:pl-[max(3rem,calc((100vw-1240px)/2))] xl:pr-16">
           <div className="max-w-[60ch]">
             <h1 data-intro className={display}>
               {d.title}
