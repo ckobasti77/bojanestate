@@ -5,15 +5,15 @@ import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, h3 } from "@/lib/aura/ui";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
+import { Honeypot } from "./Honeypot";
 
 /**
  * Contact-page form (simpleContact) — field names match the source
  * (customerFirstName, customerLastName, customerPrimaryEmail, customerPhone,
  * content). The source uses react-international-phone for the phone field;
  * this clone uses a plain tel input with the same styling (disclosed in
- * page-brief.md). Submits to the local /api/contact stub.
- * Redesign: markup and classes only (visible labels, tokens); fields, validation and the
- * request payload are unchanged — a later session wires this to the CRM.
+ * page-brief.md). Submits to /api/contact, which stores the lead in the Convex CRM
+ * (see /admin). Adds a honeypot field and the page path; UX is unchanged.
  */
 export function ContactForm({ locale }: { locale: Locale }) {
   const d = dictionary[locale].simpleContact;
@@ -27,6 +27,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     consent1: false,
     consent2: false,
   });
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState("");
 
@@ -53,8 +54,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
           customerPrimaryEmail: fields.email,
           customerPhone: fields.phone,
           content: fields.message,
+          contactConsent: fields.consent1,
           marketingConsent: fields.consent2,
           locale,
+          page: window.location.pathname,
+          website,
         }),
       });
       if (!res.ok) throw new Error("request failed");
@@ -74,7 +78,8 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
+      <Honeypot value={website} onChange={setWebsite} />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor={`${ids}-first`} className={fieldLabelClass}>

@@ -6,6 +6,7 @@ import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, h3 } from "@/lib/aura/ui";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
+import { Honeypot } from "./Honeypot";
 
 type EnquireModalProps = {
   open: boolean;
@@ -20,7 +21,8 @@ type EnquireModalProps = {
 /**
  * "Registrujte se" right-side sheet with the interest form (pages and the viewer share it):
  * full width on mobile, 30rem on sm+, graphite surface. Shows the success message in place.
- * The submit logic (fields, consent check, POST /api/contact) is unchanged from the clone.
+ * Submits to /api/contact (Convex CRM, see /admin) with the unit id when the interest box is
+ * checked, an optional phone, the page path and a honeypot.
  */
 export function EnquireModal({ open, onClose, locale, apartment, unitId }: EnquireModalProps) {
   const unitLabel = unitId ?? apartment;
@@ -30,11 +32,13 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
     firstName: "",
     lastName: "",
     email: "",
+    phone: "",
     note: false,
     consent: false,
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState("");
+  const [website, setWebsite] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -50,13 +54,24 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
       setError(d.errors.consentRequired);
       return;
     }
+    if (fields.phone.trim() && !/^\+?[\d\s()./-]{6,}$/.test(fields.phone.trim())) {
+      setError(dictionary[locale].simpleContact.messages.phoneRequired);
+      return;
+    }
     setError("");
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "enquire", ...fields, locale }),
+        body: JSON.stringify({
+          type: "enquire",
+          ...fields,
+          unitId,
+          locale,
+          page: window.location.pathname,
+          website,
+        }),
       });
       if (!res.ok) throw new Error("request failed");
       setStatus("success");
@@ -105,7 +120,8 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
             <>
               <h2 className={`${h3} mb-3`}>{d.title}</h2>
               <p className="mb-8 text-aura-md leading-relaxed text-aura-ink-muted">{d.intro}</p>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
+                <Honeypot value={website} onChange={setWebsite} />
                 <label className="flex items-start gap-3 text-aura-md text-aura-ink">
                   <input
                     type="checkbox"
@@ -160,6 +176,21 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                     value={fields.email}
                     onChange={(e) => setFields({ ...fields, email: e.target.value })}
                     className={inputClass}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${ids}-phone`} className={fieldLabelClass}>
+                    {d.placeholders.phone}
+                  </label>
+                  <input
+                    id={`${ids}-phone`}
+                    type="tel"
+                    name="phone"
+                    autoComplete="tel"
+                    placeholder="+381"
+                    value={fields.phone}
+                    onChange={(e) => setFields({ ...fields, phone: e.target.value })}
+                    className={`${inputClass} num`}
                   />
                 </div>
                 <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">

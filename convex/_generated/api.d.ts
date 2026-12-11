@@ -8,13 +8,45 @@
  * @module
  */
 
+import type * as activities from "../activities.js";
+import type * as admins from "../admins.js";
+import type * as auth from "../auth.js";
+import type * as dashboard from "../dashboard.js";
+import type * as http from "../http.js";
+import type * as ingest from "../ingest.js";
+import type * as leads from "../leads.js";
+import type * as lib_auth from "../lib/auth.js";
+import type * as lib_constants from "../lib/constants.js";
+import type * as lib_leads from "../lib/leads.js";
+import type * as lib_normalize from "../lib/normalize.js";
+import type * as lib_rateLimits from "../lib/rateLimits.js";
+import type * as lib_units from "../lib/units.js";
+import type * as notes from "../notes.js";
+import type * as users from "../users.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  activities: typeof activities;
+  admins: typeof admins;
+  auth: typeof auth;
+  dashboard: typeof dashboard;
+  http: typeof http;
+  ingest: typeof ingest;
+  leads: typeof leads;
+  "lib/auth": typeof lib_auth;
+  "lib/constants": typeof lib_constants;
+  "lib/leads": typeof lib_leads;
+  "lib/normalize": typeof lib_normalize;
+  "lib/rateLimits": typeof lib_rateLimits;
+  "lib/units": typeof lib_units;
+  notes: typeof notes;
+  users: typeof users;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
@@ -42,4 +74,9 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authPassword: import("@convex-dev/auth/components/password/_generated/component.js").ComponentApi<"authPassword">;
+  authUsername: import("@convex-dev/auth/components/username/_generated/component.js").ComponentApi<"authUsername">;
+  rateLimiter: import("@convex-dev/rate-limiter/_generated/component.js").ComponentApi<"rateLimiter">;
+};

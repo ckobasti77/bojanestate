@@ -50,3 +50,6 @@ temp/
 
 # Hallmark run records (before/after lint records, screenshots)
 .hallmark/
+
+# Local admin credentials (never commit)
+*.local.txt

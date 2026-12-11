@@ -176,6 +176,8 @@
   --aura-container: 1240px;
   /* Checkbox tick shape (a mask: only its alpha is used, its colour comes from currentColor) */
   --aura-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+  /* Admin CRM select chevron (ink-muted #ACA59A) */
+  --admin-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ACA59A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
 }
 
 /* (the unused shadcn .dark theme block was removed in the redesign: no page sets .dark) */

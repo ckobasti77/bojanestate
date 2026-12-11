@@ -229,7 +229,8 @@ export const dictionary = {
     "placeholders": {
       "firstName": "Ime",
       "lastName": "Prezime",
-      "email": "E-mail adresa"
+      "email": "E-mail adresa",
+      "phone": "Telefon (opciono)"
     },
     "consent": "Pročitao/la sam i razumeo/la obaveštenje o zaštiti podataka.",
     "submit": "Registrujte se",
@@ -536,7 +537,8 @@ export const dictionary = {
     "placeholders": {
       "firstName": "First name",
       "lastName": "Last name",
-      "email": "Email address"
+      "email": "Email address",
+      "phone": "Phone (optional)"
     },
     "consent": "I have read and understood the data protection notice.",
     "submit": "Register",
