@@ -244,7 +244,8 @@ html, body { overflow-x: clip; }
 .aura-viewer {
   background: var(--aura-paper);
   color: var(--aura-ink);
-  font-family: var(--font-aura-ui);
+  /* @theme inline values are not emitted as variables, so name the face directly. */
+  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -262,3 +263,11 @@ html, body { overflow-x: clip; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Hotspots (viewer/HotspotLayer.tsx): SVG groups are the focus targets; the ring is drawn in SVG. */
+.aura-hotspot { outline: none; cursor: pointer; transition: opacity var(--aura-dur-micro) ease-out; }
+.aura-hotspot .aura-hotspot-shape { transition: fill-opacity var(--aura-dur-micro) ease-out, opacity var(--aura-dur-micro) ease-out; }
+.aura-hotspot .aura-hotspot-focus { opacity: 0; }
+.aura-hotspot:focus-visible .aura-hotspot-focus { opacity: 1; }
+.aura-hotspots { transition: opacity var(--aura-dur-short) ease-out; }
+.aura-hotspots[data-hidden="true"] { opacity: 0; pointer-events: none; }

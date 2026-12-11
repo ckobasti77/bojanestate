@@ -205,59 +205,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.8241
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-001",
-    "lamela": "A1",
-    "floor": 0,
-    "rooms": 3,
-    "areaNet": 53.63,
-    "terrace": 4.62,
-    "areaTotal": 58.25,
-    "status": "available",
-    "priceEur": 191999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 10.26
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 3.15
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.85
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 4.62
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/e21886468bb6f32a913cda0f.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/51ad64ff2819c29c52eb24c8.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,
@@ -539,59 +487,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.6481
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-102",
-    "lamela": "A1",
-    "floor": 1,
-    "rooms": 3,
-    "areaNet": 50.25,
-    "terrace": 6.12,
-    "areaTotal": 56.37,
-    "status": "reserved",
-    "priceEur": 168999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 8.54
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 1.48
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.86
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 6.12
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/5c9a5bc4c57f260ac2129d87.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/d0759752075b72287f5a7be1.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,
@@ -1451,59 +1347,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.5463
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-202",
-    "lamela": "A1",
-    "floor": 2,
-    "rooms": 3,
-    "areaNet": 50.25,
-    "terrace": 6.12,
-    "areaTotal": 56.37,
-    "status": "sold",
-    "priceEur": 173309,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 8.54
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 1.48
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.86
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 6.12
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/5c9a5bc4c57f260ac2129d87.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/d0759752075b72287f5a7be1.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,
@@ -2119,59 +1963,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.4444
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-302",
-    "lamela": "A1",
-    "floor": 3,
-    "rooms": 3,
-    "areaNet": 50.25,
-    "terrace": 6.12,
-    "areaTotal": 56.37,
-    "status": "reserved",
-    "priceEur": 175999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 8.54
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 1.48
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.86
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 6.12
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/5c9a5bc4c57f260ac2129d87.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/d0759752075b72287f5a7be1.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2999,
@@ -2911,59 +2703,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.3426
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-402",
-    "lamela": "A1",
-    "floor": 4,
-    "rooms": 3,
-    "areaNet": 50.25,
-    "terrace": 6.12,
-    "areaTotal": 56.37,
-    "status": "reserved",
-    "priceEur": 176999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 8.54
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 1.48
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.86
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 6.12
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/5c9a5bc4c57f260ac2129d87.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/d0759752075b72287f5a7be1.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,
@@ -3703,59 +3443,7 @@ export const lumiereUnits: Unit[] = [
           0.8281,
           0.2407
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-502",
-    "lamela": "A1",
-    "floor": 5,
-    "rooms": 3,
-    "areaNet": 50.25,
-    "terrace": 6.12,
-    "areaTotal": 56.37,
-    "status": "available",
-    "priceEur": 198999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 8.54
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 4.21
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 15.39
-      },
-      {
-        "name": "WC",
-        "m2": 1.48
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 3.86
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 10.3
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 6.47
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 6.12
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/5c9a5bc4c57f260ac2129d87.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/d0759752075b72287f5a7be1.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,
@@ -4457,63 +4145,7 @@ export const lumiereUnits: Unit[] = [
           0.901,
           0.2407
         ]
-      ]
-    }
-  },
-  {
-    "id": "A1-601",
-    "lamela": "A1",
-    "floor": 6,
-    "rooms": 4,
-    "areaNet": 121.26,
-    "terrace": 0,
-    "areaTotal": 121.26,
-    "status": "available",
-    "priceEur": 409999,
-    "orientation": "jug",
-    "view": "Ulica - ka Auri II",
-    "roomsList": [
-      {
-        "name": "Hodnik",
-        "m2": 11.43
-      },
-      {
-        "name": "Kuhinja",
-        "m2": 5.83
-      },
-      {
-        "name": "Dnevni boravak sa trpezarijom",
-        "m2": 34.68
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 4.49
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 7.25
-      },
-      {
-        "name": "Spavaća soba",
-        "m2": 9.74
-      },
-      {
-        "name": "Master spavaća soba",
-        "m2": 14.96
-      },
-      {
-        "name": "Kupatilo",
-        "m2": 4.91
-      },
-      {
-        "name": "T. Terasa",
-        "m2": 27.97
-      }
-    ],
-    "floorPlan": "https://images.lumiere.onreman.com/uploads/971946d3fdc2c5cf734c424d.jpg",
-    "keyPlan": "https://images.lumiere.onreman.com/uploads/59d6d69d5abd005697ca0314.jpg",
-    "pdf": null,
-    "hotspots": {
+      ],
       "istok": [
         [
           0.2995,

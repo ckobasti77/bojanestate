@@ -5,6 +5,7 @@
  */
 import {
   AREA_RANGE,
+  SIDE_IDS,
   FLOOR_RANGE,
   ROOM_COUNTS,
   isSideId,
@@ -86,7 +87,7 @@ export function writeUrlState(base: URLSearchParams, s: UrlState): URLSearchPara
   const set = (k: string, v: string | null) => (v === null ? p.delete(k) : p.set(k, v));
   const f = s.filters;
   const d = DEFAULT_FILTERS;
-  set(PARAM.side, s.side);
+  set(PARAM.side, s.side && s.side !== SIDE_IDS[0] ? s.side : null);
   set(PARAM.unit, s.unitId);
   set(PARAM.view, s.view === "lista" ? "lista" : null);
   set(PARAM.rooms, f.rooms.length ? f.rooms.join(",") : null);
@@ -99,7 +100,9 @@ export function writeUrlState(base: URLSearchParams, s: UrlState): URLSearchPara
 export function matchesFilters(u: Unit, f: Filters): boolean {
   if (f.rooms.length && !f.rooms.includes(u.rooms)) return false;
   if (u.floor < f.floor[0] || u.floor > f.floor[1]) return false;
-  if (u.areaTotal < f.area[0] || u.areaTotal > f.area[1]) return false;
+  const areaFiltered = f.area[0] !== DEFAULT_FILTERS.area[0] || f.area[1] !== DEFAULT_FILTERS.area[1];
+  // Units without an area in the source only drop out once the area filter is narrowed.
+  if (u.areaTotal > 0 ? u.areaTotal < f.area[0] || u.areaTotal > f.area[1] : areaFiltered) return false;
   if (f.onlyAvailable && u.status !== "available") return false;
   return true;
 }

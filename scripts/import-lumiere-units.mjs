@@ -7,6 +7,7 @@
  *   node scripts/import-lumiere-units.mjs view.json  # from a saved response
  *
  * Re-run to refresh statuses and prices. See docs/research/auravozdovac/lumiere-viewer.md.
+ * Corner units appear once per side in Lumiere and are merged here (78 records → 71 units).
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -73,7 +74,7 @@ const sideFrame = Object.fromEntries(
   building.mappingImages.map((url, i) => [SIDE_BY_MAPPING_INDEX[i], building.building3DImages.indexOf(url)]),
 );
 
-const units = building.apartments
+const rawUnits = building.apartments
   .map((a) => {
     const side = sideOfMapping.get(a.mappedOnImageUrl);
     const pts = [];
@@ -101,6 +102,16 @@ const units = building.apartments
     };
   })
   .sort((x, y) => x.floor - y.floor || x.id.localeCompare(y.id, "en", { numeric: true }));
+
+// Lumiere stores a corner unit once per side it is visible from (same number, same data,
+// different polygon). Merge them: one unit, one polygon per side. 78 records → 71 units.
+const merged = new Map();
+for (const u of rawUnits) {
+  const prev = merged.get(u.id);
+  if (prev) prev.hotspots = { ...prev.hotspots, ...u.hotspots };
+  else merged.set(u.id, u);
+}
+const units = [...merged.values()];
 
 // Focus box per side = bounding box of its hotspots, padded (used to frame narrow screens).
 const focus = {};
@@ -134,6 +145,6 @@ export const lumiereUnits: Unit[] = ${JSON.stringify(units, null, 2)};
 `;
 
 await writeFile(OUT, body);
-console.log(`wrote ${path.relative(process.cwd(), OUT)}: ${units.length} units, ${building.building3DImages.length} frames`);
+console.log(`wrote ${path.relative(process.cwd(), OUT)}: ${units.length} units from ${rawUnits.length} records, ${building.building3DImages.length} frames`);
 console.log("sideFrame", sideFrame);
 console.log("hotspot bounds", focus);

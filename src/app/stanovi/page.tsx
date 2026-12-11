@@ -1,5 +1,13 @@
+import { Suspense } from "react";
 import { StanoviViewer } from "@/components/sites/auravozdovac/sections/stanovi";
+import { ViewerFallback } from "@/components/sites/auravozdovac/viewer/ViewerFallback";
 
 export default function StanoviPage() {
-  return <StanoviViewer locale="sr" />;
+  // The viewer reads ?strana / ?stan / filters with useSearchParams, so it renders on the
+  // client inside this boundary; the fallback is the prerendered shell.
+  return (
+    <Suspense fallback={<ViewerFallback locale="sr" />}>
+      <StanoviViewer locale="sr" />
+    </Suspense>
+  );
 }

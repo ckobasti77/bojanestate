@@ -220,7 +220,9 @@ export function isSoldLike(status: UnitStatus): boolean {
 const nf = (locale: Locale, opts: Intl.NumberFormatOptions) =>
   new Intl.NumberFormat(locale === "sr" ? "sr-Latn-RS" : "en-GB", opts);
 
+/** "47,5 m²"; "—" when the source has no area (two Lumiere records). */
 export function formatArea(m2: number, locale: Locale): string {
+  if (!(m2 > 0)) return "—";
   return `${nf(locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(m2)} m²`;
 }
 
