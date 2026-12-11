@@ -25,6 +25,17 @@ export function HeroVideo({ locale, src, poster, className, controlClassName }: 
   const t = dictionary[locale].chrome;
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
   const [playing, setPlaying] = useState(true);
+  // Desktop/mobile pair: only the video that matches the viewport gets a src, so
+  // the other one is never downloaded. Unknown until mounted (no src on the server).
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 48rem)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -44,7 +55,7 @@ export function HeroVideo({ locale, src, poster, className, controlClassName }: 
     setPlaying(next);
   }
 
-  const common = { autoPlay: true, muted: true, loop: true, playsInline: true, poster, "aria-hidden": true } as const;
+  const common = { autoPlay: playing, muted: true, loop: true, playsInline: true, poster, "aria-hidden": true } as const;
   const base = "absolute inset-0 size-full object-cover";
 
   return (
@@ -53,8 +64,8 @@ export function HeroVideo({ locale, src, poster, className, controlClassName }: 
         <video ref={(el) => { refs.current[0] = el; }} src={src} {...common} className={cn(base, className)} />
       ) : (
         <>
-          <video ref={(el) => { refs.current[0] = el; }} src={src.desktop} {...common} className={cn(base, "hidden md:block", className)} />
-          <video ref={(el) => { refs.current[1] = el; }} src={src.mobile} {...common} className={cn(base, "md:hidden", className)} />
+          <video ref={(el) => { refs.current[0] = el; }} src={isDesktop === true ? src.desktop : undefined} {...common} className={cn(base, "hidden md:block", className)} />
+          <video ref={(el) => { refs.current[1] = el; }} src={isDesktop === false ? src.mobile : undefined} {...common} className={cn(base, "md:hidden", className)} />
         </>
       )}
       <button
