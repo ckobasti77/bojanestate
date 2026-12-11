@@ -53,3 +53,8 @@ temp/
 
 # Local admin credentials (never commit)
 *.local.txt
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "name": "Aura Voždovac — Grafit i bakar",
+    "description": "Design DNA of the Aura Voždovac site and apartment viewer: evening gallery, warm graphite paper, copper light. Source of truth stays docs/design/DESIGN.md + src/app/globals.css (--aura-*); this file is the machine-readable snapshot used to keep the mobile viewer on-system. The 'mobile_viewer' extension fields at the end record the touch rules added in the mobile-and-login-fixes branch.",
+    "source_references": [
+      "docs/design/DESIGN.md",
+      "src/app/globals.css (:root --aura-* and @theme inline)",
+      "src/lib/aura/ui.ts (class recipes)",
+      "https://bojanestate.vercel.app/stanovi (live, 375x812 touch screenshot, measured)"
+    ],
+    "created_at": "2026-12-12"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "analogous (warm graphite neutrals + single copper accent) with a fixed categorical room-count set (blue, ochre, rose, violet; no greens)",
+      "primary": { "hex": "#1D1B18", "role": "graphite paper: page, stage letterbox, header, footer (--aura-paper)" },
+      "secondary": { "hex": "#F3EEE6", "role": "ivory ink: text, selection outline on hotspots, selected chips, the ivory band surface (--aura-ink / --aura-ivory)" },
+      "accent": { "hex": "#D4936F", "role": "copper from the logo: the one primary action per view, focus ring, active-filter badge; hover #E1AA8F; never text on ivory" },
+      "neutral": {
+        "scale": ["#F3EEE6", "#ACA59A", "#8A8378", "#33302B", "#2A2723", "#24211E", "#1D1B18"],
+        "usage": "ink #F3EEE6 (14.9:1 on paper) for text and primary labels; ink-muted #ACA59A (7.0:1) for secondary text; ink-faint #8A8378 (4.6:1) only for captions/disabled, never for important text on mobile; raised #33302B chips/popovers; surface-2 #2A2723 inputs/row hover; surface #24211E panels/sheets; paper #1D1B18 page. Lines are ivory at 12% / 24%."
+      },
+      "semantic": {
+        "success": "none (status is pattern + word in neutral ink, never green)",
+        "warning": "none (reserved = diagonal stripes + the word 'Rezervisan')",
+        "error": "#E06C5A (--aura-danger, 5.3:1)",
+        "info": "#5B9BE6 is room-1 blue, not an info colour; info uses ink-muted text"
+      },
+      "surface": {
+        "background": "#1D1B18",
+        "card": "#24211E",
+        "elevated": "#33302B"
+      },
+      "contrast_strategy": "high contrast ink on graphite, layered warm surfaces instead of shadows; identity never by colour alone (status = pattern + word, rooms = colour + word); AA minimum, mobile viewer aims for ≥ 7:1 on small text",
+      "room_colors": {
+        "1": "#5B9BE6",
+        "2": "#CB8D24",
+        "3": "#DB5F95",
+        "4": "#9878E8",
+        "rule": "categorical, fixed order, never cycled; all ≥ 3:1 on paper; below 3:1 over the beige facade, so the legend is always visible and labels carry words"
+      },
+      "status_patterns": {
+        "available": "solid room-colour fill 40% (62% active), solid stroke",
+        "reserved": "room-colour 45° stripes, dashed stroke",
+        "sold": "grey cross-hatch, 60% group opacity, no room colour",
+        "unavailable": "as sold",
+        "filtered_out": "group opacity 12–15%"
+      },
+      "measurement": {
+        "k": 8,
+        "sampling": { "method": "deterministic_stratified", "max_pixels": 160000, "sampled_pixels": 160000 },
+        "reference": "live /stanovi at 375x812 (0.6-scale JPEG), 2026-12-12; the blurred ambient render dominates, so mid greys are facade blur, not tokens"
+      },
+      "measured_palette": [
+        { "hex": "#252320", "coverage": 0.2466, "role": "background" },
+        { "hex": "#33312f", "coverage": 0.2374, "role": "unassigned (blurred ambient / raised)" },
+        { "hex": "#433e39", "coverage": 0.207, "role": "unassigned (blurred ambient)" },
+        { "hex": "#534a42", "coverage": 0.1899, "role": "unassigned (facade render)" },
+        { "hex": "#63584f", "coverage": 0.1059, "role": "unassigned (facade render)" },
+        { "hex": "#eeeae4", "coverage": 0.0058, "role": "text" },
+        { "hex": "#918a83", "coverage": 0.0046, "role": "unassigned (muted text)" },
+        { "hex": "#bbb3ac", "coverage": 0.0028, "role": "unassigned (muted text)" }
+      ]
+    },
+    "typography": {
+      "type_scale": {
+        "display": { "size": "clamp(2.75rem, 1.6rem + 4.6vw, 4.768rem) (--text-aura-7xl, page H1)", "weight": "600", "line_height": "1.02", "tracking": "0" },
+        "heading_1": { "size": "clamp(2.5rem, 1.75rem + 3vw, 3.815rem) (--text-aura-6xl)", "weight": "600", "line_height": "1.04", "tracking": "0" },
+        "heading_2": { "size": "clamp(2.25rem, 1.7rem + 2.2vw, 3.052rem) (--text-aura-5xl, section heads); app: 2.4883rem / 39.8px unit id", "weight": "600", "line_height": "1.08", "tracking": "0" },
+        "heading_3": { "size": "2.0736rem / 33.2px (--text-aura-3xl)", "weight": "600", "line_height": "1.25 (leading-tight)", "tracking": "0" },
+        "body": { "size": "1rem / 16px (--text-aura-md); mobile viewer body 17px (--text-aura-body)", "weight": "400", "line_height": "1.625 (leading-relaxed)", "tracking": "0" },
+        "body_small": { "size": "0.9167rem / 14.7px (--text-aura-sm); mobile viewer uses 15px (--text-aura-label) minimum", "weight": "400–500", "line_height": "1.5", "tracking": "0" },
+        "caption": { "size": "0.8333rem / 13.3px (--text-aura-xs); not used for meaningful text on mobile", "weight": "400", "line_height": "1.4", "tracking": "0" },
+        "overline": { "size": "none: no eyebrows, no tracked capitals (sentence case everywhere)", "weight": "n/a", "line_height": "n/a", "tracking": "n/a" }
+      },
+      "font_families": {
+        "heading": "Cormorant Garamond 600 (--font-aura-display): unit number, side name, page titles, big figures; never labels, buttons or data",
+        "body": "Manrope 400/500/600 (--font-aura-ui), tabular-nums on every figure",
+        "mono": "none"
+      },
+      "font_style_notes": "Roman old-style serif display over a geometric-humanist sans; app scale ratio 1.2 from 16px (13.3 · 16 · 19.2 · 23 · 27.6 · 33.2 · 39.8), page scale 1.25 above it, fluid below md. Mobile viewer touch steps: 15 · 17 · 18px."
+    },
+    "spacing": {
+      "base_unit": "4px",
+      "scale": ["4px", "8px", "12px", "16px", "24px", "32px", "48px", "64px"],
+      "content_density": "viewer: dense by design (app scope); site: spacious editorial; mobile viewer: comfortable, 48px targets with ≥ 8px gaps",
+      "section_rhythm": "aura-section padding-block 64 / 96 / 128px at base / md / lg; graphite and ivory bands alternate, never two ivory in a row"
+    },
+    "layout": {
+      "grid_system": "aura-container 1240px content, 12-column feel with one column gap per page (gap-x-8 lg:gap-x-16); viewer is full-bleed stage with floating chrome",
+      "max_content_width": "1240px (measure ≤ 65ch for text)",
+      "columns": "12 (split heroes 5/12 + 7/12)",
+      "gutter": "20 / 32 / 48px at base / md / lg",
+      "breakpoints": ["640px (sm)", "768px (md)", "1024px (lg, viewer desktop: side sheets replace bottom sheets)", "1280px (xl, full legend card next to unit panel)"],
+      "alignment_tendency": "asymmetric editorial on pages; centred chrome over a full-bleed stage in the viewer"
+    },
+    "shape": {
+      "border_radius": {
+        "small": "10px (--radius-aura-control: buttons, inputs)",
+        "medium": "16px (--radius-aura-panel: panels, sheets, forms)",
+        "large": "16px top corners on bottom sheets",
+        "pill": "9999px (chips, segmented controls, glass pills)"
+      },
+      "border_usage": "subtle 1px hairlines in ivory at 12% (line) / 24% (line-strong); full-bleed and inset photos have no radius and no border",
+      "divider_style": "1px ivory 12% hairlines between stats columns / rows and footer legal line"
+    },
+    "elevation": {
+      "shadow_style": "none (depth comes from surface steps and glass)",
+      "levels": {
+        "low": "surface #24211E on paper",
+        "medium": "raised #33302B (chips, popovers)",
+        "high": "glass: paper @ 82% + 18px backdrop blur over the render (desktop); solid surface on mobile"
+      },
+      "depth_cues": "layered warm surfaces, blur/glass over the render on desktop, scrim from paper over hero media"
+    },
+    "iconography": {
+      "style": "Lucide outline UI icons + brand SVGs drawn through <AuraIcon> CSS mask (currentColor, copper by default)",
+      "stroke_weight": "2px (Lucide default)",
+      "size_scale": ["16px", "20px", "24px"],
+      "preferred_set": "lucide-react; site icons in public/sites/auravozdovac/icons"
+    },
+    "motion": {
+      "easing": "power2.out (micro), power3.out (short, panels in), power2.in (panels out), power2.inOut (side change); CSS --ease-aura-out cubic-bezier(0.16,1,0.3,1), --ease-aura-in-out cubic-bezier(0.65,0,0.35,1)",
+      "duration_scale": {
+        "micro": "150ms",
+        "normal": "240ms (tooltip, popover, legend); 420ms in / 280ms out (sheets)",
+        "macro": "orbit frame playback 0.9–1.8s scaled by frame distance; crossfade 700ms; page intro 900ms; media intro 1.6s"
+      },
+      "entrance_pattern": "one PageIntro per page (opacity + rise, 80ms stagger), media scale 1.06→1; Reveal at 85% viewport once",
+      "exit_pattern": "sheets slide down 280ms power2.in; overlays fade",
+      "philosophy": "cinematic but restrained: transform/opacity only (plus canvas redraws), never transition: all; prefers-reduced-motion → no orbit playback, crossfade ≤ 150ms, sheets without travel"
+    },
+    "components": {
+      "button_style": "primary: copper fill, graphite text, 10px radius, one per view ('Pošalji upit'); secondary: 1px line-strong outline, ink text; icon: round 44px outline; mobile viewer: all ≥ 48px tall with text labels",
+      "input_style": "surface-2 fill, 1px line border, 10px radius, min-h 48px, 16px text, copper focus ring 2px offset 2px",
+      "card_style": "panels on surface or glass, 16px radius, hairline border, no shadow",
+      "navigation_pattern": "fixed glass header (64px site / 56px viewer) with logo, five links, SR/EN and one copper CTA; below lg a menu button opens a right drawer (85% width, display-face links ≥ 56px)",
+      "modal_style": "EnquireModal: right sheet (full width on mobile), z 90 over a scrim, 16px radius on desktop, focus trapped; floor plan: native <dialog>",
+      "list_style": "unit list rows on surface, tabular figures, room swatch + id, status = pattern swatch + word; selected row = 2px inset copper ring",
+      "component_notes": "chips: pill, raised fill, selected = ivory fill + paper text; segmented controls: pill track on surface with ivory selected segment; legend: room swatches + status pattern swatches with words"
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": ["warm", "calm", "premium", "evening-quiet", "confident"],
+      "visual_metaphor": "an evening gallery: warm graphite walls, the building lit like an exhibit, copper picture light",
+      "era_influence": "contemporary editorial real-estate with classical serif display",
+      "genre": "luxury editorial (residential real estate); viewer at app scope",
+      "personality_traits": ["restrained", "trustworthy", "precise", "welcoming"],
+      "adjectives": ["graphite", "copper", "ivory", "full-bleed", "tabular", "sentence-case"]
+    },
+    "visual_language": {
+      "complexity": "moderate",
+      "ornamentation": "subtle accents (copper hairlines, the logo gradient)",
+      "whitespace_usage": "generous on pages; in the viewer the render is the space",
+      "visual_weight_distribution": "the building/photography carries the weight; chrome floats light over it",
+      "focal_strategy": "single hero element (the building itself, full-bleed, every unit visible and clickable at once)",
+      "contrast_level": "high",
+      "texture_usage": "photographic texture only; hotspot patterns (stripes, cross-hatch) encode status"
+    },
+    "composition": {
+      "hierarchy_method": "scale contrast + typographic hierarchy (Cormorant display over Manrope data)",
+      "balance_type": "asymmetric on pages, centred chrome in the viewer",
+      "flow_direction": "top-down on pages; in the viewer: look at the building → turn it → pick a unit → sheet",
+      "grouping_strategy": "proximity and hairline dividers; never boxed stats",
+      "negative_space_role": "lets photography and the render breathe; on mobile the space around the fitted facade hosts legend, floor buttons and side controls"
+    },
+    "imagery": {
+      "photo_treatment": "natural, full-bleed or inset without radius/shadow/hover zoom; graphite scrim only where text sits on media",
+      "illustration_style": "none",
+      "graphic_elements": "the white Aura logo with copper gradient #E1AA8F → #F7D6C7 → #D79370; floor and key plans",
+      "pattern_usage": "functional only: status stripes and cross-hatch on hotspots and swatches",
+      "image_shape": "rectangular, edge-to-edge"
+    },
+    "interaction_feel": {
+      "feedback_style": "instant focus ring, active scale 0.95–0.98, ivory outline on the selected unit",
+      "hover_behavior": "desktop-only hover cards and fill lift; touch selects straight into the sheet",
+      "transition_personality": "smooth glide (orbit frames scrub with the finger, power2.inOut playback)",
+      "loading_style": "quiet text status 'Učitavanje…' then a 300ms fade-in of the render; frames prefetch around the current side",
+      "microinteraction_density": "low"
+    },
+    "brand_voice_in_ui": {
+      "tone": "calm, plain, helpful; Serbian first, English twin",
+      "formality": "polite formal 'vi' (Pošaljite, Prevucite)",
+      "cta_style": "direct imperative, one per view ('Pošalji upit', 'Registrujte se')",
+      "empty_state_approach": "plain sentence plus a reset action ('Nema stanova za ove filtere' + Poništi)",
+      "error_tone": "short, non-technical, with what to do next ('Pokušajte ponovo')"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "moderate",
+      "performance_tier": "medium",
+      "fallback_strategy": "reduced motion → crossfade/instant swap; Save-Data → no frame prefetch; mobile → no backdrop blur or blurred ambient, smaller media variants, every second orbit frame",
+      "primary_technology": "Canvas 2D (orbit frame sequence) + GSAP + SVG hotspots"
+    },
+    "background_effects": {
+      "type": "video-bg",
+      "description": "Hero video of the building on / and /faze; in the viewer the side still sits on graphite (desktop adds a blurred, darkened copy of the same still as ambient fill)",
+      "technology": "HTML5 video; <img> with CSS blur(40px) brightness(.55) on desktop only",
+      "params": {
+        "color_palette": ["#1D1B18", "#433E39", "#63584F"],
+        "speed": "static (video plays at native speed)",
+        "density": "n/a",
+        "opacity": "ambient 100% at brightness .55",
+        "blend_mode": "normal"
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "none",
+      "description": "none",
+      "technology": "none",
+      "params": {
+        "count": "0",
+        "shape": "n/a",
+        "size_range": "n/a",
+        "movement_pattern": "n/a",
+        "color_behavior": "n/a",
+        "interaction": "none",
+        "spawn_area": "n/a"
+      }
+    },
+    "3d_elements": {
+      "enabled": true,
+      "type": "product-viewer",
+      "description": "Pre-rendered 121-frame orbit around the building (1920x1080 WebP) scrubbed on a canvas, so it reads as 3D without WebGL; three keyframe sides: Ulica (jug, frame 0), Bočna fasada (istok, 63), Dvorište (sever, 118)",
+      "technology": "Canvas 2D drawImage of decoded frames, GSAP tween of the frame index",
+      "params": {
+        "renderer": "Canvas 2D",
+        "lighting": "baked into the renders (warm daylight)",
+        "camera": "orbit, loop false; bearing interpolated between side keyframes for the compass",
+        "materials": "baked",
+        "geometry": "baked",
+        "post_processing": ["none"],
+        "interaction_model": "drag/swipe scrubs frames and commits at > 30% or fling; buttons and arrow keys play to the next side; per-side fit with zoom lerped during the turn"
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "none",
+      "technology": "none",
+      "params": {
+        "uniforms": "n/a",
+        "vertex_manipulation": "n/a",
+        "fragment_output": "n/a",
+        "noise_type": "n/a",
+        "distortion": "n/a"
+      }
+    },
+    "scroll_effects": {
+      "parallax": { "enabled": false, "layers": "0", "depth_range": "n/a", "speed_curve": "n/a" },
+      "scroll_triggered_animations": {
+        "enabled": true,
+        "trigger_points": "85% of the viewport, once",
+        "animation_type": "fade-up (opacity + 24px rise, 600ms power3.out), 80ms stagger on groups; counters only on stats rows",
+        "scrub_behavior": "none (not scrubbed)"
+      },
+      "scroll_morphing": { "enabled": false, "description": "none" }
+    },
+    "text_effects": {
+      "type": "none",
+      "description": "Text only fades/rises with its block; no split-letter effects",
+      "technology": "GSAP",
+      "params": {
+        "split_strategy": "none",
+        "animation_per_unit": "n/a",
+        "stagger": "80ms between blocks",
+        "effect_style": "n/a"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "none",
+      "description": "native cursor; pointer on hotspots",
+      "params": {
+        "shape": "native",
+        "size": "native",
+        "blend_mode": "normal",
+        "trail": "none",
+        "interaction_zone": "n/a"
+      }
+    },
+    "image_effects": {
+      "type": "reveal-clip",
+      "description": "Media intro scale 1.06 → 1 with opacity; side crossfade with ±4% parallax and scale 1.03 → 1 when orbit frames are not ready",
+      "technology": "GSAP",
+      "params": {
+        "filter_pipeline": "desktop ambient: blur + brightness + saturate",
+        "hover_transform": "none (imagery sits still)",
+        "reveal_animation": "opacity + scale",
+        "distortion_type": "none"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": true,
+      "style": "frosted-layers",
+      "params": {
+        "blur_radius": "18px",
+        "transparency": "paper at 82%",
+        "border_treatment": "1px ivory 12% hairline",
+        "shadow_type": "none",
+        "light_source_angle": "n/a"
+      }
+    },
+    "canvas_drawings": {
+      "enabled": true,
+      "type": "pattern-fill",
+      "description": "Orbit frame canvas (see 3d_elements); no generative drawing",
+      "technology": "Canvas 2D",
+      "params": {
+        "draw_method": "drawImage of the nearest decoded frame",
+        "animation_loop": "GSAP onUpdate during scrub/playback only (idle = static <img>)",
+        "color_scheme": "photographic",
+        "responsiveness": "canvas sized to the media, scaled with the shared transformed frame",
+        "interaction": "drag/swipe scrub"
+      }
+    },
+    "svg_animations": {
+      "enabled": true,
+      "type": "decorative-loop",
+      "description": "Hotspot polygons in media pixel space (fill-opacity transitions, ivory selection outline); compass view-cone rotated by the live bearing (desktop)",
+      "params": {
+        "animation_method": "CSS transitions + GSAP-driven transform",
+        "path_morphing": "none",
+        "stroke_animation": "none",
+        "filter_effects": "none"
+      }
+    },
+    "composite_notes": "The signature is the building: still <img> + orbit canvas + SVG hotspots share one transformed box, so polygons never drift. Desktop layers a blurred ambient copy and glass chrome over it; on mid-range phones those blurs are the main GPU cost and are dropped. The measured palette is dominated by facade/ambient greys; tokens above are the source of truth."
+  },
+  "mobile_viewer": {
+    "scope": "/stanovi and /en/apartments below 1024px (portrait and phone landscape)",
+    "audience": "40–65, often not tech-savvy: obvious, forgiving, readable, easy to tap, one-handed",
+    "touch_targets": "≥ 48×48px, ≥ 8px apart",
+    "type": "body ≥ 16px (17px --text-aura-body), primary labels 17–18px (--text-aura-lead 18px), nothing important below 15px (--text-aura-label); survives 130–150% font scaling (no fixed text heights, chrome measured at runtime)",
+    "gesture_model": "one gesture = one meaning: horizontal swipe always turns the building (orbit scrub, snap); pinch / double-tap zooms; only while zoomed does one finger pan; 'Vrati ceo prikaz' resets",
+    "layout": "whole facade fits (per-side fit, zoom lerped during the turn); compact legend always visible at the top; elevator-style floor buttons (P–7) on the right; bottom: three named side buttons + Zgrada/Lista switch",
+    "surfaces": "solid surface instead of glass/blur; no blurred ambient",
+    "sheets": "bottom sheets with drag handle and a text 'Zatvori'; the system back gesture closes the sheet (history entry); right-docked in phone landscape"
+  }
+}

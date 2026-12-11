@@ -1,0 +1,4228 @@
+{
+  "360x740-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 358,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 318,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 358,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 318,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Ime",
+          "px": 14.7
+        },
+        {
+          "text": "Prezime",
+          "px": 14.7
+        },
+        {
+          "text": "E-mail adresa",
+          "px": 14.7
+        },
+        {
+          "text": "Telefon (opciono)",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        },
+        {
+          "name": "Zatvori filtere",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "1 soba",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "2 sobe",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "3 sobe",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "4 sobe",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "Od sprata",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "Do sprata",
+          "w": 160,
+          "h": 44
+        },
+        {
+          "name": "Najmanja površina",
+          "w": 328,
+          "h": 44
+        },
+        {
+          "name": "Najveća površina",
+          "w": 328,
+          "h": 44
+        },
+        {
+          "name": "Samo slobodni",
+          "w": 328,
+          "h": 44
+        },
+        {
+          "name": "Poništi filtere",
+          "w": 107,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "Broj soba",
+          "px": 14.7
+        },
+        {
+          "text": "1 soba",
+          "px": 14.7
+        },
+        {
+          "text": "4 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "Sprat",
+          "px": 14.7
+        },
+        {
+          "text": "Površina",
+          "px": 14.7
+        },
+        {
+          "text": "33 m²",
+          "px": 14.7
+        },
+        {
+          "text": "122 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Samo slobodni",
+          "px": 14.7
+        },
+        {
+          "text": "Prikazano 71 od 71",
+          "px": 14.7
+        },
+        {
+          "text": "Poništi filtere",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "Registrujte se",
+          "w": 265,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        },
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 154,
+      "p50": 16.7,
+      "p95": 50,
+      "max": 83.4,
+      "over50ms": 2
+    }
+  },
+  "390x844-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 388,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 348,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Površina stana",
+          "px": 14.7
+        },
+        {
+          "text": "Terasa",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 388,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 348,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "Registrujte se",
+          "w": 341,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Površina stana",
+          "px": 14.7
+        },
+        {
+          "text": "Terasa",
+          "px": 14.7
+        },
+        {
+          "text": "Ime",
+          "px": 14.7
+        },
+        {
+          "text": "Prezime",
+          "px": 14.7
+        },
+        {
+          "text": "E-mail adresa",
+          "px": 14.7
+        },
+        {
+          "text": "Telefon (opciono)",
+          "px": 14.7
+        },
+        {
+          "text": "Pročitao/la sam i razumeo/la obaveštenje",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-106",
+          "px": 14.7
+        },
+        {
+          "text": "45,98 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-107",
+          "px": 14.7
+        },
+        {
+          "text": "74,86 m²",
+          "px": 14.7
+        },
+        {
+          "text": "245.999 €",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        },
+        {
+          "name": "Zatvori filtere",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "1 soba",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "2 sobe",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "3 sobe",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "4 sobe",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "Od sprata",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "Do sprata",
+          "w": 175,
+          "h": 44
+        },
+        {
+          "name": "Najmanja površina",
+          "w": 358,
+          "h": 44
+        },
+        {
+          "name": "Najveća površina",
+          "w": 358,
+          "h": 44
+        },
+        {
+          "name": "Samo slobodni",
+          "w": 358,
+          "h": 44
+        },
+        {
+          "name": "Poništi filtere",
+          "w": 107,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-106",
+          "px": 14.7
+        },
+        {
+          "text": "45,98 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-107",
+          "px": 14.7
+        },
+        {
+          "text": "74,86 m²",
+          "px": 14.7
+        },
+        {
+          "text": "245.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "Broj soba",
+          "px": 14.7
+        },
+        {
+          "text": "1 soba",
+          "px": 14.7
+        },
+        {
+          "text": "4 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "Sprat",
+          "px": 14.7
+        },
+        {
+          "text": "Površina",
+          "px": 14.7
+        },
+        {
+          "text": "33 m²",
+          "px": 14.7
+        },
+        {
+          "text": "122 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Samo slobodni",
+          "px": 14.7
+        },
+        {
+          "text": "Prikazano 71 od 71",
+          "px": 14.7
+        },
+        {
+          "text": "Poništi filtere",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "Registrujte se",
+          "w": 291,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        },
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 152,
+      "p50": 16.7,
+      "p95": 50,
+      "max": 83.3,
+      "over50ms": 2
+    }
+  },
+  "412x915-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 410,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 370,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Površina stana",
+          "px": 14.7
+        },
+        {
+          "text": "Terasa",
+          "px": 14.7
+        },
+        {
+          "text": "Ukupno",
+          "px": 14.7
+        },
+        {
+          "text": "Sobe",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 410,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 370,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "Registrujte se",
+          "w": 363,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Površina stana",
+          "px": 14.7
+        },
+        {
+          "text": "Terasa",
+          "px": 14.7
+        },
+        {
+          "text": "Ukupno",
+          "px": 14.7
+        },
+        {
+          "text": "Sobe",
+          "px": 14.7
+        },
+        {
+          "text": "Ime",
+          "px": 14.7
+        },
+        {
+          "text": "Prezime",
+          "px": 14.7
+        },
+        {
+          "text": "E-mail adresa",
+          "px": 14.7
+        },
+        {
+          "text": "Telefon (opciono)",
+          "px": 14.7
+        },
+        {
+          "text": "Pročitao/la sam i razumeo/la obaveštenje",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-106",
+          "px": 14.7
+        },
+        {
+          "text": "45,98 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-107",
+          "px": 14.7
+        },
+        {
+          "text": "74,86 m²",
+          "px": 14.7
+        },
+        {
+          "text": "245.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-108",
+          "px": 14.7
+        },
+        {
+          "text": "51,02 m²",
+          "px": 14.7
+        },
+        {
+          "text": "178.999 €",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        },
+        {
+          "name": "Zatvori filtere",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "1 soba",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "2 sobe",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "3 sobe",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "4 sobe",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "Od sprata",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "Do sprata",
+          "w": 186,
+          "h": 44
+        },
+        {
+          "name": "Najmanja površina",
+          "w": 380,
+          "h": 44
+        },
+        {
+          "name": "Najveća površina",
+          "w": 380,
+          "h": 44
+        },
+        {
+          "name": "Samo slobodni",
+          "w": 380,
+          "h": 44
+        },
+        {
+          "name": "Poništi filtere",
+          "w": 107,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "A1-101",
+          "px": 14.7
+        },
+        {
+          "text": "61,9 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Nije u prodaji",
+          "px": 14.7
+        },
+        {
+          "text": "A1-102",
+          "px": 14.7
+        },
+        {
+          "text": "56,37 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Rezervisan",
+          "px": 14.7
+        },
+        {
+          "text": "168.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-103",
+          "px": 14.7
+        },
+        {
+          "text": "43,1 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-104",
+          "px": 14.7
+        },
+        {
+          "text": "49,8 m²",
+          "px": 14.7
+        },
+        {
+          "text": "173.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-105",
+          "px": 14.7
+        },
+        {
+          "text": "49,63 m²",
+          "px": 14.7
+        },
+        {
+          "text": "174.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-106",
+          "px": 14.7
+        },
+        {
+          "text": "45,98 m²",
+          "px": 14.7
+        },
+        {
+          "text": "A1-107",
+          "px": 14.7
+        },
+        {
+          "text": "74,86 m²",
+          "px": 14.7
+        },
+        {
+          "text": "245.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-108",
+          "px": 14.7
+        },
+        {
+          "text": "51,02 m²",
+          "px": 14.7
+        },
+        {
+          "text": "178.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "Broj soba",
+          "px": 14.7
+        },
+        {
+          "text": "1 soba",
+          "px": 14.7
+        },
+        {
+          "text": "4 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "Sprat",
+          "px": 14.7
+        },
+        {
+          "text": "Površina",
+          "px": 14.7
+        },
+        {
+          "text": "33 m²",
+          "px": 14.7
+        },
+        {
+          "text": "122 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Samo slobodni",
+          "px": 14.7
+        },
+        {
+          "text": "Prikazano 71 od 71",
+          "px": 14.7
+        },
+        {
+          "text": "Poništi filtere",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "Registrujte se",
+          "w": 309,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        },
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 153,
+      "p50": 16.7,
+      "p95": 50,
+      "max": 83.4,
+      "over50ms": 2
+    }
+  },
+  "844x390-landscape-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 842,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 38
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži sve detalje",
+          "w": 842,
+          "h": 44
+        },
+        {
+          "name": "Zatvori detalje stana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Pošalji upit",
+          "w": 802,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "+ PDV",
+          "px": 14.7
+        },
+        {
+          "text": "Parking mesto",
+          "px": 14.7
+        },
+        {
+          "text": ":",
+          "px": 14.7
+        },
+        {
+          "text": "Cena na upit",
+          "px": 14.7
+        },
+        {
+          "text": "Površina stana",
+          "px": 14.7
+        },
+        {
+          "text": "Terasa",
+          "px": 14.7
+        },
+        {
+          "text": "Ime",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 20
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 38
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Filteri",
+          "w": 70,
+          "h": 44
+        },
+        {
+          "name": "Spratu",
+          "w": 71,
+          "h": 40
+        },
+        {
+          "name": "Površini",
+          "w": 76,
+          "h": 40
+        },
+        {
+          "name": "Ceni",
+          "w": 56,
+          "h": 40
+        },
+        {
+          "name": "Zatvori filtere",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "1 soba",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "2 sobe",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "3 sobe",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "4 sobe",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "Od sprata",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "Do sprata",
+          "w": 402,
+          "h": 44
+        },
+        {
+          "name": "Najmanja površina",
+          "w": 812,
+          "h": 44
+        },
+        {
+          "name": "Najveća površina",
+          "w": 812,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Sortiraj po",
+          "px": 14.7
+        },
+        {
+          "text": "Spratu",
+          "px": 14.7
+        },
+        {
+          "text": "Površini",
+          "px": 14.7
+        },
+        {
+          "text": "Ceni",
+          "px": 14.7
+        },
+        {
+          "text": "A1-001",
+          "px": 14.7
+        },
+        {
+          "text": "Prizemlje",
+          "px": 14.7
+        },
+        {
+          "text": "3 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "58,25 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Slobodan",
+          "px": 14.7
+        },
+        {
+          "text": "191.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-002",
+          "px": 14.7
+        },
+        {
+          "text": "2 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "42,36 m²",
+          "px": 14.7
+        },
+        {
+          "text": "146.999 €",
+          "px": 14.7
+        },
+        {
+          "text": "A1-100",
+          "px": 14.7
+        },
+        {
+          "text": "1. sprat",
+          "px": 14.7
+        },
+        {
+          "text": "47,5 m²",
+          "px": 14.7
+        },
+        {
+          "text": "Prodat",
+          "px": 14.7
+        },
+        {
+          "text": "—",
+          "px": 14.7
+        },
+        {
+          "text": "Broj soba",
+          "px": 14.7
+        },
+        {
+          "text": "1 soba",
+          "px": 14.7
+        },
+        {
+          "text": "4 sobe",
+          "px": 14.7
+        },
+        {
+          "text": "Sprat",
+          "px": 14.7
+        },
+        {
+          "text": "Površina",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 38
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Aura Voždovac, početna",
+          "w": 83,
+          "h": 44
+        },
+        {
+          "name": "WhatsApp",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "name": "Otvori meni",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zatvori",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "Registrujte se",
+          "w": 343,
+          "h": 44
+        },
+        {
+          "name": "Prethodna strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Sledeća strana",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Zgrada",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Lista",
+          "w": 40,
+          "h": 36
+        },
+        {
+          "name": "Filteri",
+          "w": 46,
+          "h": 40
+        },
+        {
+          "name": "Prikaži legendu",
+          "w": 129,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Ulica",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Bočna fasada",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "Prikaži stranu Dvorište",
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        },
+        {
+          "text": "Dodirnite stan na zgradi",
+          "px": 14.7
+        },
+        {
+          "text": ".",
+          "px": 14.7
+        },
+        {
+          "text": "Prevucite fasadu, na ivici se zgrada okr",
+          "px": 14.7
+        },
+        {
+          "text": "Jug",
+          "px": 13.3
+        },
+        {
+          "text": "Zgrada",
+          "px": 14.7
+        },
+        {
+          "text": "Lista",
+          "px": 14.7
+        },
+        {
+          "text": "Filteri",
+          "px": 14.7
+        },
+        {
+          "text": "Prikaži legendu",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 38
+      }
+    }
+  },
+  "360x740-font130": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    }
+  },
+  "412x915-font130": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "Zgrada",
+          "w": 52,
+          "h": 47
+        },
+        {
+          "name": "Lista",
+          "w": 52,
+          "h": 47
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 32,
+        "median": 44,
+        "count": 32
+      }
+    }
+  }
+}
