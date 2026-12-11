@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import { IMG, homeHref, navLinks, type Locale } from "@/lib/aura/nav";
 import { btnPrimary } from "@/lib/aura/ui";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { LangSwitcher } from "./LangSwitcher";
 
 type MobileDrawerProps = {
@@ -25,6 +27,9 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
   const pathname = usePathname();
   const d = dictionary[locale];
   const hidden = breakpoint === "lg" ? "lg:hidden" : breakpoint === "md" ? "md:hidden" : "";
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogFocus(open, onClose, panelRef, closeRef);
 
   return (
     <>
@@ -36,6 +41,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
         aria-hidden="true"
       />
       <aside
+        ref={panelRef}
         className={`fixed top-0 right-0 z-[70] flex h-dvh w-[85%] max-w-sm flex-col border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${hidden} ${
           open ? "translate-x-0" : "invisible translate-x-full"
         }`}
@@ -47,6 +53,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
             <img src={`${IMG}/aura-logo.svg`} alt="Aura Logo" className="h-auto w-32" />
           </Link>
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             className={`-mr-2 grid size-11 place-items-center rounded-aura-control text-aura-ink-muted transition-colors duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:opacity-70 ${focus}`}

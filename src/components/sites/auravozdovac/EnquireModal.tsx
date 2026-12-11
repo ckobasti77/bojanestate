@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, h3 } from "@/lib/aura/ui";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { Honeypot } from "./Honeypot";
 
 type EnquireModalProps = {
@@ -39,6 +40,9 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
   const [error, setError] = useState("");
   const [website, setWebsite] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useDialogFocus(open, onClose, dialogRef, closeRef);
 
   useEffect(() => {
     if (!open) return;
@@ -94,12 +98,15 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
         className={`fixed top-0 right-0 z-[90] h-dvh w-full overflow-y-auto border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-120 ${
           open ? "translate-x-0" : "invisible translate-x-full"
         }`}
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={d.title}
+        data-open={open ? "true" : "false"}
       >
         <div className="flex h-16 items-center justify-end border-b border-aura-line px-4">
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             className="grid size-11 place-items-center rounded-aura-control text-aura-ink-muted transition-[background-color,color,transform] duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus"

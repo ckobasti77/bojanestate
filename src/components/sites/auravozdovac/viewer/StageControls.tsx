@@ -19,7 +19,7 @@ function SideSwitcher({ compact }: { compact?: boolean }) {
         <ChevronLeft className="size-5" aria-hidden="true" />
       </button>
       <p
-        className={`grid text-center leading-tight ${compact ? "w-24" : "w-36"}`}
+        className={`grid text-center leading-tight ${compact ? "w-28" : "w-36"}`}
         aria-live="polite"
         aria-atomic="true"
       >
