@@ -1,6 +1,10 @@
 // Generated from source dictionaries (auravozdovac.rs) — do not hand-edit strings here.
+// Exception: `viewer` (the native apartment viewer) is hand-authored in ./viewer-dictionary.ts.
+import { viewerStrings } from "./viewer-dictionary";
+
 export const dictionary = {
   sr: {
+  "viewer": viewerStrings.sr,
   "contact": "Kontakt",
   "submit": "Pošalji",
   "about": "O nama",
@@ -288,6 +292,7 @@ export const dictionary = {
   }
 },
   en: {
+  "viewer": viewerStrings.en,
   "contact": "Contact",
   "submit": "Submit",
   "about": "About us",
