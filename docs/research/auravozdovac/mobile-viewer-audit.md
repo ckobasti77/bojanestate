@@ -103,3 +103,39 @@
 - A one-time animated hint.
 
 This audit does not contradict the model. Findings 1, 2, 5, 6 and 12 are what it removes.
+
+---
+
+## After the rework (branch `mobile-and-login-fixes`, 2026-12-12)
+
+**Evidence**
+- Production build (`next start`) on :3100.
+- Screenshots and report: `docs/design-references/mobile-audit/after/`, same script and viewports as before.
+- E2E: `e2e/viewer-mobile.spec.ts` with real touch through CDP `Input.dispatchTouchEvent`. 7 tests × 5 projects (360×740, 390×844, 412×915, 844×390 landscape, 360×740 at 130% font): **35/35 pass**.
+
+| Metric | Before | After |
+|---|---|---|
+| Controls under 48 px: viewer / unit / list / filters | 12 / 15 / 10 / 21 | 0 / 0 / 0 / 0, at every size and at 130% |
+| Text runs under 15 px: viewer / list / filters (360) | 8 / 37 / 47 | 0 / 0 / 0 |
+| Horizontal page overflow | 0 | 0 |
+| Turn at 4× CPU throttling (p50 / p95 / max) | 16.7 / 50 / 83 ms, 2 frames over 50 ms | 16.7 / 16.8 / 33 ms, 0 frames over 50 ms |
+| "Lista" reachable at 130% font | no (pushed off screen) | yes |
+| Swipe meaning | pans first, turns only at the edge | always turns (e2e: a short swipe springs back with no residual pan; a full swipe changes `strana`) |
+
+**What the e2e tests prove** (each at all 5 sizes):
+- A swipe turns the building and never pans it. The narrow side is shown larger than the wide one (dynamic zoom).
+- Pinch zooms in; one finger then pans without changing the side; "Vrati ceo prikaz" returns to the exact fit.
+- Double tap zooms in, and a second double tap zooms out.
+- Floor, then apartment, takes 2 taps. The sheet has "Pošalji upit", `tel:` and a WhatsApp link with prefilled text.
+- `history.back()`, which is what the system back gesture does, closes the unit sheet, then the floor sheet, and stays on `/stanovi`.
+- Tapping the building opens the nearest unit.
+- No horizontal overflow. `overscroll-behavior: none`. A pull-down on the stage neither reloads nor scrolls the page.
+- Every visible control is at least 48×48 px, with text at least 15 px.
+- The first-visit hint shows once.
+
+**Remaining or known**
+- **EnquireModal checkboxes:** the inputs are 20 px, but the whole label row is the ≥ 48 px target.
+- **Pull-to-refresh** cannot be emulated in headless Chromium. Covered by `overscroll-behavior` and by the no-reload check; confirm on the phone.
+- **WebKit / iOS Safari:** not run (host dependencies missing).
+- **Physical Samsung:** not tested. See the hand-test checklist in the handover.
+- **Desktop:** screenshots at 1440 and 1280 (viewer, unit panel, list, after a turn) match the live site. The one intended change is that the framing now blends during a turn instead of after it.

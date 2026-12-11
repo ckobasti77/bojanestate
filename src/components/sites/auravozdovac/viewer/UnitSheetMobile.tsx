@@ -85,12 +85,10 @@ function UnitBody({ unit, neighbors, dialogRef, onSelect, onEnquire, t, locale }
   const orientationLabel = unit.orientation ? (t.orientations as Record<string, string>)[unit.orientation] : null;
   const viewLabel = unit.view ? ((t.views as Record<string, string>)[unit.view] ?? unit.view) : null;
 
+  // Sprat, sobe and the total area are already the big tiles above: the list adds the rest.
   const facts: [string, string][] = [
     [t.unit.areaNet, formatArea(unit.areaNet, locale)],
     [t.unit.terrace, formatArea(unit.terrace, locale)],
-    [t.unit.areaTotal, formatArea(unit.areaTotal, locale)],
-    [t.unit.rooms, String(unit.rooms)],
-    [t.unit.floor, floorText(t, unit.floor)],
     [t.unit.lamela, unit.lamela],
   ];
   if (orientationLabel) facts.push([t.unit.orientation, orientationLabel]);

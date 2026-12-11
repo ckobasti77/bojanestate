@@ -81,7 +81,8 @@ async function shot(page, file) {
 }
 
 async function clickByName(page, re) {
-  const el = page.getByRole("button", { name: re }).filter({ visible: true }).first();
+  let el = page.getByRole("button", { name: re }).filter({ visible: true }).first();
+  if ((await el.count()) === 0) el = page.getByRole("radio", { name: re }).filter({ visible: true }).first();
   if ((await el.count()) === 0) return false;
   await el.tap().catch(() => el.click());
   return true;
@@ -108,7 +109,6 @@ for (const fs_ of FONT_SCALES) {
         document.addEventListener("DOMContentLoaded", apply);
       }, fs_.scale);
     }
-    // Keep the one-time hint from covering every screenshot after the first.
     const page = await context.newPage();
     const r = (report[key] = {});
 

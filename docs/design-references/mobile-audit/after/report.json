@@ -1,0 +1,449 @@
+{
+  "360x740-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 14,
+        "median": 20,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 14,
+        "median": 19,
+        "count": 38
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 14,
+        "median": 19,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 14,
+        "median": 20,
+        "count": 38
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 191,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3,
+      "over50ms": 0
+    }
+  },
+  "390x844-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 16,
+        "median": 22,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 18,
+        "median": 25,
+        "count": 38
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 18,
+        "median": 25,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 18,
+        "median": 25,
+        "count": 38
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 18,
+        "median": 25,
+        "count": 38
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 16,
+        "median": 22,
+        "count": 38
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 190,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.4,
+      "over50ms": 0
+    }
+  },
+  "412x915-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 27,
+        "count": 38
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        },
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 27,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 27,
+        "count": 38
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 27,
+        "count": 38
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    },
+    "perfTurnCpu4x": {
+      "samples": 190,
+      "p50": 16.7,
+      "p95": 16.8,
+      "max": 33.3,
+      "over50ms": 0
+    }
+  },
+  "844x390-landscape-font100": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 13,
+        "median": 18,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 26,
+        "count": 38
+      }
+    },
+    "enquiry": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "INPUT",
+          "w": 20,
+          "h": 20
+        }
+      ],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 26,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 21,
+        "median": 30,
+        "count": 38
+      }
+    },
+    "filters": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 21,
+        "median": 30,
+        "count": 38
+      }
+    },
+    "drawer": {
+      "overflowX": 0,
+      "smallTargets": [
+        {
+          "name": "SR",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "name": "EN",
+          "w": 36,
+          "h": 36
+        }
+      ],
+      "smallText": [
+        {
+          "text": "SR",
+          "px": 14.7
+        },
+        {
+          "text": "EN",
+          "px": 14.7
+        }
+      ],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 26,
+        "count": 38
+      }
+    }
+  },
+  "360x740-font130": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 24,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 24,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    }
+  },
+  "412x915-font130": {
+    "viewer": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 17,
+        "median": 23,
+        "count": 38
+      }
+    },
+    "unit": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 13,
+        "median": 17,
+        "count": 38
+      }
+    },
+    "list": {
+      "overflowX": 0,
+      "smallTargets": [],
+      "smallText": [],
+      "hotspotMinSide": {
+        "min": 19,
+        "median": 27,
+        "count": 38
+      }
+    }
+  }
+}
