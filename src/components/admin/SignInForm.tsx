@@ -36,6 +36,8 @@ export function SignInForm() {
         setError(`Previše pokušaja. Pokušajte ponovo za ${Math.ceil(err.retryAfterMs / 1000)} s.`);
         break;
       case "OTHER_ERROR":
+        // The visitor sees a generic message; the real cause goes to the console.
+        console.error("[prijava] sign-in failed:", err.error, err.cause);
         setError(
           String(err.cause ?? "").includes("NOT_AN_ADMIN")
             ? "Ovaj nalog nema pristup CRM-u."
@@ -44,6 +46,7 @@ export function SignInForm() {
         break;
       default:
         err satisfies never;
+        console.error("[prijava] sign-in failed with an unknown result:", err);
         setError("Prijava trenutno ne radi. Pokušajte ponovo.");
     }
   }

@@ -2,6 +2,8 @@
 
 Privatni CRM za prodajni tim: `/admin` (noindex, `robots.txt` ga isključuje). Backend je Convex (`convex/`), a prijava ide preko Convex Auth v2 (email kao korisničko ime + lozinka).
 
+**Deploy na produkciju, env promenljive i admini na dev-u i prod-u: [DEPLOY.md](./DEPLOY.md).**
+
 ## Admini (samo preko CLI-ja, nema javne registracije)
 Dodaj `--prod` za produkcioni deployment.
 

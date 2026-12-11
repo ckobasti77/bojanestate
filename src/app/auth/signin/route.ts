@@ -1,3 +1,3 @@
-import { auth } from "@/lib/serverAuth";
+import { auth, withAuthErrorLog } from "@/lib/serverAuth";
 
-export const POST = auth.convexProxyHandler;
+export const POST = withAuthErrorLog("auth/signin", auth.convexProxyHandler, { logBody: true });

@@ -1,3 +1,3 @@
-import { auth } from "@/lib/serverAuth";
+import { auth, withAuthErrorLog } from "@/lib/serverAuth";
 
-export const POST = auth.signOutHandler;
+export const POST = withAuthErrorLog("auth/signout", auth.signOutHandler, { logBody: false });

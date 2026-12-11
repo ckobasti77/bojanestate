@@ -11,6 +11,7 @@ export const createUser = internalMutation({
   },
   returns: v.id("users"),
   handler: async () => {
+    console.error("users.createUser: refused, sign-up is disabled (accounts come from admins:create)");
     throw new ConvexError({ code: "SIGN_UP_DISABLED" });
   },
 });
@@ -28,9 +29,14 @@ export const onSignIn = internalMutation({
       .withIndex("by_userId", (q) => q.eq("userId", userId))
       .unique();
     if (admin === null || !admin.active) {
+      console.warn("users.onSignIn: refused", {
+        userId,
+        reason: admin === null ? "no_admin_row" : "inactive",
+      });
       throw new ConvexError({ code: "NOT_AN_ADMIN" });
     }
     await ctx.db.patch("admins", admin._id, { lastSignInAt: Date.now() });
+    console.log("users.onSignIn: admin signed in", { adminId: admin._id });
     return null;
   },
 });

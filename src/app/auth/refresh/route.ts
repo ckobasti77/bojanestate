@@ -1,3 +1,3 @@
-import { auth } from "@/lib/serverAuth";
+import { auth, withAuthErrorLog } from "@/lib/serverAuth";
 
-export const POST = auth.refreshHandler;
+export const POST = withAuthErrorLog("auth/refresh", auth.refreshHandler, { logBody: false });
