@@ -57,7 +57,7 @@ export function StanoviLumiereEmbed({ locale }: { locale: Locale }) {
           </Link>
         </div>
       </main>
-      <WhatsAppFloat />
+      <WhatsAppFloat floating />
     </div>
   );
 }

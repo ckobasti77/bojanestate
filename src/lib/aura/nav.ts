@@ -2,11 +2,11 @@ export type Locale = "sr" | "en";
 
 // Nav link table extracted from the source site's nav bundle (SR <-> EN).
 export const navLinks = [
-  { sr: { href: "/lokacija", label: "LOKACIJA" }, en: { href: "/en/location", label: "LOCATION" } },
-  { sr: { href: "/stanovi", label: "STANOVI" }, en: { href: "/en/apartments", label: "APARTMENTS" } },
-  { sr: { href: "/faze", label: "FAZE" }, en: { href: "/en/phases", label: "PHASES" } },
-  { sr: { href: "/o-nama", label: "O INVESTITORU" }, en: { href: "/en/about-us", label: "ABOUT US" } },
-  { sr: { href: "/kontakt", label: "KONTAKT" }, en: { href: "/en/contact", label: "CONTACT" } },
+  { sr: { href: "/lokacija", label: "Lokacija" }, en: { href: "/en/location", label: "Location" } },
+  { sr: { href: "/stanovi", label: "Stanovi" }, en: { href: "/en/apartments", label: "Apartments" } },
+  { sr: { href: "/faze", label: "Faze" }, en: { href: "/en/phases", label: "Phases" } },
+  { sr: { href: "/o-nama", label: "O investitoru" }, en: { href: "/en/about-us", label: "About us" } },
+  { sr: { href: "/kontakt", label: "Kontakt" }, en: { href: "/en/contact", label: "Contact" } },
 ] as const;
 
 const pathSwitch: Record<string, string> = {

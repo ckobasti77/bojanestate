@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { auraFontVariables } from "@/lib/aura/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,7 +34,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sr" className="h-full antialiased">
+    <html lang="sr" className={`${auraFontVariables} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Marks that scripts run, before first paint, so scroll reveals can pre-hide (globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         {/* Cloudflare Turnstile — same sitekey as the source site. The widget is

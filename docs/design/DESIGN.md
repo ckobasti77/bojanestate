@@ -3,10 +3,10 @@
 The locked system for the redesign phase. Every Hallmark run reads this first. Change it on
 purpose; the file is the rule.
 
-**Scope today:** the apartment viewer (`/stanovi`, `/en/apartments`) only. The rest of the
-site still wears the cloned teal + copper look and moves onto this system in later sessions,
-page by page. Shared components that appear inside the viewer (EnquireModal, MobileDrawer,
-WhatsAppFloat) take a `tone="viewer"` prop until the site migrates; then the prop goes away.
+**Scope:** the whole site — the apartment viewer (`/stanovi`, `/en/apartments`, app scope) and
+the marketing pages (`/`, `/lokacija`, `/faze`, `/o-nama`, `/kontakt` and their `/en/...` twins,
+page scope, see **Site** below). Shared components (EnquireModal, MobileDrawer, WhatsAppFloat)
+have one skin; the old `tone="viewer"` prop is gone.
 
 ## System
 - Genre: editorial (residential real estate), viewer built at **app scope** (a tool someone
@@ -84,7 +84,8 @@ Sold units stay visible and clickable, but de-emphasised. Filtered-out units dro
   (`--aura-radius-panel`), chips pill. One radius per nesting level.
 - Controls 36–40px tall, 44px hit target on touch.
 - Layers (viewer): stage 0 · hotspots 10 · stage chrome 20 · list / filters 30 · unit sheet 40 ·
-  header 50 · drawer / modal keep their existing z-index.
+  header 50. Site-wide: WhatsApp 40 · site header 50 · drawer scrim 60 / drawer 70 ·
+  enquiry scrim 80 / sheet 90.
 
 ## Stage behaviour (viewer)
 - The still / frame sequence and the hotspot SVG share one transformed box sized to the media,
@@ -114,6 +115,70 @@ Sold units stay visible and clickable, but de-emphasised. Filtered-out units dro
 - Chips (filters, legend): pill, `--aura-raised`, selected = ivory fill + paper text.
 - Every control has hover, active, focus-visible (instant copper ring), disabled and
   selected states.
+
+## Site (marketing pages)
+The pages share the viewer's tokens, faces and controls; what follows is what page scope adds.
+
+- **Genre / posture:** editorial, restrained. One idea per screen, set big; fullness comes from
+  photography and scale, never from more words. Signature: the building in motion — the hero
+  video on `/` and `/faze`, the full-bleed photograph on `/lokacija`.
+- **Surfaces — graphite and the ivory band.** No new hues: the site alternates the graphite paper
+  (`--aura-paper`, `--aura-surface`) with an **ivory band**: `class="aura-light"` on a section
+  flips the same tokens (paper = `--aura-ivory` #F3EEE6, ink = `--aura-graphite` #1D1B18, muted /
+  faint / lines / surfaces derived with `color-mix` from those two), so every `bg-aura-*` /
+  `text-aura-*` utility inside follows. Raw values: `--aura-graphite`, `--aura-ivory` (never use
+  them directly in a page; use the semantic tokens).
+  - Hero and footer are always graphite. Never two ivory bands in a row; at most one ivory band
+    per two graphite ones on a page.
+  - On ivory, copper is **never text** (2.3:1): only the primary button fill (text stays
+    `--aura-on-accent`) and hairline decorations (underline, a 1px rule). Focus ring on ivory is
+    graphite (`--aura-focus` is remapped).
+- **Type (page scale, 1.25 above the app scale):** `--text-aura-5xl` (section heads, ≈36→49px),
+  `--text-aura-6xl` (≈40→61px), `--text-aura-7xl` (page H1, ≈44→76px), all fluid below md.
+  Cormorant 600 for H1–H3 and big figures (tabular, `.num`), Manrope for everything else.
+  Sentence case everywhere (the dictionary was converted); no tracked capitals, no eyebrows, no
+  middle-dot meta. Body 16px min, lead 19.2px, measure ≤ 65ch.
+  `cn()` knows the aura type scale (tailwind-merge config in `src/lib/utils.ts`), so recipes can
+  be merged with overrides. Class recipes: `src/lib/aura/ui.ts` (`display`, `h2`, `h3`, `figure`, `lead`, `body`, `label`,
+  `btnPrimary`, `btnSecondary`, `btnIcon`, `textLink`). Pages build from these.
+- **Space:** container `aura-container` (1240px content, gutters 20 / 32 / 48px at base / md / lg;
+  at 1920 the gutters grow, the measure does not). Section rhythm `aura-section`
+  (padding-block 64 / 96 / 128px). One column gap per page: `gap-x-8 lg:gap-x-16`.
+  Fixed header is 64px (72px at lg): media heroes run under it; text-first heroes add
+  `pt-16 lg:pt-18` on top of their own spacing.
+- **Images:** photographs are the material. Full-bleed: no radius. Inset photographs: no radius,
+  no shadow, no hover zoom (imagery sits still); captions sit **under** the picture in `label`
+  style, never on a gradient over it. Forms and panels: 16px radius; controls 10px.
+  Hero video/photo may carry a graphite scrim (`bg-aura-scrim` or a gradient from
+  `--aura-paper`) only where text sits on it.
+- **Icons:** the SVGs in `public/sites/auravozdovac/icons` (some carry the old green) are drawn
+  through `<AuraIcon src>` (CSS mask), so their colour is `currentColor`, copper by default.
+  The mask reads alpha: icons must be SVG or transparent PNG. Three Faze PNGs
+  (`ikonica-poslovni-prostor.png`, `IKONICA-OSTAVE.png`, `charger-icon.png`) are opaque
+  copper-on-green, so `faze.tsx` keys them to copper with blend modes (graphite only) until they
+  are re-exported as SVG.
+- **Hero patterns:** media hero (video / photo full-bleed, H1 bottom-left over a scrim from
+  `--aura-paper`; the video's pause control sits at `bottom-24 right-5`, clear of WhatsApp) on
+  `/`, `/lokacija`, `/faze`; split hero (5/12 text, 7/12 photograph or form panel) on `/o-nama`
+  and `/kontakt`. Text-first heroes put `pt-16 lg:pt-18` on the `PageIntro` wrapper and their own
+  padding on the inner container.
+- **Stats rows:** icon (optional), Cormorant figure (`figure`, `.num` = lining tabular), label
+  under it; hairline dividers between columns on md+, between rows below; never boxed.
+- **Nav:** fixed glass bar (`bg-aura-glass` + 18px blur + hairline): logo, five links
+  (`aria-current` = ink + copper underline), SR / EN, one copper "Registrujte se". Below lg a
+  menu button opens the drawer.
+- **Footer:** graphite mast: the big logo, then Location / hours, Contact, Follow us; legal line
+  under a hairline.
+- **Motion (GSAP, `src/lib/aura/motion.ts`):**
+  - One entrance per page: `<PageIntro>` around the hero; mark parts `data-intro` (text,
+    actions: 900ms `power3.out`, 80ms apart) and `data-intro-media` (photo/video: opacity +
+    scale 1.06 → 1, 1.6s).
+  - Scroll reveals: `<Reveal>` (opacity + 24px rise, 600ms `power3.out`, once at 85% of the
+    viewport); `<Reveal stagger>` animates its direct children 80ms apart. Use sparingly: section
+    heads and groups, not every paragraph. No parallax, no counters on every number
+    (`<Counter>` only on the stats rows).
+  - Pre-hide happens only when `html.js` is set and motion is allowed; server markup is
+    complete, and reduced motion shows everything in place.
 
 ## Exports
 Tokens live in `src/app/globals.css` (`:root` block `--aura-*`, mapped in `@theme inline`).

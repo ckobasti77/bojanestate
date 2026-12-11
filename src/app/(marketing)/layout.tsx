@@ -8,7 +8,7 @@ export default function SrSiteLayout({ children }: { children: React.ReactNode }
       <Navbar locale="sr" />
       <main className="flex-1">{children}</main>
       <Footer locale="sr" />
-      <WhatsAppFloat />
+      <WhatsAppFloat floating />
     </>
   );
 }

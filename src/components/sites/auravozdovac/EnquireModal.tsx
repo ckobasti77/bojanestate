@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
+import { btnPrimary, h3 } from "@/lib/aura/ui";
+import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
 
 type EnquireModalProps = {
   open: boolean;
@@ -13,27 +15,17 @@ type EnquireModalProps = {
   apartment?: string;
   /** Viewer unit id (e.g. "A1-500"); takes precedence over `apartment` and pre-checks the note. */
   unitId?: string;
-  /** "site" = original green-texture drawer; "viewer" = graphite/copper viewer skin. */
-  tone?: "site" | "viewer";
 };
 
-/** "REGISTRUJTE SE" -> "Registrujte se" */
-function sentenceCase(s: string): string {
-  const lower = s.toLocaleLowerCase("sr-Latn");
-  return lower.charAt(0).toLocaleUpperCase("sr-Latn") + lower.slice(1);
-}
-
 /**
- * "Registrujte se" right-side drawer with the interest form — structure and
- * classes ported from the source's enquireForm modal (full-width on mobile,
- * 30rem panel on sm+, green-texture background, ✕ header row).
- * The source redirects to /hvala on success; this clone shows the success
- * message in place (the /hvala route serves the homepage shell upstream).
+ * "Registrujte se" right-side sheet with the interest form (pages and the viewer share it):
+ * full width on mobile, 30rem on sm+, graphite surface. Shows the success message in place.
+ * The submit logic (fields, consent check, POST /api/contact) is unchanged from the clone.
  */
-export function EnquireModal({ open, onClose, locale, apartment, unitId, tone = "site" }: EnquireModalProps) {
-  const viewer = tone === "viewer";
+export function EnquireModal({ open, onClose, locale, apartment, unitId }: EnquireModalProps) {
   const unitLabel = unitId ?? apartment;
   const d = dictionary[locale].enquireForm;
+  const ids = useId();
   const [fields, setFields] = useState({
     firstName: "",
     lastName: "",
@@ -51,12 +43,6 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId, tone = 
     setError("");
     if (unitId) setFields((f) => ({ ...f, note: true }));
   }, [open, unitId]);
-
-  const inputClass = viewer
-    ? "w-full bg-aura-surface-2 px-4 py-3 text-aura-md text-aura-ink border border-aura-line-strong rounded-aura-control placeholder:text-aura-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-accent"
-    : "w-full bg-white px-4 py-3 text-black border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#7c7c50]";
-  const viewerButton =
-    "w-full h-11 rounded-aura-control bg-aura-accent text-aura-on-accent font-semibold hover:bg-aura-accent-hi active:scale-[0.98] transition-[background-color,transform] duration-150 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-accent";
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -83,79 +69,49 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId, tone = 
   return (
     <>
       <div
-        className={`fixed inset-0 ${viewer ? "bg-aura-scrim" : "bg-black/50"} z-[10000] transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[80] bg-aura-scrim transition-opacity duration-300 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-120 ${
-          viewer
-            ? "bg-aura-surface text-aura-ink border-l border-aura-line font-aura-ui"
-            : "bg-[url('/sites/auravozdovac/images/green-texture.jpg')] bg-cover bg-center bg-repeat"
-        } z-[10001] overflow-y-auto md:min-h-screen transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 z-[90] h-dvh w-full overflow-y-auto border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-120 ${
+          open ? "translate-x-0" : "invisible translate-x-full"
         }`}
         role="dialog"
         aria-modal="true"
-        aria-label={viewer ? sentenceCase(d.title) : d.title}
+        aria-label={d.title}
       >
-        <div
-          className={`flex items-center justify-end px-6 py-4 border-b ${
-            viewer ? "border-aura-line" : "border-white/80"
-          }`}
-        >
+        <div className="flex h-16 items-center justify-end border-b border-aura-line px-4">
           <button
+            type="button"
             onClick={onClose}
-            className={
-              viewer
-                ? "flex size-11 items-center justify-center rounded-aura-control text-aura-ink-muted hover:bg-aura-surface-2 hover:text-aura-ink active:scale-95 transition-[background-color,color,transform] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-accent"
-                : "text-white hover:opacity-60 text-2xl"
-            }
+            className="grid size-11 place-items-center rounded-aura-control text-aura-ink-muted transition-[background-color,color,transform] duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus"
             aria-label={d.close}
           >
-            {viewer ? <X className="size-5" aria-hidden="true" /> : "✕"}
+            <X className="size-5" aria-hidden="true" />
           </button>
         </div>
-        <div className="p-6">
+        <div className="px-6 pt-8 pb-10">
           {status === "success" ? (
-            <div className={viewer ? "text-aura-ink" : "text-white"}>
-              <p className={`mb-6 leading-relaxed ${viewer ? "text-aura-md" : ""}`}>{d.successMessage}</p>
-              <button
-                onClick={onClose}
-                className={viewer ? viewerButton : "w-full bg-white text-[#00162f] py-3 tracking-widest"}
-              >
+            <div role="status">
+              <p className={`${h3} mb-3`}>{d.successMessage}</p>
+              <button type="button" onClick={onClose} className={`${btnPrimary} mt-6 w-full`}>
                 {d.close}
               </button>
             </div>
           ) : (
             <>
-              <h2
-                className={
-                  viewer
-                    ? "text-aura-ink font-aura-display text-aura-2xl mb-3"
-                    : "text-white text-xl font-bold tracking-[2px] uppercase mb-3"
-                }
-              >
-                {viewer ? sentenceCase(d.title) : d.title}
-              </h2>
-              <p
-                className={
-                  viewer
-                    ? "text-aura-ink-muted text-aura-md leading-relaxed mb-6"
-                    : "text-white/80 text-sm leading-relaxed mb-6"
-                }
-              >
-                {d.intro}
-              </p>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                <label className={`${viewer ? "text-aura-ink text-aura-md" : "text-white text-sm"} flex gap-2 items-start`}>
+              <h2 className={`${h3} mb-3`}>{d.title}</h2>
+              <p className="mb-8 text-aura-md leading-relaxed text-aura-ink-muted">{d.intro}</p>
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <label className="flex items-start gap-3 text-aura-md text-aura-ink">
                   <input
                     type="checkbox"
                     checked={fields.note}
                     onChange={(e) => setFields({ ...fields, note: e.target.checked })}
-                    className="mt-1 shrink-0"
+                    className={checkboxClass}
                   />
                   <span>
                     {unitLabel
@@ -163,53 +119,67 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId, tone = 
                       : d.noteDefault}
                   </span>
                 </label>
-                <input
-                  required
-                  name="firstName"
-                  placeholder={d.placeholders.firstName}
-                  value={fields.firstName}
-                  onChange={(e) => setFields({ ...fields, firstName: e.target.value })}
-                  className={inputClass}
-                />
-                <input
-                  required
-                  name="lastName"
-                  placeholder={d.placeholders.lastName}
-                  value={fields.lastName}
-                  onChange={(e) => setFields({ ...fields, lastName: e.target.value })}
-                  className={inputClass}
-                />
-                <input
-                  required
-                  type="email"
-                  name="email"
-                  placeholder={d.placeholders.email}
-                  value={fields.email}
-                  onChange={(e) => setFields({ ...fields, email: e.target.value })}
-                  className={inputClass}
-                />
-                <label className={`${viewer ? "text-aura-ink text-aura-md" : "text-white text-sm"} flex gap-2 items-start`}>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${ids}-first`} className={fieldLabelClass}>
+                    {d.placeholders.firstName}
+                  </label>
+                  <input
+                    id={`${ids}-first`}
+                    required
+                    name="firstName"
+                    autoComplete="given-name"
+                    value={fields.firstName}
+                    onChange={(e) => setFields({ ...fields, firstName: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${ids}-last`} className={fieldLabelClass}>
+                    {d.placeholders.lastName}
+                  </label>
+                  <input
+                    id={`${ids}-last`}
+                    required
+                    name="lastName"
+                    autoComplete="family-name"
+                    value={fields.lastName}
+                    onChange={(e) => setFields({ ...fields, lastName: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${ids}-email`} className={fieldLabelClass}>
+                    {d.placeholders.email}
+                  </label>
+                  <input
+                    id={`${ids}-email`}
+                    required
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={fields.email}
+                    onChange={(e) => setFields({ ...fields, email: e.target.value })}
+                    className={inputClass}
+                  />
+                </div>
+                <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
                   <input
                     type="checkbox"
                     checked={fields.consent}
                     onChange={(e) => setFields({ ...fields, consent: e.target.checked })}
-                    className="mt-1 shrink-0"
+                    className={checkboxClass}
                   />
                   <span>{d.consent}</span>
                 </label>
                 {/* Empty Turnstile container, as in the source SSR markup — the
                     domain-locked sitekey would render an error box off-domain. */}
                 <div aria-hidden="true" />
-                {error && <p className={viewer ? "text-aura-danger text-aura-sm" : "text-red-300 text-sm"}>{error}</p>}
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className={
-                    viewer
-                      ? viewerButton
-                      : "w-full bg-white text-[#00162f] py-3 tracking-widest disabled:opacity-50"
-                  }
-                >
+                {error && (
+                  <p role="alert" className="text-aura-sm text-aura-danger">
+                    {error}
+                  </p>
+                )}
+                <button type="submit" disabled={status === "sending"} className={`${btnPrimary} w-full`}>
                   {status === "sending" ? d.submitting : d.submit}
                 </button>
               </form>

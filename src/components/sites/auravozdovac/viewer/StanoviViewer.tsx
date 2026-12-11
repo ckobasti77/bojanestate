@@ -43,7 +43,6 @@ function ViewerShell({ locale }: { locale: Locale }) {
         onClose={closeEnquiry}
         locale={locale}
         unitId={enquiry.unitId}
-        tone="viewer"
       />
     </div>
   );

@@ -1,90 +1,114 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import { gallerySlides } from "@/lib/aura/gallery";
 import type { Locale } from "@/lib/aura/nav";
+import { btnIcon } from "@/lib/aura/ui";
 
-const PAGE_SIZE = 3;
-const ASPECTS = ["aspect-4/5", "aspect-3/4", "aspect-4/5"];
-const GRADIENTS = [
-  "linear-gradient(160deg, #072d2c, #094545 40%, #072d2c)",
-  "linear-gradient(190deg, #072d2c, #094545 40%, #072d2c)",
-  "linear-gradient(220deg, #072d2c, #094545 40%, #072d2c)",
-];
+const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * "Doživi Auru kroz slike" carousel — 18 slides shown 3-at-a-time in 6 pages,
- * staggered aspect ratios and gradient backdrops per slot, caption overlays,
- * round arrow buttons and 6 pill dots. Ported from the source markup; page
- * changes re-key the grid with a fade (source uses framer-motion transitions).
+ * "Doživi Auru kroz slike": all 18 renders on one scroll-snap filmstrip (swipe, trackpad,
+ * arrow keys when focused), the current frame large with the next one peeking, its caption
+ * under the picture, a tabular counter and previous / next buttons.
  */
 export function GalleryCarousel({ locale }: { locale: Locale }) {
   const d = dictionary[locale].gallery;
-  const [page, setPage] = useState(0);
-  const pages = Math.ceil(gallerySlides.length / PAGE_SIZE);
-  const start = page * PAGE_SIZE;
-  const visible = gallerySlides.slice(start, start + PAGE_SIZE);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const total = gallerySlides.length;
+
+  const goTo = useCallback((i: number) => {
+    const track = trackRef.current;
+    const slide = track?.children[i] as HTMLElement | undefined;
+    if (!track || !slide) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const slides = Array.from(track.children) as HTMLElement[];
+        let best = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const dist = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        // At the end of the strip the last frames cannot reach the start edge.
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) best = slides.length - 1;
+        setIndex(best);
+      });
+    };
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      track.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
-    <div>
-      <div className="relative">
-        <div
-          key={page}
-          className="flex gap-4 items-start select-none transition-all duration-300 grid sm:grid-cols-3 overflow-x-visible animate-in fade-in duration-500"
-        >
-          {visible.map((slide, pos) => (
-            <div
-              key={slide.key}
-              className={`relative overflow-hidden transition-all duration-600 group shrink-0 ${ASPECTS[pos]}`}
-            >
-              <div
-                className="absolute inset-0 transition-transform duration-600 group-hover:scale-105 cursor-zoom-in"
-                style={{ background: GRADIENTS[pos] }}
-              >
-                <img
-                  src={slide.src}
-                  alt={d.images[slide.key].alt}
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                  className="object-cover absolute inset-0 w-full h-full"
-                />
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-5 pb-3.5 bg-linear-to-t from-[rgba(26,10,0,0.65)] to-transparent">
-                <span className="text-xs font-semibold text-[rgba(245,237,227,0.85)] tracking-[3px] uppercase">
-                  {d.images[slide.key].label}
-                </span>
-              </div>
+    <div role="region" aria-roledescription="carousel" aria-label={d.title}>
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aura-focus md:-mx-8 md:scroll-px-8 md:gap-6 md:px-8 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {gallerySlides.map((slide, i) => (
+          <figure
+            key={slide.key}
+            className="w-[85%] shrink-0 snap-start md:w-[62%] lg:w-[52%]"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${total}`}
+          >
+            <div className="relative aspect-4/3 overflow-hidden bg-aura-surface">
+              <img
+                src={slide.src}
+                alt={d.images[slide.key].alt}
+                draggable={false}
+                loading={i < 2 ? "eager" : "lazy"}
+                decoding="async"
+                className="absolute inset-0 size-full object-cover"
+              />
             </div>
-          ))}
-        </div>
-        <button
-          aria-label={d.prev}
-          onClick={() => setPage((p) => (p + 1) % pages)}
-          className="text-white absolute -left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#072d2c] border-none cursor-pointer flex items-center justify-center shadow-lg transition-colors duration-200 hover:bg-[#C8956C]"
-        >
-          ‹
-        </button>
-        <button
-          aria-label={d.next}
-          onClick={() => setPage((p) => (p - 1 + pages) % pages)}
-          className="text-white absolute -right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#072d2c] border-none cursor-pointer flex items-center justify-center shadow-lg transition-colors duration-200 hover:bg-[#C8956C]"
-        >
-          ›
-        </button>
-      </div>
-      <div className="flex justify-center gap-2.5 mt-9">
-        {Array.from({ length: pages }, (_, i) => (
-          <button
-            key={i}
-            aria-label={String(i + 1)}
-            onClick={() => setPage(i)}
-            className={`h-2.5 rounded transition-all duration-300 cursor-pointer border-none p-0 ${
-              i === page ? "w-7 bg-[#C8956C]" : "w-2.5 bg-[#d4b8a0]"
-            }`}
-          />
+            <figcaption className="mt-3 text-aura-sm text-aura-ink-muted">{d.images[slide.key].label}</figcaption>
+          </figure>
         ))}
+      </div>
+      <div className="mt-8 flex items-center justify-between gap-6 border-t border-aura-line pt-6">
+        <p className="num font-aura-display text-aura-2xl font-semibold text-aura-ink" aria-live="polite">
+          {pad(index + 1)} <span className="text-aura-ink-faint">/ {pad(total)}</span>
+        </p>
+        <div className="flex gap-3">
+          <button
+            type="button"
+            aria-label={d.prev}
+            disabled={index === 0}
+            onClick={() => goTo(Math.max(0, index - 1))}
+            className={btnIcon}
+          >
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label={d.next}
+            disabled={index === total - 1}
+            onClick={() => goTo(Math.min(total - 1, index + 1))}
+            className={btnIcon}
+          >
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
     </div>
   );

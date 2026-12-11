@@ -1,8 +1,8 @@
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 
 /**
- * Redesign faces (docs/design/DESIGN.md). Exposed as CSS variables only; the viewer
- * wrapper applies both `.variable` classes, so the rest of the site keeps Nunito.
+ * Site faces (docs/design/DESIGN.md). Exposed as CSS variables; the root layout puts both
+ * `.variable` classes on <html>, so every page and the viewer share them.
  */
 export const auraDisplay = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],

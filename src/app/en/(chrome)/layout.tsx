@@ -8,7 +8,7 @@ export default function EnSiteLayout({ children }: { children: React.ReactNode }
       <Navbar locale="en" />
       <main className="flex-1">{children}</main>
       <Footer locale="en" />
-      <WhatsAppFloat />
+      <WhatsAppFloat floating />
     </>
   );
 }

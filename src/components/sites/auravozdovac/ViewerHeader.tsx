@@ -73,7 +73,7 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </div>
-          <WhatsAppFloat tone="viewer" className="grid size-10 place-items-center" />
+          <WhatsAppFloat className="size-10" />
           <button
             type="button"
             onClick={() => openEnquiry()}
@@ -101,7 +101,6 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
           openEnquiry();
         }}
         breakpoint="none"
-        tone="viewer"
       />
     </>
   );
