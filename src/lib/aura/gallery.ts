@@ -4,7 +4,7 @@ import { IMG } from "./nav";
 // and matches the dictionary key order in gallery.images.*.
 export const gallerySlides = [
   { key: "exterior1", src: `${IMG}/ulica.jpg` },
-  { key: "terrace1", src: `${IMG}/terasa.png` },
+  { key: "terrace1", src: `${IMG}/terasa.jpg` },
   { key: "reception", src: `${IMG}/interior-7.jpg` },
   { key: "entrance1", src: `${IMG}/interior-5.jpg` },
   { key: "entrance2", src: `${IMG}/interior-6.jpg` },
