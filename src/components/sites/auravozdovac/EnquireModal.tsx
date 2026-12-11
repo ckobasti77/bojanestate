@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, h3 } from "@/lib/aura/ui";
+import { cn } from "@/lib/utils";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { Honeypot } from "./Honeypot";
@@ -109,7 +110,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="grid size-11 place-items-center rounded-aura-control text-aura-ink-muted transition-[background-color,color,transform] duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus"
+            className="grid size-12 place-items-center rounded-aura-control text-aura-ink-muted transition-[background-color,color,transform] duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus lg:size-11"
             aria-label={d.close}
           >
             <X className="size-5" aria-hidden="true" />
@@ -119,7 +120,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
           {status === "success" ? (
             <div role="status">
               <p className={`${h3} mb-3`}>{d.successMessage}</p>
-              <button type="button" onClick={onClose} className={`${btnPrimary} mt-6 w-full`}>
+              <button type="button" onClick={onClose} className={cn(btnPrimary, "mt-6 min-h-12 w-full lg:min-h-11")}>
                 {d.close}
               </button>
             </div>
@@ -129,7 +130,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
               <p className="mb-8 text-aura-md leading-relaxed text-aura-ink-muted">{d.intro}</p>
               <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
                 <Honeypot value={website} onChange={setWebsite} />
-                <label className="flex items-start gap-3 text-aura-md text-aura-ink">
+                <label className="flex min-h-12 items-center gap-3 text-aura-md text-aura-ink lg:min-h-0 lg:items-start">
                   <input
                     type="checkbox"
                     checked={fields.note}
@@ -143,7 +144,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                   </span>
                 </label>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor={`${ids}-first`} className={fieldLabelClass}>
+                  <label htmlFor={`${ids}-first`} className={cn(fieldLabelClass, "text-aura-label lg:text-aura-sm")}>
                     {d.placeholders.firstName}
                   </label>
                   <input
@@ -157,7 +158,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor={`${ids}-last`} className={fieldLabelClass}>
+                  <label htmlFor={`${ids}-last`} className={cn(fieldLabelClass, "text-aura-label lg:text-aura-sm")}>
                     {d.placeholders.lastName}
                   </label>
                   <input
@@ -171,7 +172,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor={`${ids}-email`} className={fieldLabelClass}>
+                  <label htmlFor={`${ids}-email`} className={cn(fieldLabelClass, "text-aura-label lg:text-aura-sm")}>
                     {d.placeholders.email}
                   </label>
                   <input
@@ -186,7 +187,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                   />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <label htmlFor={`${ids}-phone`} className={fieldLabelClass}>
+                  <label htmlFor={`${ids}-phone`} className={cn(fieldLabelClass, "text-aura-label lg:text-aura-sm")}>
                     {d.placeholders.phone}
                   </label>
                   <input
@@ -200,7 +201,7 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                     className={`${inputClass} num`}
                   />
                 </div>
-                <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
+                <label className="flex min-h-12 items-center gap-3 text-aura-label leading-relaxed text-aura-ink-muted lg:min-h-0 lg:items-start lg:text-aura-sm">
                   <input
                     type="checkbox"
                     checked={fields.consent}
@@ -213,11 +214,11 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
                     domain-locked sitekey would render an error box off-domain. */}
                 <div aria-hidden="true" />
                 {error && (
-                  <p role="alert" className="text-aura-sm text-aura-danger">
+                  <p role="alert" className="text-aura-label text-aura-danger lg:text-aura-sm">
                     {error}
                   </p>
                 )}
-                <button type="submit" disabled={status === "sending"} className={`${btnPrimary} w-full`}>
+                <button type="submit" disabled={status === "sending"} className={cn(btnPrimary, "min-h-12 w-full lg:min-h-11")}>
                   {status === "sending" ? d.submitting : d.submit}
                 </button>
               </form>

@@ -45,6 +45,92 @@ export function UnitList() {
     { key: "price", label: t.list.sortPrice },
   ];
 
+  if (!isDesktop) {
+    return (
+      <div className="flex flex-col gap-4 px-4 pb-6">
+        <div>
+          <span id="aura-sort-label" className="mb-2 block text-aura-label text-aura-ink-muted">
+            {t.list.sort}
+          </span>
+          <div
+            role="group"
+            aria-labelledby="aura-sort-label"
+            className="grid grid-cols-3 gap-1 rounded-aura-control border border-aura-line-strong p-1"
+          >
+            {sorts.map((s) => (
+              <button
+                key={s.key}
+                type="button"
+                aria-pressed={sort === s.key}
+                onClick={() => setSort(s.key)}
+                className={cn(
+                  "min-h-12 rounded-aura-control px-2 text-aura-md active:scale-[0.97]",
+                  sort === s.key ? "bg-aura-ink font-medium text-aura-paper" : "text-aura-ink",
+                )}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {matchCount === 0 ? (
+          <div className="flex flex-col items-start gap-3 py-2">
+            <p className="text-aura-body text-aura-ink">{t.filters.none}</p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="min-h-12 rounded-aura-control border border-aura-line-strong px-4 text-aura-body font-medium text-aura-ink active:scale-[0.97]"
+            >
+              {t.filters.reset}
+            </button>
+          </div>
+        ) : (
+          <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
+            {list.map((u) => {
+              const sel = selectedId === u.id;
+              const dim = isSoldLike(u.status);
+              return (
+                <li key={u.id}>
+                  <button
+                    type="button"
+                    aria-pressed={sel}
+                    onClick={() => selectUnit(u.id)}
+                    style={sel ? { boxShadow: "inset 0 0 0 2px var(--aura-accent)" } : undefined}
+                    className={cn(
+                      "flex min-h-[72px] w-full items-center gap-3 rounded-aura-control px-4 py-3 text-left active:scale-[0.97]",
+                      sel ? "bg-aura-raised" : "bg-aura-surface",
+                      dim ? "text-aura-ink-muted" : "text-aura-ink",
+                    )}
+                  >
+                    <RoomSwatch rooms={u.rooms} size={16} />
+                    <span className="min-w-0 flex-1">
+                      <span className="num block text-aura-lead font-semibold">{u.id}</span>
+                      <span className="block text-aura-md text-aura-ink-muted">
+                        {floorText(t, u.floor)}, {roomsText(t, u.rooms)}, <span className="num">{formatArea(u.areaTotal, locale)}</span>
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end gap-0.5 text-right">
+                      <span className="flex items-center gap-2 text-aura-md">
+                        <StatusSwatch status={u.status} size={16} />
+                        {t.status[u.status]}
+                      </span>
+                      {!dim && (
+                        <span className="num text-aura-body font-semibold">
+                          {u.priceEur === null ? t.unit.priceOnRequest : formatPrice(u.priceEur, locale)}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-2 px-3 py-2">

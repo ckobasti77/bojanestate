@@ -5,8 +5,9 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ChevronDown, X } from "lucide-react";
 import { useViewer } from "./ViewerContext";
-import { Filters } from "./Filters";
+import { AvailableChip, Filters, RoomChips, chipClass } from "./Filters";
 import { UnitList } from "./UnitList";
+import { DEFAULT_FILTERS } from "@/lib/aura/viewer-state";
 import { cn } from "@/lib/utils";
 
 const closeBtn =
@@ -112,28 +113,53 @@ function DesktopPanel() {
   );
 }
 
+const textBtn =
+  "inline-flex min-h-12 items-center rounded-aura-control px-3 text-aura-body font-medium text-aura-ink underline underline-offset-4 active:scale-[0.97]";
+
 function MobileBrowse() {
-  const { t, view, filtersOpen, setFiltersOpen, matchCount, activeFilterCount } = useViewer();
+  const { t, view, filters, filtersOpen, setFiltersOpen, resetFilters, units, matchCount, activeFilterCount } = useViewer();
+  // Rooms and availability sit inline; only floor and area live behind "Više filtera".
+  const hiddenCount =
+    Number(filters.floor[0] !== DEFAULT_FILTERS.floor[0] || filters.floor[1] !== DEFAULT_FILTERS.floor[1]) +
+    Number(filters.area[0] !== DEFAULT_FILTERS.area[0] || filters.area[1] !== DEFAULT_FILTERS.area[1]);
   return (
     <>
       {view === "lista" && (
         <div
           role="region"
           aria-label={t.list.title}
-          className="absolute inset-x-0 bottom-[64px] top-[56px] z-30 flex flex-col bg-aura-paper"
+          className="absolute inset-x-0 top-14 bottom-[var(--aura-controls-h,140px)] z-30 overflow-y-auto overscroll-contain bg-aura-paper"
         >
-          <div className="flex items-center justify-between gap-3 px-4 py-2">
-            <h2 className="font-aura-display text-aura-xl text-aura-ink">
-              {t.list.title} <span className="tabular-nums text-aura-ink-muted">{matchCount}</span>
+          <div className="flex flex-col gap-4 px-4 pb-4 pt-4">
+            <h2 className="font-aura-display text-aura-2xl text-aura-ink">
+              {t.list.title} <span className="num text-aura-ink-muted">{matchCount}</span>
             </h2>
-            <button
-              type="button"
-              onClick={() => setFiltersOpen(true)}
-              className="min-h-11 rounded-aura-control border border-aura-line-strong px-4 text-aura-sm font-medium text-aura-ink transition-[opacity] hover:bg-aura-surface-2 active:bg-aura-raised"
-            >
-              {t.filters.title}
-              {activeFilterCount > 0 && <span className="ml-2 tabular-nums">{activeFilterCount}</span>}
-            </button>
+            <RoomChips />
+            <div className="flex flex-wrap gap-2">
+              <AvailableChip />
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(true)}
+                className={cn(chipClass(false), "font-medium")}
+              >
+                {t.mobile.list.moreFilters}
+                {hiddenCount > 0 && (
+                  <span className="num inline-flex min-w-7 items-center justify-center rounded-full bg-aura-ink px-2 text-aura-label text-aura-paper">
+                    {hiddenCount}
+                  </span>
+                )}
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
+              <p aria-live="polite" className="num text-aura-md text-aura-ink-muted">
+                {t.filters.shown.replace("{shown}", String(matchCount)).replace("{total}", String(units.length))}
+              </p>
+              {activeFilterCount > 0 && (
+                <button type="button" onClick={resetFilters} className={textBtn}>
+                  {t.filters.reset}
+                </button>
+              )}
+            </div>
           </div>
           <UnitList />
         </div>
@@ -144,7 +170,7 @@ function MobileBrowse() {
 }
 
 function FilterSheet() {
-  const { t, setFiltersOpen, matchCount, reducedMotion } = useViewer();
+  const { t, setFiltersOpen, resetFilters, matchCount, activeFilterCount, reducedMotion } = useViewer();
   const sheet = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const opener = useRef<Element | null>(null);
@@ -201,7 +227,7 @@ function FilterSheet() {
         onKeyDown={onKeyDown}
         className="absolute inset-x-0 bottom-0 z-[45] flex max-h-[90dvh] flex-col rounded-t-aura-panel bg-aura-surface"
       >
-        <div className="flex items-center justify-between py-2 pl-4 pr-2">
+        <div className="flex items-center justify-between gap-2 py-2 pl-4 pr-2">
           <h2
             id="aura-filter-sheet-title"
             ref={titleRef}
@@ -210,20 +236,33 @@ function FilterSheet() {
           >
             {t.filters.title}
           </h2>
-          <button type="button" onClick={() => setFiltersOpen(false)} aria-label={t.filters.close} className={closeBtn}>
-            <X className="size-5" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-2">
-          <Filters />
-        </div>
-        <div className="border-t border-aura-line bg-aura-surface p-4">
           <button
             type="button"
             onClick={() => setFiltersOpen(false)}
-            className="h-12 w-full rounded-aura-control bg-aura-accent text-aura-md font-medium text-aura-on-accent transition-[opacity,transform] hover:opacity-90 active:scale-[0.98]"
+            className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-aura-control px-3 text-aura-body font-medium text-aura-ink active:scale-[0.97]"
           >
-            {t.filters.apply} <span className="tabular-nums">({matchCount})</span>
+            <X className="size-5" aria-hidden="true" />
+            {t.mobile.sheet.close}
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-2">
+          <Filters variant="mobile" />
+        </div>
+        <div className="flex flex-col gap-1 border-t border-aura-line bg-aura-surface p-4">
+          <button
+            type="button"
+            onClick={() => setFiltersOpen(false)}
+            className="min-h-14 w-full rounded-aura-control bg-aura-accent px-4 py-2 text-aura-lead font-semibold text-aura-on-accent active:scale-[0.97]"
+          >
+            {t.filters.apply} <span className="num">({matchCount})</span>
+          </button>
+          <button
+            type="button"
+            onClick={resetFilters}
+            disabled={activeFilterCount === 0}
+            className={cn(textBtn, "self-center disabled:pointer-events-none disabled:opacity-40")}
+          >
+            {t.filters.reset}
           </button>
         </div>
       </div>

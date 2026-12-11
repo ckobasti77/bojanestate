@@ -136,6 +136,7 @@ export function MobileSheet({
       });
     } else if (open) {
       // Orientation changed while open: settle on the current stop.
+      gsap.killTweensOf(el);
       gsap.set(el, side ? { x: 0, y: 0 } : { x: 0, y: stops()[snapRef.current] });
     }
   }, [open, side, stops, moveTo, setSnap, reducedMotion]);

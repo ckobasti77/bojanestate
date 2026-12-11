@@ -2,7 +2,7 @@
 
 import { useViewer } from "./ViewerContext";
 import { RoomSwatch } from "./swatches";
-import { AREA_RANGE, FLOOR_RANGE, ROOM_COUNTS, formatArea } from "@/lib/aura/units";
+import { AREA_RANGE, FLOOR_RANGE, FLOORS as BUILDING_FLOORS, ROOM_COUNTS, formatArea } from "@/lib/aura/units";
 import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,132 @@ const labelCls = "text-aura-sm font-medium text-aura-ink-muted";
 const selectCls =
   "h-11 w-full rounded-aura-control border border-aura-line-strong bg-aura-surface px-3 text-aura-sm text-aura-ink transition-[opacity] hover:bg-aura-surface-2 active:bg-aura-raised disabled:opacity-40 disabled:pointer-events-none lg:h-10";
 
-export function Filters({ compact }: { compact?: boolean }) {
+/** Pill chip used by every mobile filter control (selected = ink fill). */
+export function chipClass(on: boolean): string {
+  return cn(
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-4 py-2 text-aura-body transition-[transform] active:scale-[0.97]",
+    on ? "border-aura-ink bg-aura-ink text-aura-paper" : "border-aura-line-strong bg-aura-surface text-aura-ink",
+  );
+}
+
+/** Multi-select room-count chips (mobile). */
+export function RoomChips() {
+  const { t, filters, setFilters } = useViewer();
+  const toggle = (n: number) =>
+    setFilters({
+      rooms: filters.rooms.includes(n) ? filters.rooms.filter((r) => r !== n) : [...filters.rooms, n].sort(),
+    });
+  return (
+    <div className="grid grid-cols-2 gap-2 landscape:grid-cols-4">
+      {ROOM_COUNTS.map((n) => {
+        const on = filters.rooms.includes(n);
+        return (
+          <button key={n} type="button" aria-pressed={on} onClick={() => toggle(n)} className={chipClass(on)}>
+            <RoomSwatch rooms={n} size={16} />
+            <span>{roomsText(t, n)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** "Samo slobodni" as a single toggle chip (mobile). */
+export function AvailableChip() {
+  const { t, filters, setFilters } = useViewer();
+  return (
+    <button
+      type="button"
+      aria-pressed={filters.onlyAvailable}
+      onClick={() => setFilters({ onlyAvailable: !filters.onlyAvailable })}
+      className={chipClass(filters.onlyAvailable)}
+    >
+      {t.filters.onlyAvailable}
+    </button>
+  );
+}
+
+const mobileLabelCls = "mb-2 p-0 text-aura-label font-medium text-aura-ink-muted";
+const mobileSelectCls =
+  "min-h-12 w-full rounded-aura-control border border-aura-line-strong bg-aura-surface px-3 text-aura-body text-aura-ink";
+
+/** Sheet body for phones: native floor selects, single-select area chips, room chips, availability chip. */
+function MobileFilters() {
+  const { t, filters, setFilters } = useViewer();
+  const [fMin, fMax] = filters.floor;
+  const [aMin, aMax] = filters.area;
+  const { min, max } = AREA_RANGE;
+  const clampA = (v: number) => Math.min(Math.max(v, min), max);
+
+  const areaOptions: { label: string; range: [number, number] }[] = [
+    { label: t.mobile.list.areaAny, range: [min, max] },
+    { label: t.mobile.list.areaUpTo.replace("{max}", "50"), range: [min, clampA(50)] },
+    { label: t.mobile.list.areaBetween.replace("{min}", "50").replace("{max}", "70"), range: [clampA(50), clampA(70)] },
+    { label: t.mobile.list.areaBetween.replace("{min}", "70").replace("{max}", "90"), range: [clampA(70), clampA(90)] },
+    { label: t.mobile.list.areaOver.replace("{min}", "90"), range: [clampA(90), max] },
+  ];
+
+  const floorSelect = (label: string, value: number, onChange: (v: number) => void) => (
+    <label className="flex min-w-0 flex-col gap-1 text-aura-label text-aura-ink-muted">
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))} className={mobileSelectCls}>
+        {BUILDING_FLOORS.map((n) => (
+          <option key={n} value={n}>
+            {floorText(t, n)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
+  return (
+    <div className="flex flex-col gap-6">
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={mobileLabelCls}>{t.filters.floor}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {floorSelect(t.filters.floorMin, fMin, (v) => setFilters({ floor: [v, Math.max(v, fMax)] }))}
+          {floorSelect(t.filters.floorMax, fMax, (v) => setFilters({ floor: [Math.min(fMin, v), v] }))}
+        </div>
+      </fieldset>
+
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={mobileLabelCls}>{t.filters.area}</legend>
+        <div className="flex flex-wrap gap-2">
+          {areaOptions.map((o) => {
+            const on = aMin === o.range[0] && aMax === o.range[1];
+            return (
+              <button
+                key={o.label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setFilters({ area: o.range })}
+                className={chipClass(on)}
+              >
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className={mobileLabelCls}>{t.filters.rooms}</legend>
+        <RoomChips />
+      </fieldset>
+
+      <div className="flex flex-wrap gap-2">
+        <AvailableChip />
+      </div>
+    </div>
+  );
+}
+
+export function Filters({ compact, variant = "desktop" }: { compact?: boolean; variant?: "desktop" | "mobile" }) {
+  if (variant === "mobile") return <MobileFilters />;
+  return <DesktopFilters compact={compact} />;
+}
+
+function DesktopFilters({ compact }: { compact?: boolean }) {
   const { t, locale, units, filters, setFilters, resetFilters, matchCount, activeFilterCount } =
     useViewer();
   const [fMin, fMax] = filters.floor;

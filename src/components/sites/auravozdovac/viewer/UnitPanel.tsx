@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { FileText, X, ZoomIn } from "lucide-react";
@@ -8,18 +8,19 @@ import { formatArea, formatPrice, isSoldLike, unitsById, type Unit } from "@/lib
 import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
 import { useViewer } from "./ViewerContext";
 import { RoomSwatch, StatusSwatch } from "./swatches";
-import { SHEET_FULL_VH, SHEET_PEEK_VH } from "./layout";
-
-type Snap = "peek" | "full";
-
-const DRAG_TAP_PX = 6;
-const FLICK_PX_PER_MS = 0.6;
+import { UnitSheetMobile } from "./UnitSheetMobile";
 
 const primaryButton =
   "inline-flex h-11 w-full items-center justify-center rounded-aura-control bg-aura-accent px-4 font-aura-ui text-aura-md font-semibold text-aura-on-accent transition-[background-color,transform] duration-150 hover:bg-aura-accent-hi active:scale-[0.98] disabled:opacity-50";
 
+/** Desktop: a side panel. Phones and tablets: the bottom sheet in UnitSheetMobile. */
 export function UnitPanel() {
-  const { t, locale, selectedId, selectUnit, openEnquiry, isDesktop, reducedMotion } = useViewer();
+  const { isDesktop } = useViewer();
+  return isDesktop ? <UnitPanelDesktop /> : <UnitSheetMobile />;
+}
+
+function UnitPanelDesktop() {
+  const { t, locale, selectedId, selectUnit, openEnquiry, reducedMotion } = useViewer();
 
   const selected = selectedId ? (unitsById.get(selectedId) ?? null) : null;
   const open = selected !== null;
@@ -35,42 +36,6 @@ export function UnitPanel() {
   const wasOpenRef = useRef(false);
   const lastIdRef = useRef<string | null>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
-  const snapRef = useRef<Snap>("peek");
-  const [snap, setSnap] = useState<Snap>("peek");
-  const drag = useRef<{ startY: number; startTy: number; lastY: number; lastT: number; vy: number; moved: boolean } | null>(null);
-
-  /* ── sheet geometry (mobile) ── */
-  const positions = useCallback(() => {
-    const el = rootRef.current;
-    const vh = window.innerHeight;
-    const height = el ? el.offsetHeight : (SHEET_FULL_VH / 100) * vh;
-    return {
-      full: 0,
-      peek: ((SHEET_FULL_VH - SHEET_PEEK_VH) / 100) * vh,
-      hidden: height + 8,
-    };
-  }, []);
-
-  const setSnapBoth = useCallback((s: Snap) => {
-    snapRef.current = s;
-    setSnap(s);
-  }, []);
-
-  const moveSheet = useCallback(
-    (to: Snap | "hidden") => {
-      const el = rootRef.current;
-      if (!el) return;
-      const y = positions()[to];
-      gsap.to(el, {
-        y,
-        duration: reducedMotion ? 0 : 0.38,
-        ease: "power3.out",
-        overwrite: true,
-      });
-    },
-    [positions, reducedMotion],
-  );
-
   /* ── open / close motion ── */
   useGSAP(
     () => {
@@ -85,61 +50,33 @@ export function UnitPanel() {
       };
       if (!open && !wasOpen) return forget;
 
-      if (isDesktop) {
-        gsap.set(el, { y: 0, clearProps: "y" });
-        if (open && !wasOpen) {
-          gsap.set(el, { visibility: "visible" });
-          if (reducedMotion) {
-            gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" });
-          } else {
-            gsap.fromTo(
-              el,
-              { x: 24, opacity: 0 },
-              { x: 0, opacity: 1, duration: 0.42, ease: "power3.out", overwrite: true },
-            );
-          }
-        } else if (!open && wasOpen) {
-          gsap.to(el, {
-            x: reducedMotion ? 0 : 24,
-            opacity: 0,
-            duration: reducedMotion ? 0.12 : 0.28,
-            ease: reducedMotion ? "none" : "power2.in",
-            overwrite: true,
-            onComplete: () => {
-              gsap.set(el, { visibility: "hidden" });
-            },
-          });
-        }
-        return forget;
-      }
-
-      // Mobile bottom sheet
-      gsap.set(el, { x: 0, clearProps: "x" });
+      gsap.set(el, { y: 0, clearProps: "y" });
       if (open && !wasOpen) {
-        setSnapBoth("peek");
-        const p = positions();
-        gsap.set(el, { visibility: "visible", opacity: 1 });
-        gsap.fromTo(
-          el,
-          { y: reducedMotion ? p.peek : p.hidden },
-          { y: p.peek, duration: reducedMotion ? 0 : 0.42, ease: "power3.out", overwrite: true },
-        );
+        gsap.set(el, { visibility: "visible" });
+        if (reducedMotion) {
+          gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" });
+        } else {
+          gsap.fromTo(
+            el,
+            { x: 24, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.42, ease: "power3.out", overwrite: true },
+          );
+        }
       } else if (!open && wasOpen) {
-        const p = positions();
         gsap.to(el, {
-          y: reducedMotion ? gsap.getProperty(el, "y") : p.hidden,
-          opacity: reducedMotion ? 0 : 1,
+          x: reducedMotion ? 0 : 24,
+          opacity: 0,
           duration: reducedMotion ? 0.12 : 0.28,
           ease: reducedMotion ? "none" : "power2.in",
           overwrite: true,
           onComplete: () => {
-            gsap.set(el, { visibility: "hidden", opacity: 1 });
+            gsap.set(el, { visibility: "hidden" });
           },
         });
       }
       return forget;
     },
-    { dependencies: [open, isDesktop, reducedMotion], scope: rootRef },
+    { dependencies: [open, reducedMotion], scope: rootRef },
   );
 
   /* ── content swap: cross-fade the body, reset scroll ── */
@@ -190,71 +127,6 @@ export function UnitPanel() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open, selectUnit]);
 
-  /* ── sheet drag ── */
-  function onHandleDown(e: ReactPointerEvent<HTMLButtonElement>) {
-    const el = rootRef.current;
-    if (!el) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    gsap.killTweensOf(el);
-    drag.current = {
-      startY: e.clientY,
-      startTy: Number(gsap.getProperty(el, "y")),
-      lastY: e.clientY,
-      lastT: e.timeStamp,
-      vy: 0,
-      moved: false,
-    };
-  }
-
-  function onHandleMove(e: ReactPointerEvent<HTMLButtonElement>) {
-    const d = drag.current;
-    const el = rootRef.current;
-    if (!d || !el) return;
-    const dy = e.clientY - d.startY;
-    if (Math.abs(dy) > DRAG_TAP_PX) d.moved = true;
-    const dt = e.timeStamp - d.lastT;
-    if (dt > 0) d.vy = (e.clientY - d.lastY) / dt;
-    d.lastY = e.clientY;
-    d.lastT = e.timeStamp;
-    if (!d.moved) return;
-    const p = positions();
-    gsap.set(el, { y: Math.min(Math.max(d.startTy + dy, p.full), p.hidden) });
-  }
-
-  function onHandleUp(e: ReactPointerEvent<HTMLButtonElement>) {
-    const d = drag.current;
-    const el = rootRef.current;
-    drag.current = null;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    if (!d || !el) return;
-    if (!d.moved) {
-      const next: Snap = snapRef.current === "peek" ? "full" : "peek";
-      setSnapBoth(next);
-      moveSheet(next);
-      return;
-    }
-    const p = positions();
-    const y = Number(gsap.getProperty(el, "y"));
-    let target: Snap | "hidden";
-    if (d.vy > FLICK_PX_PER_MS) target = snapRef.current === "full" ? "peek" : "hidden";
-    else if (d.vy < -FLICK_PX_PER_MS) target = "full";
-    else {
-      const candidates: [Snap | "hidden", number][] = [
-        ["full", p.full],
-        ["peek", p.peek],
-        ["hidden", p.hidden],
-      ];
-      // Dragging down past peek closes; otherwise nearest of full / peek.
-      target = y > p.peek + (p.hidden - p.peek) * 0.25 ? "hidden" : candidates.slice(0, 2).sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y))[0][0];
-    }
-    if (target === "hidden") {
-      selectUnit(null);
-    } else {
-      setSnapBoth(target);
-      moveSheet(target);
-    }
-  }
-
   /* ── floor-plan dialog ── */
   function onDialogClick(e: React.MouseEvent<HTMLDialogElement>) {
     if (e.target === e.currentTarget) e.currentTarget.close();
@@ -285,9 +157,8 @@ export function UnitPanel() {
     </button>
   );
 
-  const rootClass = isDesktop
-    ? "invisible absolute right-4 top-[72px] bottom-4 z-40 flex w-[420px] flex-col overflow-hidden rounded-aura-panel border border-aura-line bg-aura-glass backdrop-blur-[18px]"
-    : "invisible absolute inset-x-0 bottom-0 z-40 flex h-[90dvh] flex-col overflow-hidden rounded-t-aura-panel border border-b-0 border-aura-line bg-aura-glass backdrop-blur-[18px]";
+  const rootClass =
+    "invisible absolute right-4 top-[72px] bottom-4 z-40 flex w-[420px] flex-col overflow-hidden rounded-aura-panel border border-aura-line bg-aura-glass backdrop-blur-[18px]";
 
   return (
     <div
@@ -296,21 +167,6 @@ export function UnitPanel() {
       role="region"
       aria-label={`${t.unit.label} ${unit.id}`}
     >
-      {!isDesktop && (
-        <button
-          type="button"
-          onPointerDown={onHandleDown}
-          onPointerMove={onHandleMove}
-          onPointerUp={onHandleUp}
-          onPointerCancel={onHandleUp}
-          aria-expanded={snap === "full"}
-          aria-label={snap === "full" ? t.unit.collapse : t.unit.expand}
-          className="flex h-11 w-full shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
-        >
-          <span className="h-1.5 w-10 rounded-full bg-aura-line-strong" aria-hidden="true" />
-        </button>
-      )}
-
       <button
         type="button"
         onClick={() => selectUnit(null)}
@@ -322,9 +178,7 @@ export function UnitPanel() {
 
       <div
         ref={bodyRef}
-        className={`min-h-0 flex-1 px-5 pb-5 ${isDesktop ? "pt-5" : "pt-0"} ${
-          isDesktop || snap === "full" ? "overflow-y-auto overscroll-contain" : "overflow-hidden"
-        }`}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-5"
       >
         {/* 1. Heading */}
         <h2
@@ -373,8 +227,6 @@ export function UnitPanel() {
             </>
           )}
         </div>
-
-        {!isDesktop && <div className="mt-4">{cta}</div>}
 
         {/* 3. Facts */}
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
@@ -461,8 +313,8 @@ export function UnitPanel() {
         )}
       </div>
 
-      {/* 8. Pinned footer (desktop; on mobile the CTA sits under the price so it shows at peek) */}
-      {isDesktop && <div className="shrink-0 border-t border-aura-line p-4">{cta}</div>}
+      {/* 8. Pinned footer */}
+      <div className="shrink-0 border-t border-aura-line p-4">{cta}</div>
 
       <dialog
         ref={dialogRef}

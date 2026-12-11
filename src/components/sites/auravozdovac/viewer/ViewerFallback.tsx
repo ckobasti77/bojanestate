@@ -2,6 +2,7 @@ import { auraFontVariables } from "@/lib/aura/fonts";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { building } from "@/lib/aura/units";
+import { stillSrcSet } from "./media";
 
 /**
  * Server-rendered shell shown while the client viewer (which reads the URL) hydrates:
@@ -18,6 +19,8 @@ export function ViewerFallback({ locale }: { locale: Locale }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={side.media.poster}
+          srcSet={stillSrcSet(side.media.poster)}
+          sizes="100vw"
           alt=""
           aria-hidden="true"
           width={side.media.width}

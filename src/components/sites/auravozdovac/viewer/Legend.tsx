@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { usePhoneLandscape } from "./MobileSheet";
+import { useReportInset } from "./useReportInset";
 import { useViewer } from "./ViewerContext";
 import { RoomSwatch, StatusSwatch } from "./swatches";
 import { ROOM_COUNTS, unitsOnSide } from "@/lib/aura/units";
@@ -21,6 +23,48 @@ function useNarrow(): boolean {
   );
 }
 
+/** Mobile: a fixed, read-only key under the header. Never filters; that lives in the list. */
+function MobileLegend() {
+  const { t, activeFilterCount, resetFilters } = useViewer();
+  const landscape = usePhoneLandscape();
+  const ref = useRef<HTMLDivElement>(null);
+  useReportInset(ref, "legend", "top");
+  return (
+    <div ref={ref} className={cn("absolute inset-x-0 top-14 z-20 bg-aura-paper/90 px-3", landscape ? "py-1" : "pt-2 pb-2")}>
+      <div
+        role="group"
+        aria-label={t.legend.title}
+        className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-aura-label text-aura-ink"
+      >
+        {ROOM_COUNTS.map((n) => (
+          <span key={n} className="flex items-center gap-1.5">
+            <RoomSwatch rooms={n} size={16} />
+            {roomsText(t, n)}
+          </span>
+        ))}
+        {(["available", "reserved", "sold"] as const).map((s) => (
+          <span key={s} className="flex items-center gap-1.5">
+            <StatusSwatch status={s} size={16} />
+            {t.status[s]}
+          </span>
+        ))}
+        {activeFilterCount > 0 && (
+          <span className="flex items-center gap-2 rounded-full border border-aura-line-strong bg-aura-surface py-0.5 pr-0.5 pl-3">
+            {t.mobile.legend.filtersOn.replace("{n}", String(activeFilterCount))}
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="min-h-12 rounded-full bg-aura-ink px-4 font-semibold text-aura-paper transition-transform duration-150 active:scale-[0.97]"
+            >
+              {t.mobile.legend.clear}
+            </button>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Legend() {
   const { t, filters, setFilters, hoverUnit, displayedSideId, isDesktop, view, filtersOpen, selectedId } = useViewer();
   const narrow = useNarrow();
@@ -35,6 +79,8 @@ export function Legend() {
     const next = filters.rooms.includes(n) ? filters.rooms.filter((r) => r !== n) : [...filters.rooms, n].sort();
     setFilters({ rooms: next });
   };
+
+  if (!isDesktop) return view === "zgrada" ? <MobileLegend /> : null;
 
   const browseVisible = isDesktop && (view === "lista" || filtersOpen);
   const caption = "px-1 text-aura-xs text-aura-ink-muted";

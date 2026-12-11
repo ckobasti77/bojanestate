@@ -164,6 +164,8 @@ const sr = {
       thisSide: "Na ovoj strani: {side}",
       otherSide: "Strana: {side}",
       empty: "Na ovom spratu nema stanova.",
+      down: "Sprat niže",
+      up: "Sprat više",
     },
     sheet: {
       close: "Zatvori",
@@ -364,6 +366,8 @@ const en: ViewerStrings = {
       thisSide: "On this side: {side}",
       otherSide: "Side: {side}",
       empty: "There are no apartments on this floor.",
+      down: "Floor down",
+      up: "Floor up",
     },
     sheet: {
       close: "Close",

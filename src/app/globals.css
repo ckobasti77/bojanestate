@@ -287,6 +287,8 @@ p { text-wrap: pretty; }
 }
 .aura-viewer ::selection { background: color-mix(in oklab, var(--aura-accent) 28%, transparent); color: var(--aura-ink); }
 .aura-viewer :focus-visible { outline: 2px solid var(--aura-focus); outline-offset: 2px; }
+/* Sheet headings take focus only so screen readers start there; they are not controls. */
+.aura-viewer [data-sheet-heading]:focus, .aura-viewer [data-sheet-heading]:focus-visible { outline: none; }
 .aura-viewer .num { font-variant-numeric: lining-nums tabular-nums; }
 .aura-viewer h1, .aura-viewer h2, .aura-viewer h3 { overflow-wrap: break-word; min-width: 0; font-synthesis: none; text-wrap: balance; }
 .aura-viewer, .aura-viewer * { scrollbar-color: var(--aura-ink-faint) transparent; scrollbar-width: thin; }

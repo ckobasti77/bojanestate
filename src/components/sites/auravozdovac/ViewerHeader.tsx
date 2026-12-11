@@ -46,7 +46,7 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
   return (
     <>
       <header className="relative z-50 flex h-14 items-center gap-4 border-b border-aura-line bg-aura-paper px-3 lg:px-6">
-        <Link href={homeHref(locale)} aria-label={t.header.home} className="-ml-1 flex items-center rounded-aura-control p-1">
+        <Link href={homeHref(locale)} aria-label={t.header.home} className="-ml-1 flex min-h-12 items-center rounded-aura-control p-1 lg:min-h-0">
           <Logo />
         </Link>
 
@@ -73,7 +73,7 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </div>
-          <WhatsAppFloat className="size-10" />
+          <WhatsAppFloat className="size-12 lg:size-10" />
           <button
             type="button"
             onClick={() => openEnquiry()}
@@ -86,7 +86,7 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
             aria-label={t.header.menu}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
-            className="grid size-11 place-items-center rounded-aura-control text-aura-ink transition-colors duration-150 hover:bg-aura-raised"
+            className="grid size-12 place-items-center rounded-aura-control text-aura-ink transition-colors duration-150 hover:bg-aura-raised lg:size-11"
           >
             <Menu className="size-5" aria-hidden="true" />
           </button>

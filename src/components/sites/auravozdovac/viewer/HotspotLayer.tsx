@@ -31,7 +31,9 @@ export const HotspotLayer = memo(function HotspotLayer({
   height: number;
   hidden: boolean;
 }) {
-  const { t, locale, matches, hoveredId, hoverSource, selectedId, hoverUnit, selectUnit } = useViewer();
+  const { t, locale, matches, hoveredId, hoverSource, selectedId, hoverUnit, selectUnit, isDesktop, floorSheet } = useViewer();
+  // Phones: the floor chosen with the floor buttons is outlined, the other floors step back.
+  const floorFocus = !isDesktop && floorSheet !== null ? floorSheet : null;
 
   // Keyboard order: top floor first, then left to right.
   const units = useMemo(() => {
@@ -102,7 +104,9 @@ export const HotspotLayer = memo(function HotspotLayer({
             ? `url(#aura-stripe-${Math.min(Math.max(u.rooms, 1), 4)})`
             : color;
         const fillOpacity = soldLike ? 0.9 : u.status === "reserved" ? (active ? 1 : 0.85) : active ? 0.62 : 0.4;
-        const groupOpacity = !match ? 0.12 : soldLike ? (active ? 0.9 : 0.6) : 1;
+        const onFloor = floorFocus !== null && u.floor === floorFocus;
+        const offFloor = floorFocus !== null && !onFloor && !selected;
+        const groupOpacity = (!match ? 0.12 : soldLike ? (active ? 0.9 : 0.6) : 1) * (offFloor ? 0.35 : 1);
 
         return (
           <g
@@ -134,6 +138,13 @@ export const HotspotLayer = memo(function HotspotLayer({
               }}
               vectorEffect="non-scaling-stroke"
             />
+            {onFloor && !active && (
+              <polygon
+                points={p}
+                style={{ fill: "none", stroke: "var(--aura-ink)", strokeOpacity: 0.85, strokeWidth: 1.75 }}
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
             {active && (
               <>
                 <polygon

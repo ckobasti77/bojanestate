@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import { IMG, homeHref, navLinks, type Locale } from "@/lib/aura/nav";
 import { btnPrimary } from "@/lib/aura/ui";
+import { cn } from "@/lib/utils";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { LangSwitcher } from "./LangSwitcher";
 
@@ -56,7 +57,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className={`-mr-2 grid size-11 place-items-center rounded-aura-control text-aura-ink-muted transition-colors duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:opacity-70 ${focus}`}
+            className={`-mr-2 grid size-12 place-items-center rounded-aura-control text-aura-ink-muted transition-colors duration-150 hover:bg-aura-surface-2 hover:text-aura-ink active:opacity-70 lg:size-11 ${focus}`}
             aria-label={d.enquireForm.close}
           >
             <X className="size-5" aria-hidden="true" />
@@ -92,7 +93,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
               onClose();
               onCta();
             }}
-            className={`${btnPrimary} w-full`}
+            className={cn(btnPrimary, "min-h-12 w-full lg:min-h-11")}
           >
             {d.enquireForm.submit}
           </button>
