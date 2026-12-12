@@ -1,42 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Building2, ChevronLeft, ChevronRight, List, SlidersHorizontal } from "lucide-react";
-import { SIDE_IDS, sidesById } from "@/lib/aura/units";
+import { Building2, List, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BROWSE_W, EDGE, PANEL_W } from "./layout";
 import { usePhoneLandscape } from "./MobileSheet";
 import { useReportInset } from "./useReportInset";
+import { SidePills } from "./SidePills";
 import { useViewer } from "./ViewerContext";
-
-const iconBtn =
-  "grid size-11 place-items-center rounded-full text-aura-ink transition-[background-color,transform] duration-150 hover:bg-aura-raised active:scale-95 disabled:opacity-40 disabled:hover:bg-transparent";
-
-/** Previous / current side / next. */
-function SideSwitcher({ compact }: { compact?: boolean }) {
-  const { t, locale, sideId, stepSide } = useViewer();
-  const side = sidesById[sideId];
-  return (
-    <div role="group" aria-label={t.sides.group} className="flex items-center gap-1">
-      <button type="button" className={iconBtn} onClick={() => stepSide(-1)} aria-label={t.sides.prev}>
-        <ChevronLeft className="size-5" aria-hidden="true" />
-      </button>
-      <p
-        className={`grid text-center leading-tight ${compact ? "w-28" : "w-36"}`}
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <span className={`font-aura-display font-semibold ${compact ? "text-aura-lg" : "text-aura-xl"}`}>
-          {side.label[locale]}
-        </span>
-        <span className="text-aura-xs text-aura-ink-muted">{side.direction[locale]}</span>
-      </p>
-      <button type="button" className={iconBtn} onClick={() => stepSide(1)} aria-label={t.sides.next}>
-        <ChevronRight className="size-5" aria-hidden="true" />
-      </button>
-    </div>
-  );
-}
 
 /** Zgrada / Lista segmented control + Filteri. */
 export function ViewTools({ compact }: { compact?: boolean }) {
@@ -115,47 +86,6 @@ function Hint() {
   );
 }
 
-/** Mobile: one big button per side, so nobody has to find a swipe or a tiny arrow. */
-function SideSelector({ landscape }: { landscape: boolean }) {
-  const { t, locale, sideId, goToSide, zoomed, resetZoom } = useViewer();
-  return (
-    <div
-      role="radiogroup"
-      aria-label={t.sides.group}
-      className={cn("grid grid-cols-3 gap-2", landscape && "flex-1")}
-    >
-      {SIDE_IDS.map((id) => {
-        const side = sidesById[id];
-        const selected = id === sideId;
-        return (
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => {
-              if (zoomed) resetZoom();
-              goToSide(id);
-            }}
-            className={cn(
-              "flex min-h-12 items-center justify-center rounded-aura-control px-1.5 py-1 text-center leading-tight transition-[transform,background-color] duration-150 active:scale-[0.97]",
-              selected
-                ? "bg-aura-ink text-aura-paper"
-                : "border border-aura-line-strong bg-aura-surface text-aura-ink",
-            )}
-          >
-            {/* The compass direction is read out, not shown: the side names say it plainly. */}
-            <span className="text-aura-body font-semibold">
-              {side.label[locale]}
-              <span className="sr-only">, {side.direction[locale]}</span>
-            </span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 /** Mobile: Zgrada / Lista as a large two-segment switch. */
 function ViewSwitch({ landscape }: { landscape: boolean }) {
   const { t, view, setView, openFloor, setFiltersOpen } = useViewer();
@@ -208,7 +138,7 @@ function MobileControls() {
         landscape ? "flex items-center gap-2" : "flex flex-col gap-2",
       )}
     >
-      {sides && <SideSelector landscape={landscape} />}
+      {sides && <SidePills className={landscape ? "flex-1" : "w-full"} />}
       <ViewSwitch landscape={landscape} />
     </nav>
   );
@@ -235,8 +165,8 @@ export function StageControls() {
         className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
         style={{ transform: `translateX(${shift}px)` }}
       >
-        <div className="pointer-events-auto rounded-full border border-aura-line bg-aura-glass p-1 backdrop-blur-[18px]">
-          <SideSwitcher />
+        <div className="pointer-events-auto flex max-w-[calc(100%-2rem)] rounded-full border border-aura-line bg-aura-glass p-1 backdrop-blur-[18px]">
+          <SidePills />
         </div>
       </div>
     </>
