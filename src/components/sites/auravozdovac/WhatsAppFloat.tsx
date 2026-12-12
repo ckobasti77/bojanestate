@@ -6,9 +6,15 @@ const whatsappPath =
 
 /**
  * WhatsApp link. `floating` (pages): fixed bottom-right above the safe area. Without it the
- * button sits inline (the viewer's top bar passes its own size through className).
+ * button sits inline (the viewer's top bar passes its own size through className). `bare`: icon
+ * only, no background, border or shadow in any state (hover recolours the icon), with a copper
+ * focus ring; the hit area comes from className.
  */
-export function WhatsAppFloat({ floating = false, className }: { floating?: boolean; className?: string } = {}) {
+export function WhatsAppFloat({
+  floating = false,
+  bare = false,
+  className,
+}: { floating?: boolean; bare?: boolean; className?: string } = {}) {
   const button = (
     <a
       href={WHATSAPP_URL}
@@ -17,8 +23,11 @@ export function WhatsAppFloat({ floating = false, className }: { floating?: bool
       aria-label="WhatsApp"
       title="WhatsApp"
       className={cn(
-        "flex size-11 items-center justify-center rounded-full border border-aura-line-strong bg-aura-raised text-aura-ink transition-[background-color,color,transform] duration-150 hover:bg-aura-accent hover:text-aura-on-accent active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus",
-        floating && "size-12 shadow-[0_8px_24px_-8px_var(--aura-scrim)]",
+        "flex size-11 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus",
+        bare
+          ? "rounded-aura-control bg-transparent text-aura-ink transition-colors duration-150 hover:text-aura-accent focus-visible:outline-offset-[-2px]"
+          : "rounded-full border border-aura-line-strong bg-aura-raised text-aura-ink transition-[background-color,color,transform] duration-150 hover:bg-aura-accent hover:text-aura-on-accent active:scale-95",
+        floating && !bare && "size-12 shadow-[0_8px_24px_-8px_var(--aura-scrim)]",
         className,
       )}
     >

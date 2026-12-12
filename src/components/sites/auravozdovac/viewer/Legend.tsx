@@ -8,6 +8,9 @@ import { RoomSwatch, StatusSwatch } from "./swatches";
 import { ROOM_COUNTS, unitsOnSide } from "@/lib/aura/units";
 import { roomsText } from "@/lib/aura/viewer-dictionary";
 import { cn } from "@/lib/utils";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { MOTION_OK, UI_MOTION } from "@/lib/aura/motion";
+import { useWordReplay } from "@/hooks/useWordReplay";
 
 /** Below xl the unit panel leaves too little room for the full legend card. */
 const NARROW_MQ = "(max-width: 79.99rem)";
@@ -29,25 +32,46 @@ function MobileLegend() {
   const landscape = usePhoneLandscape();
   const ref = useRef<HTMLDivElement>(null);
   useReportInset(ref, "legend", "top");
+  // Fades in once per appearance (the legend unmounts when the view or floor sheet leaves it).
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.from(el, { opacity: 0, ...UI_MOTION.short, clearProps: "opacity" });
+      });
+      return () => mm.revert();
+    },
+    { scope: ref },
+  );
+  // Words replay once per appearance; filter changes only touch the pill, not the key.
+  useWordReplay(ref, { preset: "chrome", selector: "[data-legend-words]" });
+  const row = "flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5";
+  const item = "flex items-center gap-1.5";
   return (
     <div ref={ref} className={cn("absolute inset-x-0 top-14 z-20 bg-aura-paper/90 px-3", landscape ? "py-1" : "pt-2 pb-2")}>
       <div
         role="group"
         aria-label={t.legend.title}
-        className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-aura-label text-aura-ink"
+        className="flex flex-col items-center gap-y-1.5 text-aura-label text-aura-ink"
       >
-        {ROOM_COUNTS.map((n) => (
-          <span key={n} className="flex items-center gap-1.5">
-            <RoomSwatch rooms={n} size={16} />
-            {roomsText(t, n)}
-          </span>
-        ))}
-        {(["available", "reserved", "sold"] as const).map((s) => (
-          <span key={s} className="flex items-center gap-1.5">
-            <StatusSwatch status={s} size={16} />
-            {t.status[s]}
-          </span>
-        ))}
+        <div className={row}>
+          {ROOM_COUNTS.map((n) => (
+            <span key={n} className={item}>
+              <RoomSwatch rooms={n} size={16} />
+              <span data-legend-words>{roomsText(t, n)}</span>
+            </span>
+          ))}
+        </div>
+        <div className={row}>
+          {(["available", "reserved", "sold"] as const).map((s) => (
+            <span key={s} className={item}>
+              <StatusSwatch status={s} size={16} />
+              <span data-legend-words>{t.status[s]}</span>
+            </span>
+          ))}
+        </div>
         {activeFilterCount > 0 && (
           <span className="flex items-center gap-2 rounded-full border border-aura-line-strong bg-aura-surface py-0.5 pr-0.5 pl-3">
             {t.mobile.legend.filtersOn.replace("{n}", String(activeFilterCount))}
