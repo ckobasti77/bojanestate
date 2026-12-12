@@ -56,7 +56,7 @@ export function LokacijaSections({ locale }: { locale: Locale }) {
           <div className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-aura-paper/90 via-aura-paper/50 to-transparent" />
         </div>
         <div className="aura-container pb-12 lg:pb-20">
-          <h1 data-intro className={display}>
+          <h1 className={display}>
             {d.title}
           </h1>
         </div>
@@ -65,38 +65,38 @@ export function LokacijaSections({ locale }: { locale: Locale }) {
       {/* MAP + U BLIZINI */}
       <section className="aura-section bg-aura-paper">
         <div className="aura-container grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16">
-          <Reveal className="flex flex-col items-start gap-6">
-            <div className="w-full border border-aura-line">
+          <div className="flex flex-col items-start gap-6">
+            <Reveal className="w-full border border-aura-line">
               <img
                 src={`${IMG}/mapa-lokacije-aura.png`}
                 alt={d.map.alt}
                 loading="lazy"
                 className="block h-auto w-full"
               />
-            </div>
+            </Reveal>
             <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
               {d.map.showGoogle}
             </a>
-          </Reveal>
+          </div>
 
           <div>
-            <Reveal>
-              <h2 className={h2}>{d.nearby.title}</h2>
-            </Reveal>
-            <Reveal as="ul" stagger className="mt-8 border-t border-aura-line">
+            <h2 className={h2}>{d.nearby.title}</h2>
+            <ul className="mt-8 border-t border-aura-line">
               {nearby.map((item) => (
                 <li
                   key={item.key}
                   className="flex min-h-14 items-center gap-4 border-b border-aura-line py-2"
                 >
-                  <AuraIcon src={`${ICONS}/${item.icon}`} className="size-8" />
+                  <Reveal as="span" className="inline-flex shrink-0">
+                    <AuraIcon src={`${ICONS}/${item.icon}`} className="size-8" />
+                  </Reveal>
                   <span className="flex-1 text-aura-md leading-snug text-aura-ink whitespace-pre-line">
                     {d.nearby[item.key].replace(/\n/g, " ")}
                   </span>
                   <span className="num text-aura-md text-aura-ink-muted">{item.min}</span>
                 </li>
               ))}
-            </Reveal>
+            </ul>
           </div>
         </div>
       </section>
@@ -104,35 +104,31 @@ export function LokacijaSections({ locale }: { locale: Locale }) {
       {/* BODY TEXT */}
       <section className="aura-light aura-section bg-aura-paper">
         <div className="aura-container grid grid-cols-1 gap-x-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16">
-          <Reveal className="max-w-[65ch]">
-            <p className={lead}>{d.description}</p>
-          </Reveal>
-          <Reveal stagger className="mt-6 flex max-w-[65ch] flex-col gap-6 lg:mt-0">
+          <p className={`${lead} max-w-[65ch]`}>{d.description}</p>
+          <div className="mt-6 flex max-w-[65ch] flex-col gap-6 lg:mt-0">
             <p className={lead}>{d.body1}</p>
             <p className={body}>{d.body2}</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* CARDS */}
       <section className="aura-section bg-aura-paper">
-        <Reveal
-          as="ul"
-          stagger
-          className="aura-container grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-[repeat(3,minmax(0,1fr))]"
-        >
-          {cards.map((card) => (
+        <ul className="aura-container grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-[repeat(3,minmax(0,1fr))]">
+          {cards.map((card, i) => (
             <li key={card.src} className="flex flex-col gap-4">
-              <img
-                alt={d.cards[card.labelKey]}
-                src={card.src}
-                loading="lazy"
-                className="aspect-3/4 w-full object-cover"
-              />
+              <Reveal delay={i * 60}>
+                <img
+                  alt={d.cards[card.labelKey]}
+                  src={card.src}
+                  loading="lazy"
+                  className="aspect-3/4 w-full object-cover"
+                />
+              </Reveal>
               <p className={h3}>{d.cards[card.labelKey]}</p>
             </li>
           ))}
-        </Reveal>
+        </ul>
       </section>
     </>
   );

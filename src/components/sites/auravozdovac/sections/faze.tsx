@@ -82,20 +82,19 @@ export function FazeSections({ locale }: { locale: Locale }) {
         id="video"
         className="relative isolate min-h-svh w-full overflow-hidden bg-aura-paper md:min-h-[min(100svh,56vw)]"
       >
-        <div data-intro-media className="absolute inset-0">
-          <HeroVideo
-            locale={locale}
-            src={{ desktop: desktopVideo, mobile: mobileVideo }}
-            poster={`${IMG}/faze-video-thumbnail.jpg`}
-            controlClassName="absolute bottom-24 right-5 sm:right-7"
-          />
-        </div>
+        <HeroVideo
+          intro
+          locale={locale}
+          src={{ desktop: desktopVideo, mobile: mobileVideo }}
+          poster={`${IMG}/faze-video-thumbnail.jpg`}
+          controlClassName="absolute bottom-24 right-5 sm:right-7"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-aura-scrim to-transparent"
         />
         <div className="aura-container absolute inset-x-0 bottom-0 pb-10 md:pb-14 lg:pb-16">
-          <h1 data-intro className={`${display} pr-16`}>
+          <h1 className={`${display} pr-16`}>
             {d.faze.sectionTitle}
           </h1>
         </div>
@@ -144,14 +143,16 @@ export function FazeSections({ locale }: { locale: Locale }) {
       {/* 71 + INTERIORS */}
       <section className="aura-light aura-section overflow-hidden bg-aura-paper">
         <div className="aura-container grid grid-cols-1 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
-          <Reveal className="flex flex-col items-start">
-            <AuraIcon src={`${ICONS}/units.svg`} className="size-12 md:size-14" />
+          <div className="flex flex-col items-start">
+            <Reveal>
+              <AuraIcon src={`${ICONS}/units.svg`} className="size-12 md:size-14" />
+            </Reveal>
             <p className={`${figure} mt-6 text-[5.5rem] md:text-[clamp(6rem,12vw,10rem)]`}>71</p>
             <p className={`${label} mt-4 whitespace-pre-line`}>
               {d.prvaFaza.unitsLabel}
             </p>
             <p className={`${lead} mt-10 max-w-[48ch]`}>{d.faze.sectionDescription}</p>
-          </Reveal>
+          </div>
           <Reveal className="min-w-0">
             <div
               tabIndex={0}

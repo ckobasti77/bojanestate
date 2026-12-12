@@ -231,7 +231,8 @@ p { text-wrap: pretty; }
    src/lib/aura/motion.ts). GSAP always ends these on the visible state; no-JS and reduced motion
    never hide anything. Text copy is hidden by the generated text-reveal rule, not here. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-text-reveal="armed"] :is([data-intro], [data-intro-media], [data-reveal=""], [data-reveal="group"] > *) { visibility: hidden; }
+  /* opacity, not visibility: a field or button that is pre-hidden below the fold stays focusable. */
+  html[data-text-reveal="armed"] :is([data-intro], [data-intro-media], [data-reveal=""], [data-reveal="group"] > *) { opacity: 0; }
 }
 
 /* Site-wide text reveal (src/lib/aura/text-reveal.ts): words are wrapped at runtime for ~0.6s and

@@ -15,13 +15,15 @@ type HeroVideoProps = {
   className?: string;
   /** Classes for the pause / play button (position it from the hero). */
   controlClassName?: string;
+  /** Wrap the video(s) in `data-intro-media` (PageIntro: fade + scale) so the pause control stays readable at once. */
+  intro?: boolean;
 };
 
 /**
  * Muted looping hero video with a pause / play control (a loop needs one). Under
  * prefers-reduced-motion it does not autoplay: the first frame (or poster) shows until played.
  */
-export function HeroVideo({ locale, src, poster, className, controlClassName }: HeroVideoProps) {
+export function HeroVideo({ locale, src, poster, className, controlClassName, intro = false }: HeroVideoProps) {
   const t = dictionary[locale].chrome;
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
   const [playing, setPlaying] = useState(true);
@@ -58,15 +60,24 @@ export function HeroVideo({ locale, src, poster, className, controlClassName }: 
   const common = { autoPlay: playing, muted: true, loop: true, playsInline: true, poster, "aria-hidden": true } as const;
   const base = "absolute inset-0 size-full object-cover";
 
+  const videos =
+    typeof src === "string" ? (
+      <video ref={(el) => { refs.current[0] = el; }} src={src} {...common} className={cn(base, className)} />
+    ) : (
+      <>
+        <video ref={(el) => { refs.current[0] = el; }} src={isDesktop === true ? src.desktop : undefined} {...common} className={cn(base, "hidden md:block", className)} />
+        <video ref={(el) => { refs.current[1] = el; }} src={isDesktop === false ? src.mobile : undefined} {...common} className={cn(base, "md:hidden", className)} />
+      </>
+    );
+
   return (
     <>
-      {typeof src === "string" ? (
-        <video ref={(el) => { refs.current[0] = el; }} src={src} {...common} className={cn(base, className)} />
+      {intro ? (
+        <div data-intro-media className="absolute inset-0">
+          {videos}
+        </div>
       ) : (
-        <>
-          <video ref={(el) => { refs.current[0] = el; }} src={isDesktop === true ? src.desktop : undefined} {...common} className={cn(base, "hidden md:block", className)} />
-          <video ref={(el) => { refs.current[1] = el; }} src={isDesktop === false ? src.mobile : undefined} {...common} className={cn(base, "md:hidden", className)} />
-        </>
+        videos
       )}
       <button
         type="button"

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import { gallerySlides } from "@/lib/aura/gallery";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/aura/gsap";
+import { MOTION, MOTION_OK } from "@/lib/aura/motion";
 import type { Locale } from "@/lib/aura/nav";
 import { btnIcon } from "@/lib/aura/ui";
 
@@ -19,6 +21,43 @@ export function GalleryCarousel({ locale }: { locale: Locale }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const total = gallerySlides.length;
+
+  // Slides reveal once, as a staggered group, when the strip first enters the viewport. Only the
+  // frames in view animate (the rest are shown at once), so scrolling the strip never replays it.
+  useGSAP(
+    () => {
+      const track = trackRef.current;
+      if (!track) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const st = ScrollTrigger.create({
+          trigger: track,
+          start: MOTION.start,
+          once: true,
+          onEnter: () => {
+            const box = track.getBoundingClientRect();
+            const slides = Array.from(track.children) as HTMLElement[];
+            const inView = slides.filter((s) => {
+              const r = s.getBoundingClientRect();
+              return r.right > box.left && r.left < box.right;
+            });
+            gsap.set(
+              slides.filter((s) => !inView.includes(s)),
+              { opacity: 1 },
+            );
+            gsap.fromTo(
+              inView,
+              { opacity: 0, y: MOTION.y },
+              { opacity: 1, y: 0, duration: MOTION.reveal, ease: MOTION.ease, stagger: MOTION.stagger, clearProps: "transform" },
+            );
+          },
+        });
+        return () => st.kill();
+      });
+      return () => mm.revert();
+    },
+    { scope: trackRef },
+  );
 
   const goTo = useCallback((i: number) => {
     const track = trackRef.current;
@@ -61,6 +100,7 @@ export function GalleryCarousel({ locale }: { locale: Locale }) {
     <div role="region" aria-roledescription="carousel" aria-label={d.title}>
       <div
         ref={trackRef}
+        data-reveal="group"
         tabIndex={0}
         className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-aura-focus md:-mx-8 md:scroll-px-8 md:gap-6 md:px-8 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
       >

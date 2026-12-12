@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, btnSecondary, h3 } from "@/lib/aura/ui";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
 import { Honeypot } from "./Honeypot";
+import { Reveal } from "./Reveal";
 
 /**
  * Contact-page form (simpleContact) — field names match the source
@@ -62,7 +63,15 @@ export function ContactForm({ locale }: { locale: Locale }) {
         }),
       });
       if (!res.ok) throw new Error("request failed");
-      setFields({ firstName: "", lastName: "", email: "", phone: "", message: "", consent1: false, consent2: false });
+      setFields({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        message: "",
+        consent1: false,
+        consent2: false,
+      });
       setStatus("success");
     } catch {
       setStatus("idle");
@@ -73,10 +82,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
   if (status === "success") {
     return (
       <div className="flex flex-col items-start gap-6 py-4">
-        <p role="status" className={h3}>
+        <p role="status" aria-live="polite" className={h3}>
           {d.messages.success}
         </p>
-        <button type="button" onClick={() => setStatus("idle")} className={btnSecondary}>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className={btnSecondary}
+        >
           {locale === "en" ? "Send another message" : "Pošalji novu poruku"}
         </button>
       </div>
@@ -86,110 +99,134 @@ export function ContactForm({ locale }: { locale: Locale }) {
   return (
     <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
       <Honeypot value={website} onChange={setWebsite} />
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <Reveal stagger y={12} className="flex flex-col gap-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <label htmlFor={`${ids}-first`} className={fieldLabelClass}>
+              {d.placeholders.firstName}
+            </label>
+            <input
+              id={`${ids}-first`}
+              required
+              name="customerFirstName"
+              autoComplete="given-name"
+              value={fields.firstName}
+              onChange={(e) =>
+                setFields({ ...fields, firstName: e.target.value })
+              }
+              className={inputClass}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={`${ids}-last`} className={fieldLabelClass}>
+              {d.placeholders.lastName}
+            </label>
+            <input
+              id={`${ids}-last`}
+              required
+              name="customerLastName"
+              autoComplete="family-name"
+              value={fields.lastName}
+              onChange={(e) =>
+                setFields({ ...fields, lastName: e.target.value })
+              }
+              className={inputClass}
+            />
+          </div>
+        </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${ids}-first`} className={fieldLabelClass}>
-            {d.placeholders.firstName}
+          <label htmlFor={`${ids}-email`} className={fieldLabelClass}>
+            {d.placeholders.email}
           </label>
           <input
-            id={`${ids}-first`}
+            id={`${ids}-email`}
             required
-            name="customerFirstName"
-            autoComplete="given-name"
-            value={fields.firstName}
-            onChange={(e) => setFields({ ...fields, firstName: e.target.value })}
+            type="email"
+            name="customerPrimaryEmail"
+            autoComplete="email"
+            value={fields.email}
+            onChange={(e) => setFields({ ...fields, email: e.target.value })}
             className={inputClass}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${ids}-last`} className={fieldLabelClass}>
-            {d.placeholders.lastName}
+          <label htmlFor={`${ids}-phone`} className={fieldLabelClass}>
+            {dictionary[locale].kontakt.phone}
           </label>
           <input
-            id={`${ids}-last`}
+            id={`${ids}-phone`}
             required
-            name="customerLastName"
-            autoComplete="family-name"
-            value={fields.lastName}
-            onChange={(e) => setFields({ ...fields, lastName: e.target.value })}
-            className={inputClass}
+            type="tel"
+            name="customerPhone"
+            autoComplete="tel"
+            placeholder="+381"
+            value={fields.phone}
+            onChange={(e) => setFields({ ...fields, phone: e.target.value })}
+            className={`${inputClass} num`}
           />
         </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${ids}-email`} className={fieldLabelClass}>
-          {d.placeholders.email}
-        </label>
-        <input
-          id={`${ids}-email`}
-          required
-          type="email"
-          name="customerPrimaryEmail"
-          autoComplete="email"
-          value={fields.email}
-          onChange={(e) => setFields({ ...fields, email: e.target.value })}
-          className={inputClass}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${ids}-phone`} className={fieldLabelClass}>
-          {dictionary[locale].kontakt.phone}
-        </label>
-        <input
-          id={`${ids}-phone`}
-          required
-          type="tel"
-          name="customerPhone"
-          autoComplete="tel"
-          placeholder="+381"
-          value={fields.phone}
-          onChange={(e) => setFields({ ...fields, phone: e.target.value })}
-          className={`${inputClass} num`}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${ids}-message`} className={fieldLabelClass}>
-          {d.placeholders.message}
-        </label>
-        <textarea
-          id={`${ids}-message`}
-          required
-          name="content"
-          value={fields.message}
-          onChange={(e) => setFields({ ...fields, message: e.target.value })}
-          className={`${inputClass} h-32 resize-y`}
-        />
-      </div>
-      <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
-        <input
-          type="checkbox"
-          checked={fields.consent1}
-          onChange={(e) => setFields({ ...fields, consent1: e.target.checked })}
-          className={checkboxClass}
-        />
-        <span>{d.consent1}</span>
-      </label>
-      <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
-        <input
-          type="checkbox"
-          checked={fields.consent2}
-          onChange={(e) => setFields({ ...fields, consent2: e.target.checked })}
-          className={checkboxClass}
-        />
-        <span>{d.consent2}</span>
-      </label>
-      {/* Source markup keeps an empty div here (its Turnstile widget container).
+        <div className="flex flex-col gap-2">
+          <label htmlFor={`${ids}-message`} className={fieldLabelClass}>
+            {d.placeholders.message}
+          </label>
+          <textarea
+            id={`${ids}-message`}
+            required
+            name="content"
+            value={fields.message}
+            onChange={(e) => setFields({ ...fields, message: e.target.value })}
+            className={`${inputClass} h-32 resize-y`}
+          />
+        </div>
+        <div>
+          <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
+            <input
+              type="checkbox"
+              checked={fields.consent1}
+              onChange={(e) =>
+                setFields({ ...fields, consent1: e.target.checked })
+              }
+              className={checkboxClass}
+            />
+            <span>{d.consent1}</span>
+          </label>
+        </div>
+        <div>
+          <label className="flex items-start gap-3 text-aura-sm leading-relaxed text-aura-ink-muted">
+            <input
+              type="checkbox"
+              checked={fields.consent2}
+              onChange={(e) =>
+                setFields({ ...fields, consent2: e.target.checked })
+              }
+              className={checkboxClass}
+            />
+            <span>{d.consent2}</span>
+          </label>
+        </div>
+        {/* Source markup keeps an empty div here (its Turnstile widget container).
           The source sitekey is domain-locked, so rendering it off-domain shows a
           Cloudflare error box — the clone keeps the empty container instead. */}
-      <div aria-hidden="true" />
+        <div aria-hidden="true" />
+        <div>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className={`${btnPrimary} w-full sm:w-auto sm:self-start`}
+          >
+            {status === "sending" ? d.submitting : d.submit}
+          </button>
+        </div>
+      </Reveal>
       {error && (
-        <p role="alert" className="text-aura-sm text-aura-danger">
+        <p
+          role="alert"
+          aria-live="assertive"
+          className="text-aura-sm text-aura-danger"
+        >
           {error}
         </p>
       )}
-      <button type="submit" disabled={status === "sending"} className={`${btnPrimary} w-full sm:w-auto sm:self-start`}>
-        {status === "sending" ? d.submitting : d.submit}
-      </button>
     </form>
   );
 }

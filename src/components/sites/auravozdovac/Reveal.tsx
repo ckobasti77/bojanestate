@@ -13,14 +13,15 @@ type RevealProps = {
   delay?: number;
   /** Animate the direct children one after another instead of the wrapper. */
   stagger?: boolean;
-  /** Travel in px (default 24). */
+  /** Travel in px (default MOTION.y). */
   y?: number;
   id?: string;
 };
 
 /**
- * Scroll reveal (DESIGN.md › Site › Motion): opacity + 24px rise, 600ms power3.out, once,
- * when the element reaches 85% of the viewport. Server markup is fully visible; the `.js`
+ * Scroll reveal for NON-text elements (images, cards, icons, form fields, sections, groups):
+ * opacity + MOTION.y rise, MOTION.reveal, once, at MOTION.start. Copy inside it still reveals
+ * word by word through the site-wide pass; do not wrap pure text in it. Server markup is fully visible; the `.js`
  * pre-hide in globals.css only applies when scripts run and motion is allowed, and GSAP
  * always ends on the visible state. Reduced motion: nothing moves, nothing hides.
  */
@@ -36,9 +37,9 @@ export function Reveal({ children, className, as: Tag = "div", delay = 0, stagge
       mm.add(MOTION_OK, () => {
         gsap.fromTo(
           targets,
-          { autoAlpha: 0, y },
+          { opacity: 0, y },
           {
-            autoAlpha: 1,
+            opacity: 1,
             y: 0,
             duration: MOTION.reveal,
             ease: MOTION.ease,

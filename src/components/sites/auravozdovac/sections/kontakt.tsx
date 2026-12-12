@@ -24,13 +24,13 @@ export function KontaktSections({ locale }: { locale: Locale }) {
       <PageIntro className="pt-16 lg:pt-18">
         <div className="aura-container grid grid-cols-1 py-12 md:py-16 lg:py-20 gap-x-8 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
           <div>
-            <h1 data-intro className={`${display} text-balance`}>
+            <h1 className={`${display} text-balance`}>
               {t.titleLine1} {t.titleLine2}
             </h1>
-            <p data-intro className={`${lead} mt-6 max-w-[40ch]`}>
+            <p className={`${lead} mt-6 max-w-[40ch]`}>
               {t.intro}
             </p>
-            <dl data-intro className="mt-10 lg:mt-14">
+            <dl className="mt-10 lg:mt-14">
               <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-t border-aura-line py-5">
                 <dt className={label}>{t.address}</dt>
                 <dd className="text-aura-md text-aura-ink">
@@ -63,9 +63,7 @@ export function KontaktSections({ locale }: { locale: Locale }) {
               </div>
             </dl>
           </div>
-          <div
-            data-intro
-            className="rounded-aura-panel border border-aura-line bg-aura-surface p-6 lg:p-10"
+          <div className="rounded-aura-panel border border-aura-line bg-aura-surface p-6 lg:p-10"
           >
             <h2 className={`${h3} mb-6 lg:mb-8`}>{t.formTitle}</h2>
             <ContactForm locale={locale} />
