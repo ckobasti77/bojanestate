@@ -225,6 +225,30 @@ export function floorNeighbors(unitId: string, side: SideId): { left: Unit | nul
   return { left: row[i - 1] ?? null, right: row[i + 1] ?? null };
 }
 
+/** One floor's band on a side's keyframe, normalized 0–1 (y down). */
+export type FloorBand = { floor: number; top: number; bottom: number; center: number };
+
+/**
+ * The floors drawn on a side, top floor first, each as the vertical band covered by its units'
+ * hotspot rectangles (the Lumiere mapping draws every unit as an axis-aligned rectangle on the
+ * side's keyframe). Floors with no unit on the side get no band. Used by the floor markers.
+ */
+export function floorBands(side: SideId): FloorBand[] {
+  return FLOORS.flatMap((floor) => {
+    const boxes = unitsOnSideFloor(side, floor).map((u) => polygonBox(u.hotspots[side]!));
+    if (!boxes.length) return [];
+    const top = Math.min(...boxes.map((b) => b[1]));
+    const bottom = Math.max(...boxes.map((b) => b[3]));
+    return [{ floor, top, bottom, center: (top + bottom) / 2 }];
+  }).sort((a, b) => a.center - b.center);
+}
+
+/** Right edge (normalized x) of a side's units: where the floor markers line up. */
+export function unitsRightEdge(side: SideId): number {
+  const boxes = unitsOnSide(side).map((u) => polygonBox(u.hotspots[side]!));
+  return boxes.length ? Math.max(...boxes.map((b) => b[2])) : 1;
+}
+
 /** Bounding box of a polygon. */
 export function polygonBox(points: Point[]): Box {
   const xs = points.map((p) => p[0]);

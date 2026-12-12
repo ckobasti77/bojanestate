@@ -13,6 +13,7 @@ import {
   type Point,
   type SideId,
 } from "@/lib/aura/units";
+import { FloorMarkers, type MarkerArea } from "./FloorMarkers";
 import { HotspotLayer } from "./HotspotLayer";
 import { HotspotTooltip } from "./HotspotTooltip";
 import { getReady, load, prefersSaveData, prefetch, readiness } from "./imageCache";
@@ -113,8 +114,8 @@ const phoneFocus: Record<SideId, Box> = Object.fromEntries(
   }),
 ) as Record<SideId, Box>;
 
-/** Free area of the stage on phones, from the chrome insets (viewport px → stage px). */
-function phoneSafe(cw: number, ch: number, insets: Record<string, { edge: InsetEdge; px: number }>): Rect {
+/** Chrome insets in stage px (viewport px → stage px: the stage starts under the header). */
+function phoneInsets(insets: Record<string, { edge: InsetEdge; px: number }>) {
   let top = HEADER_H;
   let bottom = 0;
   let right = 0;
@@ -123,7 +124,21 @@ function phoneSafe(cw: number, ch: number, insets: Record<string, { edge: InsetE
     else if (edge === "bottom") bottom = Math.max(bottom, px);
     else right = Math.max(right, px);
   }
-  const r: Rect = { x0: 12, y0: Math.max(8, top - HEADER_H + 8), x1: cw - Math.max(12, right + 8), y1: ch - Math.max(8, bottom + 8) };
+  return { top: top - HEADER_H, bottom, right };
+}
+
+/** Room kept free right of the facade on phones for the floor markers (FloorMarkers). */
+const MARKER_GUTTER = 50;
+
+/** Free area of the stage on phones, from the chrome insets, minus the floor-marker gutter. */
+function phoneSafe(cw: number, ch: number, insets: Record<string, { edge: InsetEdge; px: number }>): Rect {
+  const { top, bottom, right } = phoneInsets(insets);
+  const r: Rect = {
+    x0: 12,
+    y0: Math.max(8, top + 8),
+    x1: cw - Math.max(12, right + 8) - MARKER_GUTTER,
+    y1: ch - Math.max(8, bottom + 8),
+  };
   // Never collapse: with almost no room left, fall back to the whole stage.
   if (r.x1 - r.x0 < 120 || r.y1 - r.y0 < 80) return { x0: 8, y0: 8, x1: cw - 8, y1: ch - 8 };
   return r;
@@ -381,6 +396,16 @@ export function Stage() {
   useEffect(() => {
     layoutRef.current = layout;
   }, [layout]);
+
+  /** Where the floor markers may sit (stage px): right of the facade, clear of the chrome. */
+  const markerArea = useMemo<MarkerArea | null>(() => {
+    if (!size) return null;
+    const { cw, ch } = size;
+    if (isDesktop) return { x1: cw - 16, y0: 8, y1: ch - 76 };
+    const { top, bottom, right } = phoneInsets(insets);
+    return { x1: cw - Math.max(4, right + 4), y0: Math.max(0, top), y1: ch - bottom };
+  }, [size, isDesktop, insets]);
+  const markersVisible = ready && !selectedId && (isDesktop || view === "zgrada");
 
   const gestureRef = useRef<Gesture | null>(null);
   const placedOnce = useRef(false);
@@ -1016,6 +1041,17 @@ export function Stage() {
 
         <HotspotTooltip layout={layout} hidden={hotspotsHidden || v.isTransitioning} containerWidth={size?.cw ?? 0} />
       </div>
+
+      {/* Outside the gesture surface: a tap on a marker never starts a turn or a unit tap. */}
+      <FloorMarkers
+        frameRef={frameRef}
+        side={displayedSideId}
+        mediaWidth={media.width}
+        mediaHeight={media.height}
+        area={markerArea}
+        visible={markersVisible}
+        hidden={hotspotsHidden || v.isTransitioning}
+      />
 
       {phone && zoomed && (
         <div className="pointer-events-none absolute inset-x-0 top-[calc(var(--aura-inset-top,120px)-3.5rem+0.75rem)] z-30 flex justify-center pr-[var(--aura-inset-right,0px)]">

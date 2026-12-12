@@ -31,9 +31,10 @@ export const HotspotLayer = memo(function HotspotLayer({
   height: number;
   hidden: boolean;
 }) {
-  const { t, locale, matches, hoveredId, hoverSource, selectedId, hoverUnit, selectUnit, isDesktop, floorSheet } = useViewer();
+  const { t, locale, matches, hoveredId, hoverSource, selectedId, hoverUnit, selectUnit, floorSheet } = useViewer();
   // Phones: the floor chosen with the floor buttons is outlined, the other floors step back.
-  const floorFocus = !isDesktop && floorSheet !== null ? floorSheet : null;
+  // The open floor (floor sheet on phones, floor filter on desktop) is outlined, the rest dims.
+  const floorFocus = floorSheet !== null ? floorSheet : null;
 
   // Keyboard order: top floor first, then left to right.
   const units = useMemo(() => {
@@ -113,6 +114,7 @@ export const HotspotLayer = memo(function HotspotLayer({
             key={u.id}
             className="aura-hotspot"
             data-unit={u.id}
+            data-floor={u.floor}
             role="button"
             tabIndex={hidden ? -1 : 0}
             aria-label={label(u)}

@@ -7,7 +7,6 @@ import { EnquireModal } from "../EnquireModal";
 import { ViewerHeader } from "../ViewerHeader";
 import { BrowsePanel } from "./BrowsePanel";
 import { Compass } from "./Compass";
-import { FloorRail } from "./FloorRail";
 import { FloorSheet } from "./FloorSheet";
 import { MobileHint } from "./MobileHint";
 import { Legend } from "./Legend";
@@ -72,7 +71,6 @@ function ViewerShell({ locale }: { locale: Locale }) {
           <Compass />
         </div>
       )}
-      <FloorRail />
       <MobileHint />
       <BrowsePanel />
       <FloorSheet />
