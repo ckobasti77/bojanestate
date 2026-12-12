@@ -1,80 +1,11 @@
-import { expect, test, type CDPSession, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { buildingCentre, openViewer, setup, tapTouch, touchStroke, transform } from "./helpers";
 
 /**
  * Mobile apartment viewer with real touch (DESIGN.md › Mobile viewer).
  * Gestures go through CDP Input.dispatchTouchEvent, so the page sees genuine touch →
  * pointer events (pointerType "touch"), exactly as on a phone. Chromium only.
  */
-
-type Pt = { x: number; y: number };
-
-async function setup(page: Page, fontScale: number) {
-  await page.addInitScript((scale) => {
-    // The one-time hint is covered by its own test; keep it out of the others.
-    try {
-      if (!location.search.includes("hint")) localStorage.setItem("aura-viewer-hint-v2", "1");
-    } catch {
-      /* storage blocked */
-    }
-    if (scale !== 1) {
-      const apply = () => document.documentElement.style.setProperty("font-size", `${scale * 100}%`, "important");
-      if (document.documentElement) apply();
-      document.addEventListener("DOMContentLoaded", apply);
-    }
-  }, fontScale);
-}
-
-async function openViewer(page: Page, query = "") {
-  await page.goto(`/stanovi${query}`);
-  const frame = page.getByTestId("stage-frame");
-  await expect(frame).toHaveClass(/opacity-100/, { timeout: 30_000 });
-  // Let the layout settle (insets reported, fit tween done).
-  await page.waitForTimeout(900);
-}
-
-async function readTransform(page: Page) {
-  return page.getByTestId("stage-frame").evaluate((el) => {
-    const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-    return { x: m.e, y: m.f, s: m.a };
-  });
-}
-
-/** The frame's transform once it has stopped moving (tweens finished). */
-async function transform(page: Page) {
-  let prev = await readTransform(page);
-  for (let i = 0; i < 30; i++) {
-    await page.waitForTimeout(150);
-    const cur = await readTransform(page);
-    if (Math.abs(cur.x - prev.x) < 0.25 && Math.abs(cur.y - prev.y) < 0.25 && Math.abs(cur.s - prev.s) < 0.0005) return cur;
-    prev = cur;
-  }
-  return prev;
-}
-
-/** Centre of the building on screen (the frame box is the scaled render). */
-async function buildingCentre(page: Page): Promise<Pt> {
-  const stage = (await page.getByTestId("stage").boundingBox())!;
-  const f = (await page.getByTestId("stage-frame").boundingBox())!;
-  const x = Math.min(Math.max(f.x + f.width / 2, stage.x + 40), stage.x + stage.width - 80);
-  const y = Math.min(Math.max(f.y + f.height * 0.45, stage.y + 40), stage.y + stage.height - 40);
-  return { x, y };
-}
-
-async function touchStroke(cdp: CDPSession, from: Pt[], to: Pt[], steps = 14, holdMs = 0) {
-  const at = (t: number) => from.map((p, i) => ({ x: p.x + (to[i].x - p.x) * t, y: p.y + (to[i].y - p.y) * t, id: i }));
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(0) });
-  for (let k = 1; k <= steps; k++) {
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(k / steps) });
-    await new Promise((r) => setTimeout(r, 16));
-  }
-  if (holdMs) await new Promise((r) => setTimeout(r, holdMs));
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-}
-
-async function tapTouch(cdp: CDPSession, p: Pt) {
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ ...p, id: 0 }] });
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-}
 
 test.beforeEach(async ({ page }, info) => {
   await setup(page, (info.project.metadata?.fontScale as number | undefined) ?? 1);
@@ -158,18 +89,21 @@ test("pinch and double tap zoom in, one finger pans while zoomed, the reset butt
 
 test("a floor, then an apartment, in two taps; the back gesture closes each sheet", async ({ page }) => {
   await openViewer(page);
-  // Tap 1: the floor button.
+  // Tap 1: the floor marker on the building.
   await page.getByRole("button", { name: /^3\. sprat/ }).tap();
   const floorSheet = page.getByRole("region", { name: "3. sprat" });
   await expect(floorSheet).toBeVisible();
   await expect(page).toHaveURL(/nivo=3/);
   // Tap 2: the first apartment row.
-  const row = floorSheet.getByRole("button", { name: /^A1-3/ }).first();
-  const id = ((await row.getAttribute("aria-label")) ?? "").split(",")[0];
+  const row = floorSheet.getByRole("button", { name: /A1-3\d\d/ }).first();
+  const id = /A1-\d+/.exec((await row.getAttribute("aria-label")) ?? "")?.[0] ?? "";
+  expect(id).toMatch(/^A1-3\d\d$/);
   await row.tap();
   const unitSheet = page.getByRole("region", { name: `Stan ${id}` });
   await expect(unitSheet).toBeVisible();
-  await expect(unitSheet.getByRole("heading", { name: id })).toBeVisible();
+  // The header leads with rooms | area (the heading), the unit code sits under it.
+  await expect(unitSheet.getByRole("heading", { name: /sob[ae] \| [\d,]+ m²/ }).first()).toBeVisible();
+  await expect(unitSheet.getByText(id, { exact: true }).first()).toBeVisible();
   await expect(unitSheet.getByRole("button", { name: "Pošalji upit" })).toBeVisible();
   await expect(unitSheet.getByRole("link", { name: /Pozovi/ })).toHaveAttribute("href", /^tel:\+381/);
   await expect(unitSheet.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", /wa\.me\/381612030600\?text=/);
@@ -235,6 +169,16 @@ test("controls are at least 48×48 px and their text at least 15 px", async ({ p
       };
       for (const el of document.querySelectorAll(".aura-viewer a[href], .aura-viewer button, .aura-viewer select, .aura-viewer [role='radio']")) {
         if (!visible(el)) continue;
+        // Floor markers follow the real floors, which can be closer than 48px on a phone: their
+        // slots split the gaps between floors instead (checked in floor-markers.spec.ts); only
+        // the width and the text size apply here.
+        if (el.hasAttribute("data-floor-marker")) {
+          const r = el.getBoundingClientRect();
+          if (r.width < 47.5) bad.push(`marker ${el.getAttribute("data-floor-marker")} width ${Math.round(r.width)}`);
+          const px = parseFloat(getComputedStyle(el.querySelector("[data-marker-pill]") ?? el).fontSize);
+          if (px < 14.95) bad.push(`marker text ${px}px`);
+          continue;
+        }
         const r = el.getBoundingClientRect();
         const name = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30);
         if (r.width < 47.5 || r.height < 47.5) bad.push(`target ${name} ${Math.round(r.width)}×${Math.round(r.height)}`);

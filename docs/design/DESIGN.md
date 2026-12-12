@@ -119,17 +119,38 @@ Audit and evidence: `docs/research/auravozdovac/mobile-viewer-audit.md`.
     off; "Vrati ceo prikaz" (text button) resets. Side buttons reset the zoom, then turn.
   - Tap = select the nearest unit (inside the polygon, else the closest within 28 CSS px; the
     floor that is open wins ties). Mouse keeps exact polygon clicks.
-  - Every drag has a button alternative (WCAG 2.5.7): side buttons, floor buttons, list view.
-- **Layout:** compact legend always visible at the top (room colour + word, status pattern +
-  word); elevator-style floor buttons on the right (P at the bottom, the top floor on top);
-  bottom: three named side buttons (Ulica · Bočna fasada · Dvorište, direction underneath) and
-  a large Zgrada / Lista switch. The compass is desktop-only.
+  - Every drag has a button alternative (WCAG 2.5.7): side pills and arrows, floor markers,
+    list view.
+- **Layout:** compact legend always visible at the top, two centred rows (1–4 sobe; Slobodan,
+  Rezervisan, Prodat); floor markers on the building's right side (below); bottom: the side
+  pill bar and a large Zgrada / Lista switch. The compass is desktop-only.
+- **Side pills** (`viewer/SidePills.tsx`, desktop and mobile): [prev] [pills] [next]. Arrows
+  pinned outside the scroller (48px on phones, 44px desktop) step exactly like ←/→ (wrapping
+  Dvorište → Ulica crossfades). Pills are `nowrap`; when they do not fit, the row scrolls
+  (scroll-snap, no scrollbar) and the active pill is scrolled into view by the bar itself
+  (never `scrollIntoView`). Ivory indicator slides under the active pill (transform only).
+- **Floor markers** (`viewer/FloorMarkers.tsx`, desktop and mobile): one marker per floor that
+  has units on the current side, on the building's right, centred on that floor's band of the
+  keyframe (`floorBands()` in `units.ts`, from the units' hotspot rectangles). They sit outside
+  the transformed frame (labels never scale) and follow its live transform, so fits, panel
+  shifts, pinch and pan keep them on their floors. Each hit area spans the midpoints to the
+  floors above and below (floors can be closer than 48px on a phone: no overlap, no gaps,
+  ≥ 48px wide). Labels: "P", "1"… on phones, "6. sprat" on desktop. Phones keep a 50px gutter
+  right of the facade for them. They fade out the moment the building starts turning and back
+  in (bottom floor first) once it settles; hotspots keep their own hide rule. Tap: phones open
+  the floor sheet; desktop opens the list filtered to that floor ("Prikazan sprat: …",
+  "Prikaži sve spratove") and dims the other floors on the building.
 - **Sheets** (`viewer/MobileSheet.tsx`): bottom sheet with a drag handle that says what it
   does ("Prikaži više / manje") and a text "Zatvori"; peek about half the screen, full 92dvh;
   the system back gesture closes it (history entry); phone landscape docks it on the right.
-  Floor sheet = big rows (room swatch + id 17–18px, rooms and m² 16px, status pattern + word,
-  price). Unit sheet = id, then four big facts (sprat, sobe, m², status), price, then
-  "Pošalji upit" (primary), "Pozovi" and "WhatsApp", then the neighbours on the same floor.
+  Floor sheet = big rows in the unit-row hierarchy (below). Unit sheet = the same hierarchy as
+  its header, then four big facts (sprat, sobe, m², status), then "Pošalji upit" (primary),
+  "Pozovi" and "WhatsApp", then the neighbours on the same floor.
+- **Unit rows** (`viewer/UnitSummary.tsx`, everywhere a unit is summarised: floor sheet, list,
+  unit panel / sheet header, hover card, admin): what matters first. Left: "4 sobe | 121,26 m²"
+  (ink) over the unit code (ink-muted); right: "409.999 € + PDV" (ink; "Cena na upit" at 0;
+  sold units show their price too) over the status pattern + word (ink-muted). Room swatch on
+  the left. Muted lines stay ≥ 4.5:1 on every surface.
 - **Surfaces:** solid `bg-aura-surface` instead of glass; no backdrop blur and no blurred
   ambient image on mobile (GPU cost on mid-range Android). Stage letterbox is plain paper.
 - **Scroll:** stage `touch-action: none`; sheet content `pan-y` + `overscroll-behavior:
