@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { MOTION, MOTION_OK, gsap, useGSAP } from "@/lib/aura/motion";
+import { MOTION, MOTION_OK } from "@/lib/aura/motion";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
 
 type RevealProps = {
   children?: ReactNode;

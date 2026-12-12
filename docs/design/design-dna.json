@@ -126,7 +126,7 @@
         "normal": "240ms (tooltip, popover, legend); 420ms in / 280ms out (sheets)",
         "macro": "orbit frame playback 0.9–1.8s scaled by frame distance; crossfade 700ms; page intro 900ms; media intro 1.6s"
       },
-      "entrance_pattern": "one PageIntro per page (opacity + rise, 80ms stagger), media scale 1.06→1; Reveal at 85% viewport once",
+      "entrance_pattern": "copy: word reveal at 15% in; elements: Reveal fade-up 16px 450ms once; PageIntro media scale 1.06→1 1.2s, actions 500ms",
       "exit_pattern": "sheets slide down 280ms power2.in; overlays fade",
       "philosophy": "cinematic but restrained: transform/opacity only (plus canvas redraws), never transition: all; prefers-reduced-motion → no orbit playback, crossfade ≤ 150ms, sheets without travel"
     },
@@ -254,20 +254,20 @@
       "scroll_triggered_animations": {
         "enabled": true,
         "trigger_points": "85% of the viewport, once",
-        "animation_type": "fade-up (opacity + 24px rise, 600ms power3.out), 80ms stagger on groups; counters only on stats rows",
+        "animation_type": "element fade-up (opacity + 16px rise, 450ms power3.out, 60ms stagger on groups) for images, cards, icons, buttons, fields; copy uses the word reveal; counters only on stats rows",
         "scrub_behavior": "none (not scrubbed)"
       },
       "scroll_morphing": { "enabled": false, "description": "none" }
     },
     "text_effects": {
-      "type": "none",
-      "description": "Text only fades/rises with its block; no split-letter effects",
-      "technology": "GSAP",
+      "type": "word-reveal",
+      "description": "Site-wide word-by-word reveal (src/lib/aura/text-reveal.ts): every line of copy, label, button and link arrives word by word in random order as it enters the viewport (15% in), once; dialogs, sheets, the drawer and the viewer replay it when they open. Words are moved (never cloned) into spans and restored as soon as they land.",
+      "technology": "GSAP + IntersectionObserver + MutationObserver; CSS pre-hide generated from the same selectors (src/lib/aura/motion.ts TEXT_REVEAL)",
       "params": {
-        "split_strategy": "none",
-        "animation_per_unit": "n/a",
-        "stagger": "80ms between blocks",
-        "effect_style": "n/a"
+        "split_strategy": "words (whitespace kept as text nodes); > 60 words or flex/grid lines fade as one block",
+        "animation_per_unit": "opacity 0→1 + yPercent 18/12/10 → 0; blur 8/5/3px only with a fine pointer and no Save-Data",
+        "stagger": "random order; heading 0.42s + ≤0.18s spread, body 0.38s + ≤0.16s, chrome 0.28s + ≤0.10s (≤ ~0.6s per line); replays ≤0.14s between lines",
+        "effect_style": "calm assemble, never blocking taps; prefers-reduced-motion = no hiding, no motion"
       }
     },
     "cursor_effects": {

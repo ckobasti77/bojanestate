@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { MOTION, MOTION_OK, gsap, useGSAP } from "@/lib/aura/motion";
+import { MOTION, MOTION_OK } from "@/lib/aura/motion";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
 import type { Locale } from "@/lib/aura/nav";
 
 type CounterProps = {
@@ -50,7 +51,7 @@ export function Counter({ value, suffix = "", delay = 0, locale, className }: Co
   );
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} data-reveal="off">
       {fmt.format(value)}
       {suffix}
     </span>

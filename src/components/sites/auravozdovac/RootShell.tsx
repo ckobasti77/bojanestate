@@ -1,6 +1,8 @@
 import Script from "next/script";
 import type { ReactNode } from "react";
 import { auraFontVariables } from "@/lib/aura/fonts";
+import { TEXT_REVEAL_ARM_SCRIPT, buildTextRevealCss } from "@/lib/aura/motion";
+import { TextRevealGlobal } from "./TextRevealGlobal";
 import "@/app/globals.css";
 
 /**
@@ -12,10 +14,15 @@ export function RootShell({ lang, children }: { lang: "sr" | "en"; children: Rea
     <html lang={lang} className={`${auraFontVariables} h-full antialiased`} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- root layout shell, same as the former app/layout.tsx */}
       <head>
-        {/* Marks that scripts run, before first paint, so scroll reveals can pre-hide (globals.css). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Site-wide motion, armed before the copy below parses: the generated stylesheet hides
+            revealable copy, the script adds html.js and arms <html> (only when motion is allowed,
+            with a watchdog that shows everything if the controller never mounts). Both read the
+            same selectors in src/lib/aura/motion.ts; the controller is TextRevealGlobal. */}
+        <style dangerouslySetInnerHTML={{ __html: buildTextRevealCss() }} />
+        <script dangerouslySetInnerHTML={{ __html: TEXT_REVEAL_ARM_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <TextRevealGlobal />
         {children}
         {/* Cloudflare Turnstile — same sitekey as the source site. The widget is
             rendered by the forms when available; submission is not gated on it

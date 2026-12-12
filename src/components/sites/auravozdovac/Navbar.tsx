@@ -33,7 +33,7 @@ export function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-aura-line bg-aura-glass backdrop-blur-[18px]">
+      <header data-site-header className="fixed inset-x-0 top-0 z-50 border-b border-aura-line bg-aura-glass backdrop-blur-[18px]">
         <div className="aura-container flex h-16 items-center justify-between gap-6 lg:h-18">
           <Link
             className="-ml-1 flex items-center rounded-aura-control p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus"

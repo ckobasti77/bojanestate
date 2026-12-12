@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ElementType, type ReactNode } from "react";
-import { MOTION, MOTION_OK, gsap, useGSAP } from "@/lib/aura/motion";
+import { MOTION, MOTION_OK } from "@/lib/aura/motion";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
 
 /**
  * The one deliberate entrance per page (DESIGN.md › Site › Motion). Wrap the hero with it and

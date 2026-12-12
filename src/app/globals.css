@@ -226,10 +226,19 @@ p { text-wrap: pretty; }
   }
 }
 
-/* Motion pre-hide: only when scripts run (html.js, set before paint in layout.tsx) and motion is allowed.
-   GSAP always ends these on the visible state; no-JS and reduced motion never hide anything. */
+/* Motion pre-hide: only while <html> is armed by the inline script in RootShell (set before paint,
+   only when motion is allowed, removed by a 2.5s watchdog if JS never comes up; see
+   src/lib/aura/motion.ts). GSAP always ends these on the visible state; no-JS and reduced motion
+   never hide anything. Text copy is hidden by the generated text-reveal rule, not here. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-intro], .js [data-intro-media], .js [data-reveal=""], .js [data-reveal="group"] > * { visibility: hidden; }
+  html[data-text-reveal="armed"] :is([data-intro], [data-intro-media], [data-reveal=""], [data-reveal="group"] > *) { visibility: hidden; }
+}
+
+/* Site-wide text reveal (src/lib/aura/text-reveal.ts): words are wrapped at runtime for ~0.6s and
+   put back as soon as they land. The only thing CSS owns is the box each word needs. */
+.reveal-word { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word { filter: none !important; transform: none !important; opacity: 1 !important; }
 }
 
 @layer components {

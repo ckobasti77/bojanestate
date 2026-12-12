@@ -52,6 +52,7 @@ function ViewerShell({ locale }: { locale: Locale }) {
 
   return (
     <div
+      data-reveal="off"
       className={`aura-viewer ${auraFontVariables} relative h-dvh overflow-hidden`}
       style={isDesktop ? undefined : insetVars(insets)}
     >

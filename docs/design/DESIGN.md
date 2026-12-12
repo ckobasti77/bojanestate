@@ -212,15 +212,50 @@ The pages share the viewer's tokens, faces and controls; what follows is what pa
 - **Footer:** graphite mast: the big logo, then Location / hours, Contact, Follow us; legal line
   under a hairline.
 - **Motion (GSAP, `src/lib/aura/motion.ts`):**
-  - One entrance per page: `<PageIntro>` around the hero; mark parts `data-intro` (text,
-    actions: 900ms `power3.out`, 80ms apart) and `data-intro-media` (photo/video: opacity +
-    scale 1.06 → 1, 1.6s).
-  - Scroll reveals: `<Reveal>` (opacity + 24px rise, 600ms `power3.out`, once at 85% of the
-    viewport); `<Reveal stagger>` animates its direct children 80ms apart. Use sparingly: section
-    heads and groups, not every paragraph. No parallax, no counters on every number
-    (`<Counter>` only on the stats rows).
-  - Pre-hide happens only when `html.js` is set and motion is allowed; server markup is
-    complete, and reduced motion shows everything in place.
+  - One entrance per page: `<PageIntro>` around the hero; mark non-text parts `data-intro`
+    (actions: 500ms `power3.out`, 60ms apart) and `data-intro-media` (photo/video: opacity +
+    scale 1.06 → 1, 1.2s). The hero's copy belongs to the text reveal, not to `data-intro`.
+  - Scroll reveals: `<Reveal>` (opacity + 16px rise, 450ms `power3.out`, once at 85% of the
+    viewport); `<Reveal stagger>` animates its direct children 60ms apart. For images, cards,
+    icons, buttons, fields and the gallery; never around pure copy (the text reveal owns it).
+    No parallax, no counters on every number (`<Counter>` only on the stats rows).
+  - Pre-hide happens only while `<html data-text-reveal="armed">` is set (inline script in
+    `RootShell`, only when motion is allowed, 2.5s watchdog); server markup is complete, and
+    reduced motion shows everything in place.
+  - All timings live in `src/lib/aura/motion.ts` (`MOTION` for page/element reveals,
+    `UI_MOTION` for things that open, close or move, `TEXT_REVEAL` for copy). GSAP and its
+    plugins are registered once in `src/lib/aura/gsap.ts`; components use `useGSAP` with a scope.
+  - Element reveals (images, cards, icons, buttons, fields, gallery): opacity + ≤16px rise,
+    ≤0.45s, once. Overlays: drawer / sheets / enquiry modal 420ms in, 280ms out; tooltips,
+    legend, pills 150–240ms. Rows that update live get at most a 150ms fade.
+
+### Text reveal (`src/lib/aura/text-reveal.ts`, skill `.claude/skills/text-reveal`)
+Every line of copy arrives word by word, in random order, lifted (blurred only with a fine
+pointer and no Save-Data), ≤ ~0.6s per line. One controller, not a component per section:
+`TextRevealGlobal` mounts once in `RootShell` and finds the copy itself.
+
+- **Covered:** block copy (`h1`–`h6`, `p`, `li`, `dt`, `dd`, `blockquote`, `figcaption`),
+  standalone `span`s, `[data-reveal=text]`, and control text that is a line of its own (`a`,
+  `button`, `label`, `legend`, `summary`, `th`, `td`) with a quicker preset. Past 60 words, or
+  inside a flex/grid line, an element fades as one block.
+- **Hiding is CSS, revealing is JS, and both read the same selectors** (`TEXT_REVEAL` in
+  `motion.ts`). `buildTextRevealCss()` is inlined by `RootShell`, so copy is hidden before first
+  paint and the controller is guaranteed to own everything hidden. One `IntersectionObserver`
+  (root shrunk 15% from the bottom) fires each element once; a scroll listener flushes what is
+  left at the document end.
+- **Move, never clone; restore on landing.** Words are made by moving the original text node into
+  spans; the node is put back as soon as the words land, and a `characterData` observer restores
+  early if React rewrites the text mid-reveal. React's handles stay valid and live text never
+  reaches a detached node. SR/EN are separate root layouts (a switch is a full page load), so
+  there is no translation walker to coordinate with.
+- **Skipped, then replayed:** dialogs, `[role=dialog]`, `[aria-live]`, the headers
+  (`data-site-header`: visible at first paint, never hidden behind hydration) and the viewer
+  (`data-reveal="off"` on `.aura-viewer`) are not pre-hidden. What appears later replays the
+  words with `useWordReplay` (layout effect, so it splits before paint): the drawer items on every
+  open, sheets, the enquiry modal, panels, pills, legend. Live data (filtered rows, Convex lists)
+  never replays; at most a 150ms fade.
+- **Checking:** after scrolling a page end to end no visible text is at opacity 0,
+  `[data-reveal-state=pending]` is empty and `.reveal-word` is zero (`e2e/text-reveal.spec.ts`).
 
 ## Exports
 Tokens live in `src/app/globals.css` (`:root` block `--aura-*`, mapped in `@theme inline`).

@@ -45,7 +45,7 @@ export function ViewerHeader({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header className="relative z-50 flex h-14 items-center gap-4 border-b border-aura-line bg-aura-paper px-3 lg:px-6">
+      <header data-site-header className="relative z-50 flex h-14 items-center gap-4 border-b border-aura-line bg-aura-paper px-3 lg:px-6">
         <Link href={homeHref(locale)} aria-label={t.header.home} className="-ml-1 flex min-h-12 items-center rounded-aura-control p-1 lg:min-h-0">
           <Logo />
         </Link>

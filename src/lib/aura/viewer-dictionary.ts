@@ -20,6 +20,15 @@ const sr = {
     goTo: "Prikaži stranu {side}",
     current: "Trenutno: {side}",
   },
+  floorMarkers: {
+    group: "Spratovi",
+    /** Compact marker label for the ground floor; other floors show their number. */
+    ground: "P",
+  },
+  floorFilter: {
+    label: "Prikazan sprat: {floor}",
+    clear: "Prikaži sve spratove",
+  },
   compass: {
     label: "Kompas, izaberite stranu zgrade",
     north: "S",
@@ -149,7 +158,7 @@ const sr = {
   mobile: {
     hint: {
       swipe: "Prevucite levo-desno da okrenete zgradu",
-      floors: "Sprat birate dugmićima desno.",
+      floors: "Sprat birate oznakama desno od zgrade.",
       ok: "U redu",
     },
     floors: {
@@ -226,6 +235,14 @@ const en: ViewerStrings = {
     next: "Next side",
     goTo: "Show the {side} side",
     current: "Now showing: {side}",
+  },
+  floorMarkers: {
+    group: "Floors",
+    ground: "G",
+  },
+  floorFilter: {
+    label: "Showing floor: {floor}",
+    clear: "Show all floors",
   },
   compass: {
     label: "Compass, choose a side of the building",
@@ -352,7 +369,7 @@ const en: ViewerStrings = {
   mobile: {
     hint: {
       swipe: "Swipe left or right to turn the building",
-      floors: "Pick a floor with the buttons on the right.",
+      floors: "Pick a floor with the markers to the right of the building.",
       ok: "Got it",
     },
     floors: {

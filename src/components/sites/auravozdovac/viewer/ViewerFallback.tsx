@@ -12,7 +12,7 @@ export function ViewerFallback({ locale }: { locale: Locale }) {
   const t = dictionary[locale].viewer;
   const side = building.sides[0];
   return (
-    <div className={`aura-viewer ${auraFontVariables} relative h-dvh overflow-hidden`}>
+    <div data-reveal="off" className={`aura-viewer ${auraFontVariables} relative h-dvh overflow-hidden`}>
       <h1 className="sr-only">{t.title}</h1>
       <div className="h-14 border-b border-aura-line bg-aura-paper" />
       <div className="absolute inset-x-0 bottom-0 top-14 grid place-items-center overflow-hidden">
