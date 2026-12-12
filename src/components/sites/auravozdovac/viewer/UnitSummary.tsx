@@ -26,6 +26,20 @@ const SIZES: Record<UnitSummaryVariant, { top: string; bottom: string; swatch: n
   admin: { top: "text-aura-sm", bottom: "text-aura-xs", swatch: 12, gap: "gap-2" },
 };
 
+/**
+ * Narrow containers (a sheet header next to "Zatvori", a row at 130% text): the price and status
+ * drop under the code, left-aligned with the text, instead of hanging right-aligned on a line of
+ * their own. Container queries, so the same row reads right in a sheet, a list and a tooltip.
+ */
+const STACK: Record<UnitSummaryVariant, { block: string; status: string }> = {
+  row: { block: "@max-[17rem]:ml-0 @max-[17rem]:pl-[24px] @max-[17rem]:text-left", status: "@max-[17rem]:justify-start" },
+  compact: { block: "@max-[17rem]:ml-0 @max-[17rem]:pl-[24px] @max-[17rem]:text-left", status: "@max-[17rem]:justify-start" },
+  header: { block: "@max-[22rem]:ml-0 @max-[22rem]:pl-[30px] @max-[22rem]:text-left", status: "@max-[22rem]:justify-start" },
+  sheet: { block: "@max-[22rem]:ml-0 @max-[22rem]:pl-[26px] @max-[22rem]:text-left", status: "@max-[22rem]:justify-start" },
+  tooltip: { block: "", status: "" },
+  admin: { block: "@max-[15rem]:ml-0 @max-[15rem]:pl-[20px] @max-[15rem]:text-left", status: "@max-[15rem]:justify-start" },
+};
+
 /** "4 sobe | 121,26 m²" / "4 rooms | 121.26 m²" (plain text) */
 export function unitFactsText(unit: Unit, locale: Locale): string {
   const t = viewerStrings[locale];
@@ -81,36 +95,40 @@ export function UnitSummary({
   const soldLike = isSoldLike(unit.status);
   const topWeight = soldLike ? "font-medium" : "font-semibold";
   const topLeft = cn("num min-w-0 text-aura-ink", s.top, topWeight, "leading-snug");
+  // Without a swatch there is nothing to indent past.
+  const stack = swatch ? STACK[variant].block : STACK[variant].block.replace(/@max-\[[\d.]+rem\]:pl-\[\d+px\] ?/, "");
 
   return (
-    <div className={cn("flex flex-wrap items-start justify-between gap-x-2 gap-y-1", className)}>
-      <div className={cn("flex min-w-0 items-start", s.gap)}>
-        {swatch && (
-          <span className={cn("flex shrink-0 items-center", variant === "header" ? "h-8" : "h-[1.4em]", s.top)}>
-            <RoomSwatch rooms={unit.rooms} size={s.swatch} />
-          </span>
-        )}
-        <div className="min-w-0">
-          {heading ? (
-            <h2 ref={headingRef} data-sheet-heading tabIndex={-1} className={cn(topLeft, "outline-none")}>
-              <Facts unit={unit} locale={locale} />
-            </h2>
-          ) : (
-            <p className={topLeft}>
-              <Facts unit={unit} locale={locale} />
-            </p>
+    <div className={cn("@container", className)}>
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+        <div className={cn("flex min-w-0 items-start", s.gap)}>
+          {swatch && (
+            <span className={cn("flex shrink-0 items-center", variant === "header" ? "h-8" : "h-[1.4em]", s.top)}>
+              <RoomSwatch rooms={unit.rooms} size={s.swatch} />
+            </span>
           )}
-          <p className={cn("num leading-snug text-aura-ink-muted", s.bottom)}>{unit.id}</p>
+          <div className="min-w-0">
+            {heading ? (
+              <h2 ref={headingRef} data-sheet-heading tabIndex={-1} className={cn(topLeft, "outline-none")}>
+                <Facts unit={unit} locale={locale} />
+              </h2>
+            ) : (
+              <p className={topLeft}>
+                <Facts unit={unit} locale={locale} />
+              </p>
+            )}
+            <p className={cn("num leading-snug text-aura-ink-muted", s.bottom)}>{unit.id}</p>
+          </div>
         </div>
-      </div>
-      <div className="ml-auto min-w-0 text-right">
-        <p className={cn("num whitespace-nowrap leading-snug text-aura-ink", s.top, topWeight)}>
-          {unitPriceText(unit, locale)}
-        </p>
-        <p className={cn("flex items-center justify-end gap-1.5 leading-snug text-aura-ink-muted", s.bottom)}>
-          <StatusSwatch status={unit.status} size={Math.min(s.swatch, 14)} />
-          {t.status[unit.status]}
-        </p>
+        <div className={cn("ml-auto min-w-0 text-right", stack)}>
+          <p className={cn("num whitespace-nowrap leading-snug text-aura-ink", s.top, topWeight)}>
+            {unitPriceText(unit, locale)}
+          </p>
+          <p className={cn("flex items-center justify-end gap-1.5 leading-snug text-aura-ink-muted", s.bottom, STACK[variant].status)}>
+            <StatusSwatch status={unit.status} size={Math.min(s.swatch, 14)} />
+            {t.status[unit.status]}
+          </p>
+        </div>
       </div>
     </div>
   );
