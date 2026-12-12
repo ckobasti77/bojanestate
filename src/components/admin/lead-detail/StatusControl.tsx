@@ -4,6 +4,7 @@ import { useMutation } from "convex/react";
 import { useId, useState } from "react";
 import { api } from "@convex/_generated/api";
 import { errorMessage, LEAD_STATUSES, STATUS_LABEL, type Lead, type LeadStatus } from "@/lib/admin/labels";
+import { Panel } from "../motion";
 import { adminBtn, adminCard, adminSelect, adminTextarea, Field } from "../ui";
 
 export function StatusControl({ lead }: { lead: Lead }) {
@@ -43,7 +44,7 @@ export function StatusControl({ lead }: { lead: Lead }) {
   }
 
   return (
-    <section className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
+    <Panel className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
       <h2 id={`${uid}-h`} className="mb-3 text-aura-md font-semibold text-aura-ink">
         Status
       </h2>
@@ -100,10 +101,10 @@ export function StatusControl({ lead }: { lead: Lead }) {
         </form>
       ) : null}
       {lead.status === "izgubljen" && lead.lostReason ? (
-        <p className="mt-3 whitespace-pre-wrap text-aura-sm text-aura-ink-muted">
+        <p className="mt-3 whitespace-pre-wrap text-aura-sm text-aura-ink-muted" data-reveal="off">
           <span className="font-medium text-aura-ink">Razlog gubitka:</span> {lead.lostReason}
         </p>
       ) : null}
-    </section>
+    </Panel>
   );
 }

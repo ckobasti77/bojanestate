@@ -5,8 +5,9 @@ import type { Doc } from "@convex/_generated/dataModel";
 import { usePaginatedQuery, useQuery } from "convex/react";
 import { ArrowDown, ArrowUp, ChevronsUpDown } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { adminBtn, adminCard, EmptyState, SourceBadge, Skeleton, StatusBadge, TemperatureBadge } from "@/components/admin/ui";
+import { useLiveFade } from "@/components/admin/motion";
 import { formatDate, formatRelative } from "@/lib/admin/labels";
 import { cn } from "@/lib/utils";
 import { FollowUp, unitList } from "./FollowUp";
@@ -75,6 +76,12 @@ export function LeadsTable({
   const now = useNow();
   const names = useMemo(() => new Map((admins ?? []).map((a) => [a.userId as string, a.name])), [admins]);
   const searching = Boolean(args.search);
+  // Live rows: one 150ms fade for rows that are new to the DOM, never a word replay.
+  const bodyRef = useRef<HTMLTableSectionElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const rowIds = results.map((l) => l._id).join(",");
+  useLiveFade(bodyRef, rowIds);
+  useLiveFade(listRef, rowIds);
 
   const activeSort: SortKey = filters.sort ?? "updated";
   const activeOrder = filters.order ?? DEFAULT_ORDER[activeSort];
@@ -121,9 +128,9 @@ export function LeadsTable({
               <SortHeader k="updated" label="Ažurirano" active={activeSort} order={activeOrder} onSort={toggleSort} />
             </tr>
           </thead>
-          <tbody>
+          <tbody ref={bodyRef} data-reveal="off">
             {results.map((l) => (
-              <tr key={l._id} className="h-12 border-b border-aura-line last:border-b-0 hover:bg-aura-surface-2">
+              <tr key={l._id} data-live-row="" className="h-12 border-b border-aura-line last:border-b-0 hover:bg-aura-surface-2">
                 <td className="max-w-64 px-3 py-1.5">
                   <Link
                     href={`/admin/lidovi/${l._id}`}
@@ -150,9 +157,9 @@ export function LeadsTable({
       </div>
 
       {/* < md: stacked rows */}
-      <ul className="flex flex-col gap-2 md:hidden">
+      <ul ref={listRef} data-reveal="off" className="flex flex-col gap-2 md:hidden">
         {results.map((l) => (
-          <li key={l._id}>
+          <li key={l._id} data-live-row="">
             <Link
               href={`/admin/lidovi/${l._id}`}
               className={cn(adminCard, "flex flex-col gap-2 p-3 hover:bg-aura-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aura-focus")}
@@ -188,6 +195,7 @@ export function LeadsTable({
           <button
             type="button"
             className={adminBtn.secondary}
+            data-reveal="off"
             disabled={status === "LoadingMore"}
             onClick={() => loadMore(25)}
           >

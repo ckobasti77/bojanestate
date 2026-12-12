@@ -7,6 +7,7 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Panel } from "@/components/admin/motion";
 import { UnitPicker } from "@/components/admin/UnitPicker";
 import {
   adminCheckbox,
@@ -39,10 +40,10 @@ type FieldErrors = Partial<Record<string, string>>;
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <fieldset className={`${adminCard} min-w-0 p-5`}>
+    <Panel as="fieldset" className={`${adminCard} min-w-0 p-5`}>
       <legend className="float-left mb-4 w-full text-aura-md font-semibold text-aura-ink">{title}</legend>
       <div className="clear-both grid gap-4 md:grid-cols-2">{children}</div>
-    </fieldset>
+    </Panel>
   );
 }
 
@@ -197,7 +198,7 @@ export function NewLeadForm() {
       <PageHeader title="Novi lid" description="Ručni unos za telefonske pozive i posete u prodajnom objektu." />
       <form onSubmit={onSubmit} noValidate autoComplete="off" className="flex max-w-4xl flex-col gap-5">
         {mergedId ? (
-          <div role="status" className={`${adminCard} border-aura-accent/60 p-4 text-aura-sm text-aura-ink`}>
+          <div role="status" aria-live="polite" className={`${adminCard} border-aura-accent/60 p-4 text-aura-sm text-aura-ink`}>
             Lid sa ovim emailom/telefonom već postoji — unos je dodat u njegovu istoriju.{" "}
             <Link href={`/admin/lidovi/${mergedId}`} className="font-semibold text-aura-accent underline underline-offset-2">
               Otvori lid
@@ -205,7 +206,7 @@ export function NewLeadForm() {
           </div>
         ) : null}
         {formError ? (
-          <div role="alert" className={`${adminCard} border-aura-danger/60 p-4 text-aura-sm text-aura-danger`}>
+          <div role="alert" aria-live="assertive" className={`${adminCard} border-aura-danger/60 p-4 text-aura-sm text-aura-danger`}>
             {formError}
           </div>
         ) : null}

@@ -10,7 +10,7 @@ import {
   Repeat,
   type LucideIcon,
 } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import {
   FIELD_LABEL,
   formatDateTime,
@@ -21,6 +21,7 @@ import {
   SOURCE_LABEL,
   STATUS_LABEL,
 } from "@/lib/admin/labels";
+import { Panel, useLiveFade } from "../motion";
 import { adminCard, Skeleton } from "../ui";
 import { unitSummary } from "../UnitPicker";
 import type { ActivityRow, AdminOption } from "./types";
@@ -91,8 +92,10 @@ function describe(data: ActivityRow["data"], admins: AdminOption[]): Entry {
 
 export function Timeline({ activities, admins }: { activities: ActivityRow[] | undefined; admins: AdminOption[] }) {
   const uid = useId();
+  const listRef = useRef<HTMLOListElement>(null);
+  useLiveFade(listRef, activities ? activities.map((a) => a._id).join(",") : "");
   return (
-    <section className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
+    <Panel className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
       <h2 id={`${uid}-h`} className="mb-3 text-aura-md font-semibold text-aura-ink">
         Istorija
       </h2>
@@ -101,11 +104,11 @@ export function Timeline({ activities, admins }: { activities: ActivityRow[] | u
       ) : activities.length === 0 ? (
         <p className="text-aura-sm text-aura-ink-muted">Nema zabeleženih događaja.</p>
       ) : (
-        <ol className="flex flex-col">
+        <ol ref={listRef} data-reveal="off" className="flex flex-col">
           {activities.map((a, i) => {
             const { icon: Icon, title, detail } = describe(a.data, admins);
             return (
-              <li key={a._id} className="relative flex gap-3 pb-4 last:pb-0">
+              <li key={a._id} className="relative flex gap-3 pb-4 last:pb-0" data-live-row="">
                 {i < activities.length - 1 ? (
                   <span aria-hidden="true" className="absolute left-3 top-7 bottom-0 w-px bg-aura-line" />
                 ) : null}
@@ -124,6 +127,6 @@ export function Timeline({ activities, admins }: { activities: ActivityRow[] | u
           })}
         </ol>
       )}
-    </section>
+    </Panel>
   );
 }

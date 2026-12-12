@@ -41,12 +41,27 @@ export const adminNum = "num tabular-nums";
 
 /* ── Components ──────────────────────────────────────────────────────── */
 
-export function PageHeader({ title, description, actions }: { title: string; description?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+  liveDescription = false,
+}: {
+  title: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+  /** The description is built from live data (status chips, counters): it opts out of the word reveal. */
+  liveDescription?: boolean;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         <h1 className="font-aura-display text-aura-3xl font-semibold leading-tight text-aura-ink">{title}</h1>
-        {description ? <p className="mt-1 text-aura-sm text-aura-ink-muted">{description}</p> : null}
+        {description ? (
+          <p className="mt-1 text-aura-sm text-aura-ink-muted" data-reveal={liveDescription ? "off" : undefined}>
+            {description}
+          </p>
+        ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </div>
@@ -75,7 +90,7 @@ export function Field({
       </label>
       {children}
       {error ? (
-        <p role="alert" className="text-aura-xs text-aura-danger">
+        <p role="alert" aria-live="assertive" className="text-aura-xs text-aura-danger">
           {error}
         </p>
       ) : hint ? (

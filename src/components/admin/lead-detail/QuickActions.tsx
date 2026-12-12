@@ -15,6 +15,7 @@ import {
   type Interaction,
   type Lead,
 } from "@/lib/admin/labels";
+import { Panel } from "../motion";
 import { adminBtn, adminCard, adminInput, adminSelect, adminTextarea, Chip, Field } from "../ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -124,7 +125,7 @@ export function QuickActions({ lead }: { lead: Lead }) {
   const fuMs = fuValue ? new Date(fuValue).getTime() : NaN;
 
   return (
-    <section className={`${adminCard} flex flex-col gap-4 p-4`} aria-label="Brze akcije">
+    <Panel className={`${adminCard} flex flex-col gap-4 p-4`} aria-label="Brze akcije">
       <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <ContactButton
           href={lead.phone ? telHref(lead.phone) : undefined}
@@ -195,7 +196,7 @@ export function QuickActions({ lead }: { lead: Lead }) {
       ) : null}
 
       <div className="flex flex-col gap-3 border-t border-aura-line pt-4">
-        <div className="flex flex-wrap items-center gap-2 text-aura-sm">
+        <div className="flex flex-wrap items-center gap-2 text-aura-sm" data-reveal="off">
           <CalendarClock className="size-4 text-aura-ink-muted" aria-hidden="true" />
           <span className="font-medium text-aura-ink">Follow-up:</span>
           {lead.nextFollowUpAt !== undefined ? (
@@ -243,11 +244,11 @@ export function QuickActions({ lead }: { lead: Lead }) {
           ) : null}
         </div>
         {fuError ? (
-          <p role="alert" className="text-aura-xs text-aura-danger">
+          <p role="alert" aria-live="assertive" className="text-aura-xs text-aura-danger">
             {fuError}
           </p>
         ) : null}
       </div>
-    </section>
+    </Panel>
   );
 }

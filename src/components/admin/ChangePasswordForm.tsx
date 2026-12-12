@@ -3,6 +3,7 @@
 import { api } from "@convex/_generated/api";
 import { useMutation, useQuery } from "convex/react";
 import { useState, type FormEvent } from "react";
+import { Panel } from "./motion";
 import { adminBtn, adminCard, adminInput, Field, adminCheckbox } from "./ui";
 
 /** Change the signed-in admin's password (also the forced step after a temporary password). */
@@ -74,7 +75,7 @@ export function ChangePasswordForm({ forced = false }: { forced?: boolean }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={`${adminCard} flex w-full max-w-md flex-col gap-4 p-6`}>
+    <Panel as="form" onSubmit={onSubmit} className={`${adminCard} flex w-full max-w-md flex-col gap-4 p-6`}>
       {forced ? (
         <div>
           <h2 className="text-aura-lg font-semibold text-aura-ink">Postavite svoju lozinku</h2>
@@ -132,13 +133,16 @@ export function ChangePasswordForm({ forced = false }: { forced?: boolean }) {
         Odjavi me sa ostalih uređaja
       </label>
       {message ? (
-        <p role={message.ok ? "status" : "alert"} className={message.ok ? "text-aura-sm text-aura-ink" : "text-aura-sm text-aura-danger"}>
+        <p
+          role={message.ok ? "status" : "alert"}
+          aria-live={message.ok ? "polite" : "assertive"}
+          className={message.ok ? "text-aura-sm text-aura-ink" : "text-aura-sm text-aura-danger"}>
           {message.text}
         </p>
       ) : null}
       <button type="submit" disabled={pending} className={`${adminBtn.primary} self-start`}>
         {pending ? "Čuvanje…" : "Promeni lozinku"}
       </button>
-    </form>
+    </Panel>
   );
 }

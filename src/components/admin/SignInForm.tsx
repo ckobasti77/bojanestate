@@ -83,7 +83,7 @@ export function SignInForm() {
           />
         </Field>
         {error ? (
-          <p role="alert" className="text-aura-sm text-aura-danger">
+          <p role="alert" aria-live="assertive" className="text-aura-sm text-aura-danger">
             {error}
           </p>
         ) : null}

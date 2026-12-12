@@ -9,6 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { ChangePasswordForm } from "./ChangePasswordForm";
+import { Popin } from "./motion";
 import { adminBtn, EmptyState, Skeleton } from "./ui";
 
 const NAV = [
@@ -78,7 +79,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   );
 
   const account = me ? (
-    <div className="flex items-center gap-2 border-t border-aura-line pt-4">
+    <div className="flex items-center gap-2 border-t border-aura-line pt-4" data-reveal="off">
       <div className="min-w-0 flex-1">
         <p className="truncate text-aura-sm font-medium text-aura-ink">{me.name}</p>
         <p className="truncate text-aura-xs text-aura-ink-faint">{me.email}</p>
@@ -142,10 +143,10 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </button>
         </header>
         {menuOpen ? (
-          <div id="admin-mobile-nav" className="border-b border-aura-line bg-aura-surface px-4 pb-4 pt-2 lg:hidden">
+          <Popin id="admin-mobile-nav" className="border-b border-aura-line bg-aura-surface px-4 pb-4 pt-2 lg:hidden">
             {nav}
             <div className="mt-4">{account}</div>
-          </div>
+          </Popin>
         ) : null}
 
         <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{content}</main>

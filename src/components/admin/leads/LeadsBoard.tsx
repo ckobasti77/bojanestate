@@ -5,7 +5,8 @@ import type { Doc, Id } from "@convex/_generated/dataModel";
 import { useMutation, useQuery } from "convex/react";
 import { X } from "lucide-react";
 import Link from "next/link";
-import { useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent } from "react";
+import { useLiveFade } from "@/components/admin/motion";
 import { adminBtn, adminSelect, Skeleton, SourceBadge, TemperatureBadge } from "@/components/admin/ui";
 import {
   errorMessage,
@@ -30,6 +31,10 @@ export function LeadsBoard({ filters }: { filters: LeadFilters }) {
   const [overStatus, setOverStatus] = useState<LeadStatus | null>(null);
   const [pendingLost, setPendingLost] = useState<{ id: Id<"leads">; name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Cards are live data: a single 150ms fade for cards new to the DOM (first load, a card moved
+  // into another column, a new lead), never a word replay.
+  const boardRef = useRef<HTMLDivElement>(null);
+  useLiveFade(boardRef, board ? LEAD_STATUSES.map((s) => board.columns[s].map((l) => l._id).join(",")).join("|") : "");
 
   const setStatus = useMutation(api.leads.setStatus).withOptimisticUpdate((store, args) => {
     for (const { args: queryArgs, value } of store.getAllQueries(api.leads.board)) {
@@ -102,7 +107,7 @@ export function LeadsBoard({ filters }: { filters: LeadFilters }) {
   return (
     <div className="flex flex-col gap-3">
       {error ? (
-        <div role="alert" className="flex items-start justify-between gap-3 rounded-aura-control border border-aura-danger/60 bg-aura-danger/10 px-3 py-2 text-aura-sm text-aura-ink">
+        <div role="alert" aria-live="assertive" className="flex items-start justify-between gap-3 rounded-aura-control border border-aura-danger/60 bg-aura-danger/10 px-3 py-2 text-aura-sm text-aura-ink">
           <p>{error}</p>
           <button type="button" className={cn(adminBtn.icon, "-my-1 size-7")} onClick={() => setError(null)} aria-label="Zatvori poruku">
             <X aria-hidden="true" className="size-4" />
@@ -111,6 +116,7 @@ export function LeadsBoard({ filters }: { filters: LeadFilters }) {
       ) : null}
 
       <div
+        ref={boardRef}
         className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:snap-none md:px-0"
         aria-busy={board === undefined}
       >
@@ -141,7 +147,7 @@ export function LeadsBoard({ filters }: { filters: LeadFilters }) {
             >
               <header className="flex items-center justify-between gap-2 border-b border-aura-line px-3 py-2.5">
                 <h2 className="text-aura-sm font-semibold text-aura-ink">{STATUS_LABEL[status]}</h2>
-                <span className="num text-aura-xs text-aura-ink-muted" title={count !== undefined && count > cards.length ? `Prikazano ${cards.length} od ${count}` : undefined}>
+                <span data-reveal="off" className="num text-aura-xs text-aura-ink-muted" title={count !== undefined && count > cards.length ? `Prikazano ${cards.length} od ${count}` : undefined}>
                   {count ?? "…"}
                 </span>
               </header>
@@ -159,6 +165,8 @@ export function LeadsBoard({ filters }: { filters: LeadFilters }) {
                     return (
                       <li
                         key={l._id}
+                        data-reveal="off"
+                        data-live-row=""
                         draggable
                         onDragStart={(e) => {
                           e.dataTransfer.setData("text/plain", l._id);

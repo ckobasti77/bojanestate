@@ -1,11 +1,12 @@
 "use client";
 
 import { useMutation } from "convex/react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Pin, PinOff, Pencil, Trash2 } from "lucide-react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
 import { errorMessage, formatRelative } from "@/lib/admin/labels";
+import { Panel, useLiveFade } from "../motion";
 import { adminBtn, adminCard, adminTextarea, Field, Skeleton, adminCheckbox } from "../ui";
 import type { NoteRow } from "./types";
 
@@ -33,7 +34,7 @@ function NoteItem({ note }: { note: NoteRow }) {
   }
 
   return (
-    <li className="py-3">
+    <li className="py-3" data-live-row="">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <p className="text-aura-xs text-aura-ink-muted">
           <span className="font-medium text-aura-ink">{note.authorName}</span> · {formatRelative(note._creationTime)}
@@ -105,7 +106,7 @@ function NoteItem({ note }: { note: NoteRow }) {
         <p className="whitespace-pre-wrap break-words text-aura-sm text-aura-ink">{note.body}</p>
       )}
       {error ? (
-        <p role="alert" className="mt-1 text-aura-xs text-aura-danger">
+        <p role="alert" aria-live="assertive" className="mt-1 text-aura-xs text-aura-danger">
           {error}
         </p>
       ) : null}
@@ -115,6 +116,8 @@ function NoteItem({ note }: { note: NoteRow }) {
 
 export function NotesCard({ leadId, notes }: { leadId: Id<"leads">; notes: NoteRow[] | undefined }) {
   const uid = useId();
+  const listRef = useRef<HTMLUListElement>(null);
+  useLiveFade(listRef, notes ? notes.map((n) => n._id).join(",") : "");
   const add = useMutation(api.notes.add);
   const [body, setBody] = useState("");
   const [pinned, setPinned] = useState(false);
@@ -138,7 +141,7 @@ export function NotesCard({ leadId, notes }: { leadId: Id<"leads">; notes: NoteR
   }
 
   return (
-    <section className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
+    <Panel className={`${adminCard} p-4`} aria-labelledby={`${uid}-h`}>
       <h2 id={`${uid}-h`} className="mb-3 text-aura-md font-semibold text-aura-ink">
         Beleške
       </h2>
@@ -161,12 +164,12 @@ export function NotesCard({ leadId, notes }: { leadId: Id<"leads">; notes: NoteR
       ) : notes.length === 0 ? (
         <p className="mt-4 text-aura-sm text-aura-ink-muted">Još nema beleški.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-aura-line border-t border-aura-line">
+        <ul ref={listRef} data-reveal="off" className="mt-3 divide-y divide-aura-line border-t border-aura-line">
           {notes.map((n) => (
             <NoteItem key={n._id} note={n} />
           ))}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }

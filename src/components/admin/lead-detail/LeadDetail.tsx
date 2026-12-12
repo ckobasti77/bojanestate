@@ -68,6 +68,7 @@ function LeadDetailInner({ id }: { id: Id<"leads"> }) {
       </Link>
       <PageHeader
         title={lead.name}
+        liveDescription
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <StatusBadge status={lead.status} />

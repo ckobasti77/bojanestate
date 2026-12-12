@@ -79,7 +79,7 @@ export function LeadsScreen() {
         }
       />
       {exportError ? (
-        <p role="alert" className="mb-3 rounded-aura-control border border-aura-danger/60 bg-aura-danger/10 px-3 py-2 text-aura-sm">
+        <p role="alert" aria-live="assertive" className="mb-3 rounded-aura-control border border-aura-danger/60 bg-aura-danger/10 px-3 py-2 text-aura-sm">
           {exportError}
         </p>
       ) : null}
