@@ -336,6 +336,18 @@ export function createTextReveal({ reducedMotion }: { reducedMotion: boolean }) 
     !element.closest(TEXT_REVEAL.skipSelector) && !element.closest(TEXT_REVEAL.opaqueSelector);
 
   /**
+   * Fixed chrome (the floating WhatsApp button) never scrolls, so a spot in the bottom band of
+   * the viewport would never travel `enterRatio` in: it is revealed as soon as it is found.
+   */
+  const isFixed = (element: HTMLElement) => {
+    for (let node: Element | null = element; node && node !== root; node = (node as HTMLElement).offsetParent) {
+      if (getComputedStyle(node).position === "fixed") return true;
+      if (!(node as HTMLElement).offsetParent && node !== element) break;
+    }
+    return getComputedStyle(element).position === "fixed";
+  };
+
+  /**
    * The last screenful can never travel `enterRatio` into the viewport: there is no scroll left.
    * Once the document is scrolled to the end (or cannot scroll at all), whatever is still pending
    * gets its reveal.
@@ -356,6 +368,10 @@ export function createTextReveal({ reducedMotion }: { reducedMotion: boolean }) 
       if (!isRevealable(element)) continue;
       element.setAttribute(REVEAL_STATE_ATTR, "pending");
       pending.add(element);
+      if (isFixed(element)) {
+        reveal(element);
+        continue;
+      }
       intersection.observe(element);
     }
     flushAtDocumentEnd();
