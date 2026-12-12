@@ -7,8 +7,12 @@ import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import { IMG, homeHref, navLinks, type Locale } from "@/lib/aura/nav";
 import { btnPrimary } from "@/lib/aura/ui";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { UI_MOTION } from "@/lib/aura/motion";
+import { prefersReducedMotion } from "@/lib/aura/text-reveal";
 import { cn } from "@/lib/utils";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { LangSwitcher } from "./LangSwitcher";
 
 type MobileDrawerProps = {
@@ -30,22 +34,65 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
   const hidden = breakpoint === "lg" ? "lg:hidden" : breakpoint === "md" ? "md:hidden" : "";
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
   useDialogFocus(open, onClose, panelRef, closeRef);
+  // Every open replays the items word by word (layout effect: hidden before the first painted frame).
+  useWordReplay(panelRef, { active: open, preset: "chrome" });
+
+  // Open / close: panel slides in from the right, scrim fades in step. The CSS state is closed
+  // (`invisible`); visibility is switched on before the open tween and off after the close tween,
+  // so the panel never vanishes mid-slide. `overwrite` makes open -> close -> open settle cleanly.
+  useGSAP(
+    () => {
+      const panel = panelRef.current;
+      const scrim = scrimRef.current;
+      if (!panel || !scrim) return;
+      const wasShown = panel.style.visibility === "visible";
+      const reduced = prefersReducedMotion();
+
+      if (open) {
+        panel.inert = false;
+        gsap.set([panel, scrim], { visibility: "visible" });
+        if (reduced) {
+          gsap.killTweensOf([panel, scrim]);
+          gsap.set(panel, { xPercent: 0 });
+          gsap.set(scrim, { opacity: 1 });
+          return;
+        }
+        gsap.to(panel, { xPercent: 0, ...UI_MOTION.panelIn, overwrite: true });
+        gsap.to(scrim, { opacity: 1, duration: UI_MOTION.panelIn.duration, ease: "power1.out", overwrite: true });
+        return;
+      }
+
+      const hide = () => {
+        gsap.set([panel, scrim], { visibility: "hidden" });
+        panel.inert = true;
+      };
+      if (!wasShown || reduced) {
+        gsap.killTweensOf([panel, scrim]);
+        gsap.set(panel, { xPercent: 100 });
+        gsap.set(scrim, { opacity: 0 });
+        hide();
+        return;
+      }
+      gsap.to(panel, { xPercent: 100, ...UI_MOTION.panelOut, overwrite: true, onComplete: hide });
+      gsap.to(scrim, { opacity: 0, duration: UI_MOTION.panelOut.duration, ease: "power1.in", overwrite: true });
+    },
+    { dependencies: [open] },
+  );
 
   return (
     <>
       <div
-        className={`fixed inset-0 z-[60] bg-aura-scrim transition-opacity duration-300 ${hidden} ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        ref={scrimRef}
+        className={`invisible fixed inset-0 z-[60] bg-aura-scrim opacity-0 ${hidden}`}
         onClick={onClose}
         aria-hidden="true"
       />
       <aside
         ref={panelRef}
-        className={`fixed top-0 right-0 z-[70] flex h-dvh w-[85%] max-w-sm flex-col border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${hidden} ${
-          open ? "translate-x-0" : "invisible translate-x-full"
-        }`}
+        data-reveal="off"
+        className={`invisible fixed top-0 right-0 z-[70] flex h-dvh w-[85%] max-w-sm flex-col border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink ${hidden}`}
         aria-label={d.chrome.openMenu}
         aria-hidden={!open}
       >
@@ -78,7 +125,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
                 }`}
               >
                 {current ? <span aria-hidden="true" className="h-px w-4 bg-aura-accent" /> : null}
-                {link.label}
+                <span>{link.label}</span>
               </Link>
             );
           })}
@@ -95,7 +142,7 @@ export function MobileDrawer({ locale, open, onClose, onCta, breakpoint }: Mobil
             }}
             className={cn(btnPrimary, "min-h-12 w-full lg:min-h-11")}
           >
-            {d.enquireForm.submit}
+            <span>{d.enquireForm.submit}</span>
           </button>
         </div>
       </aside>

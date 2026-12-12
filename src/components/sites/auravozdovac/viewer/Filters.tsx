@@ -1,9 +1,12 @@
 "use client";
 
+import { useRef, type ComponentProps } from "react";
 import { useViewer } from "./ViewerContext";
 import { RoomSwatch } from "./swatches";
 import { AREA_RANGE, FLOOR_RANGE, FLOORS as BUILDING_FLOORS, ROOM_COUNTS, formatArea } from "@/lib/aura/units";
 import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { MOTION_OK, UI_MOTION } from "@/lib/aura/motion";
 import { cn } from "@/lib/utils";
 
 const FLOORS = Array.from(
@@ -32,10 +35,36 @@ const labelCls = "text-aura-sm font-medium text-aura-ink-muted";
 const selectCls =
   "h-11 w-full rounded-aura-control border border-aura-line-strong bg-aura-surface px-3 text-aura-sm text-aura-ink transition-[opacity] hover:bg-aura-surface-2 active:bg-aura-raised disabled:opacity-40 disabled:pointer-events-none lg:h-10";
 
+/**
+ * Chip / switch toggle with 150ms micro feedback (scale + opacity only) when `on` flips.
+ * Skips the first render and reduced motion; the tween is cleared so nothing lingers.
+ */
+function PulseButton({ on, ...props }: ComponentProps<"button"> & { on: boolean }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const prev = useRef(on);
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || prev.current === on) return;
+      prev.current = on;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.fromTo(
+          el,
+          { scale: 0.95, opacity: 0.7 },
+          { scale: 1, opacity: 1, ...UI_MOTION.micro, overwrite: "auto", clearProps: "transform,opacity" },
+        );
+      });
+    },
+    { dependencies: [on] },
+  );
+  return <button ref={ref} {...props} />;
+}
+
 /** Pill chip used by every mobile filter control (selected = ink fill). */
 export function chipClass(on: boolean): string {
   return cn(
-    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-4 py-2 text-aura-body transition-[transform] active:scale-[0.97]",
+    "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-4 py-2 text-aura-body transition-[background-color,border-color,color] duration-150 active:scale-[0.97]",
     on ? "border-aura-ink bg-aura-ink text-aura-paper" : "border-aura-line-strong bg-aura-surface text-aura-ink",
   );
 }
@@ -52,10 +81,10 @@ export function RoomChips() {
       {ROOM_COUNTS.map((n) => {
         const on = filters.rooms.includes(n);
         return (
-          <button key={n} type="button" aria-pressed={on} onClick={() => toggle(n)} className={chipClass(on)}>
+          <PulseButton key={n} on={on} type="button" aria-pressed={on} onClick={() => toggle(n)} className={chipClass(on)}>
             <RoomSwatch rooms={n} size={16} />
             <span>{roomsText(t, n)}</span>
-          </button>
+          </PulseButton>
         );
       })}
     </div>
@@ -66,14 +95,15 @@ export function RoomChips() {
 export function AvailableChip() {
   const { t, filters, setFilters } = useViewer();
   return (
-    <button
+    <PulseButton
+      on={filters.onlyAvailable}
       type="button"
       aria-pressed={filters.onlyAvailable}
       onClick={() => setFilters({ onlyAvailable: !filters.onlyAvailable })}
       className={chipClass(filters.onlyAvailable)}
     >
       {t.filters.onlyAvailable}
-    </button>
+    </PulseButton>
   );
 }
 
@@ -113,7 +143,7 @@ function MobileFilters() {
   return (
     <div className="flex flex-col gap-6">
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={mobileLabelCls}>{t.filters.floor}</legend>
+        <legend data-panel-copy className={mobileLabelCls}>{t.filters.floor}</legend>
         <div className="grid grid-cols-2 gap-2">
           {floorSelect(t.filters.floorMin, fMin, (v) => setFilters({ floor: [v, Math.max(v, fMax)] }))}
           {floorSelect(t.filters.floorMax, fMax, (v) => setFilters({ floor: [Math.min(fMin, v), v] }))}
@@ -121,27 +151,28 @@ function MobileFilters() {
       </fieldset>
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={mobileLabelCls}>{t.filters.area}</legend>
+        <legend data-panel-copy className={mobileLabelCls}>{t.filters.area}</legend>
         <div className="flex flex-wrap gap-2">
           {areaOptions.map((o) => {
             const on = aMin === o.range[0] && aMax === o.range[1];
             return (
-              <button
+              <PulseButton
                 key={o.label}
+                on={on}
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilters({ area: o.range })}
                 className={chipClass(on)}
               >
                 {o.label}
-              </button>
+              </PulseButton>
             );
           })}
         </div>
       </fieldset>
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={mobileLabelCls}>{t.filters.rooms}</legend>
+        <legend data-panel-copy className={mobileLabelCls}>{t.filters.rooms}</legend>
         <RoomChips />
       </fieldset>
 
@@ -186,18 +217,19 @@ function DesktopFilters({ compact }: { compact?: boolean }) {
       <style>{RANGE_CSS}</style>
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={cn(labelCls, "mb-2 p-0")}>{t.filters.rooms}</legend>
+        <legend data-panel-copy className={cn(labelCls, "mb-2 p-0")}>{t.filters.rooms}</legend>
         <div className="grid grid-cols-2 gap-2">
           {ROOM_COUNTS.map((n) => {
             const on = filters.rooms.includes(n);
             return (
-              <button
+              <PulseButton
                 key={n}
+                on={on}
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggleRoom(n)}
                 className={cn(
-                  "flex h-11 items-center gap-2 rounded-aura-control border px-3 text-aura-sm text-aura-ink transition-[opacity,transform] active:scale-[0.98] lg:h-10",
+                  "flex h-11 items-center gap-2 rounded-aura-control border px-3 text-aura-sm text-aura-ink transition-[background-color,border-color] duration-150 active:scale-[0.98] lg:h-10",
                   on
                     ? "border-aura-accent bg-aura-raised"
                     : "border-aura-line-strong bg-aura-surface hover:bg-aura-surface-2",
@@ -205,14 +237,14 @@ function DesktopFilters({ compact }: { compact?: boolean }) {
               >
                 <RoomSwatch rooms={n} />
                 <span>{roomsText(t, n)}</span>
-              </button>
+              </PulseButton>
             );
           })}
         </div>
       </fieldset>
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={cn(labelCls, "mb-2 p-0")}>{t.filters.floor}</legend>
+        <legend data-panel-copy className={cn(labelCls, "mb-2 p-0")}>{t.filters.floor}</legend>
         <div className="grid grid-cols-2 gap-2">
           <select
             aria-label={t.filters.floorMin}
@@ -242,7 +274,7 @@ function DesktopFilters({ compact }: { compact?: boolean }) {
       </fieldset>
 
       <fieldset className="m-0 min-w-0 border-0 p-0">
-        <legend className={cn(labelCls, "mb-1 p-0")}>{t.filters.area}</legend>
+        <legend data-panel-copy className={cn(labelCls, "mb-1 p-0")}>{t.filters.area}</legend>
         <div className="relative h-11 px-3">
           <div className="absolute inset-x-3 top-1/2 h-1 -translate-y-1/2 rounded-full bg-aura-line-strong" />
           <div
@@ -278,18 +310,19 @@ function DesktopFilters({ compact }: { compact?: boolean }) {
         </div>
       </fieldset>
 
-      <button
+      <PulseButton
+        on={filters.onlyAvailable}
         type="button"
         role="switch"
         aria-checked={filters.onlyAvailable}
         onClick={() => setFilters({ onlyAvailable: !filters.onlyAvailable })}
-        className="flex min-h-11 w-full items-center justify-between gap-3 rounded-aura-control px-1 text-left text-aura-sm text-aura-ink transition-[opacity] hover:bg-aura-surface-2 active:bg-aura-raised lg:min-h-10"
+        className="flex min-h-11 w-full items-center justify-between gap-3 rounded-aura-control px-1 text-left text-aura-sm text-aura-ink transition-[background-color] duration-150 hover:bg-aura-surface-2 active:bg-aura-raised lg:min-h-10"
       >
         <span>{t.filters.onlyAvailable}</span>
         <span
           aria-hidden="true"
           className={cn(
-            "relative h-6 w-11 shrink-0 rounded-full border transition-[opacity]",
+            "relative h-6 w-11 shrink-0 rounded-full border transition-[background-color,border-color] duration-150",
             filters.onlyAvailable ? "border-aura-accent bg-aura-accent" : "border-aura-line-strong bg-aura-surface-2",
           )}
         >
@@ -300,7 +333,7 @@ function DesktopFilters({ compact }: { compact?: boolean }) {
             )}
           />
         </span>
-      </button>
+      </PulseButton>
 
       <div className="flex items-center justify-between gap-3 border-t border-aura-line pt-3">
         <p aria-live="polite" className="text-aura-sm tabular-nums text-aura-ink-muted">

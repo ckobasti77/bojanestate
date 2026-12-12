@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import gsap from "gsap";
 import { Hand, MoveHorizontal } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { UI_MOTION } from "@/lib/aura/motion";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { usePhoneLandscape } from "./MobileSheet";
 import { useReportInset } from "./useReportInset";
 import { useViewer } from "./ViewerContext";
@@ -34,19 +35,14 @@ const noSubscribe = () => () => {};
 /** A hand sliding left and right: "swipe the building". Static with reduced motion. */
 function SwipeHand({ animate }: { animate: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !animate) return;
-    const tween = gsap.fromTo(
-      el,
-      { x: -12 },
-      { x: 12, duration: 0.8, ease: "sine.inOut", repeat: -1, yoyo: true },
-    );
-    return () => {
-      tween.kill();
-      gsap.set(el, { clearProps: "transform" });
-    };
-  }, [animate]);
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || !animate) return;
+      gsap.fromTo(el, { x: -12 }, { x: 12, duration: 0.8, ease: "sine.inOut", repeat: -1, yoyo: true });
+    },
+    { dependencies: [animate], revertOnUpdate: true },
+  );
   return (
     <span className="flex shrink-0 items-center gap-2 text-aura-ink" aria-hidden="true">
       <MoveHorizontal className="size-6" />
@@ -106,6 +102,20 @@ function HintCard({
   const ref = useRef<HTMLDivElement>(null);
   const landscape = usePhoneLandscape();
   useReportInset(ref, "hint", landscape ? "top" : "bottom", visible && !leaving);
+
+  // Entrance 240ms (opacity + 8px lift); on leaving it fades out over the same time. Reduced motion: none.
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || reducedMotion) return;
+      if (leaving) gsap.to(el, { opacity: 0, ...UI_MOTION.short, overwrite: true });
+      else gsap.fromTo(el, { opacity: 0, y: 8 }, { opacity: 1, y: 0, ...UI_MOTION.short, overwrite: true, clearProps: "transform" });
+    },
+    { dependencies: [visible, leaving, landscape, reducedMotion] },
+  );
+  // The sentences arrive word by word once when the card shows (again if it re-lays out sideways).
+  useWordReplay(ref, { active: visible, deps: [landscape], preset: "chrome" });
+
   if (!visible) return null;
   if (landscape) {
     // Sideways there is little height: one line, no second sentence.
@@ -116,11 +126,7 @@ function HintCard({
       >
         <div
           role="status"
-          style={{ transitionDuration: `${FADE_MS}ms` }}
-          className={cn(
-            "pointer-events-auto flex items-center gap-3 rounded-aura-panel border border-aura-line-strong bg-aura-surface py-1 pl-3 pr-1 shadow-[0_8px_24px_rgb(0_0_0/0.35)] transition-opacity",
-            leaving ? "opacity-0" : "opacity-100",
-          )}
+          className="pointer-events-auto flex items-center gap-3 rounded-aura-panel border border-aura-line-strong bg-aura-surface py-1 pl-3 pr-1 shadow-[0_8px_24px_rgb(0_0_0/0.35)]"
         >
           <SwipeHand animate={!reducedMotion} />
           <p className="min-w-0 flex-1 text-aura-body font-semibold text-aura-ink">{t.mobile.hint.swipe}</p>
@@ -142,11 +148,7 @@ function HintCard({
     >
       <div
         role="status"
-        style={{ transitionDuration: `${FADE_MS}ms` }}
-        className={cn(
-          "@container pointer-events-auto rounded-aura-panel border border-aura-line-strong bg-aura-surface px-4 py-3 shadow-[0_8px_24px_rgb(0_0_0/0.35)] transition-opacity",
-          leaving ? "opacity-0" : "opacity-100",
-        )}
+        className="@container pointer-events-auto rounded-aura-panel border border-aura-line-strong bg-aura-surface px-4 py-3 shadow-[0_8px_24px_rgb(0_0_0/0.35)]"
       >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <SwipeHand animate={!reducedMotion} />

@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
 import { ChevronDown, X } from "lucide-react";
 import { useViewer } from "./ViewerContext";
 import { AvailableChip, Filters, RoomChips, chipClass } from "./Filters";
 import { UnitList } from "./UnitList";
 import { DEFAULT_FILTERS } from "@/lib/aura/viewer-state";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { MOTION_OK, UI_MOTION } from "@/lib/aura/motion";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { cn } from "@/lib/utils";
 
 const closeBtn =
@@ -19,10 +20,15 @@ export function BrowsePanel() {
 }
 
 function DesktopPanel() {
-  const { t, view, setView, filtersOpen, setFiltersOpen, selectedId, reducedMotion, activeFilterCount } = useViewer();
+  const { t, view, setView, filtersOpen, setFiltersOpen, selectedId, activeFilterCount } = useViewer();
   const visible = view === "lista" || filtersOpen;
-  const showList = view === "lista";
   const ref = useRef<HTMLDivElement>(null);
+  // Kept mounted (with the content it had) until the exit tween has finished.
+  const [mounted, setMounted] = useState(visible);
+  if (visible && !mounted) setMounted(true);
+  const [shownList, setShownList] = useState(view === "lista");
+  if (visible && shownList !== (view === "lista")) setShownList(view === "lista");
+  const showList = shownList;
   // In list mode the filters start folded (the list is the point); "Filteri" unfolds them.
   const [expanded, setExpanded] = useState(filtersOpen || activeFilterCount > 0);
 
@@ -32,13 +38,28 @@ function DesktopPanel() {
     setExpanded(filtersOpen);
   }
 
+  // In: slide 24px from the left + fade (420ms). Out: back the same way (280ms), then unmount.
   useGSAP(
     () => {
-      if (!visible || reducedMotion || !ref.current) return;
-      gsap.fromTo(ref.current, { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" });
+      const el = ref.current;
+      if (!el) return;
+      if (!window.matchMedia(MOTION_OK).matches) {
+        gsap.killTweensOf(el);
+        gsap.set(el, { clearProps: "transform,opacity" });
+        if (!visible) setMounted(false);
+        return;
+      }
+      if (visible) {
+        gsap.fromTo(el, { x: -24, opacity: 0 }, { x: 0, opacity: 1, ...UI_MOTION.panelIn, overwrite: true, clearProps: "transform,opacity" });
+      } else {
+        gsap.to(el, { x: -24, opacity: 0, ...UI_MOTION.panelOut, overwrite: true, onComplete: () => setMounted(false) });
+      }
     },
-    { dependencies: [visible, reducedMotion] },
+    { dependencies: [visible] },
   );
+
+  // Heading and filter labels arrive word by word; the list rows are live data and never do.
+  useWordReplay(ref, { active: visible && mounted, deps: [showList], preset: "auto", selector: "[data-panel-copy]" });
 
   const close = () => {
     if (showList) setView("zgrada");
@@ -55,20 +76,21 @@ function DesktopPanel() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, selectedId, showList]);
 
-  if (!visible) return null;
+  if (!mounted) return null;
 
   return (
     <div
       ref={ref}
       role="region"
       aria-label={showList ? t.list.title : t.filters.title}
+      inert={!visible}
       className={cn(
         "absolute left-4 top-[72px] z-30 flex w-[440px] flex-col overflow-hidden rounded-aura-panel border border-aura-line bg-aura-glass backdrop-blur-[18px]",
         showList ? "bottom-4" : "max-h-[calc(100%-88px)]",
       )}
     >
       <div className="flex items-center justify-between gap-2 py-2 pl-4 pr-2">
-        <h2 className="font-aura-display text-aura-2xl text-aura-ink">
+        <h2 data-panel-copy className="font-aura-display text-aura-2xl text-aura-ink">
           {showList ? t.list.title : t.filters.title}
         </h2>
         <button type="button" onClick={close} aria-label={t.filters.close} className={closeBtn}>
@@ -122,17 +144,48 @@ function MobileBrowse() {
   const hiddenCount =
     Number(filters.floor[0] !== DEFAULT_FILTERS.floor[0] || filters.floor[1] !== DEFAULT_FILTERS.floor[1]) +
     Number(filters.area[0] !== DEFAULT_FILTERS.area[0] || filters.area[1] !== DEFAULT_FILTERS.area[1]);
+  const listOpen = view === "lista";
+  const [listMounted, setListMounted] = useState(listOpen);
+  if (listOpen && !listMounted) setListMounted(true);
+  const [sheetMounted, setSheetMounted] = useState(filtersOpen);
+  if (filtersOpen && !sheetMounted) setSheetMounted(true);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // The full-screen list fades and lifts in (420ms) and out (280ms); unmounted after the exit.
+  useGSAP(
+    () => {
+      const el = listRef.current;
+      if (!el) return;
+      if (!window.matchMedia(MOTION_OK).matches) {
+        gsap.killTweensOf(el);
+        gsap.set(el, { clearProps: "transform,opacity" });
+        if (!listOpen) setListMounted(false);
+        return;
+      }
+      if (listOpen) {
+        gsap.fromTo(el, { y: 16, opacity: 0 }, { y: 0, opacity: 1, ...UI_MOTION.panelIn, overwrite: true, clearProps: "transform,opacity" });
+      } else {
+        gsap.to(el, { y: 16, opacity: 0, ...UI_MOTION.panelOut, overwrite: true, onComplete: () => setListMounted(false) });
+      }
+    },
+    { dependencies: [listOpen] },
+  );
+  useWordReplay(listRef, { active: listOpen && listMounted, preset: "auto", selector: "[data-panel-copy]" });
+
   return (
     <>
-      {view === "lista" && (
+      {listMounted && (
         <div
+          ref={listRef}
+          inert={!listOpen}
           role="region"
           aria-label={t.list.title}
           className="absolute inset-x-0 top-14 bottom-[var(--aura-controls-h,140px)] z-30 overflow-y-auto overscroll-contain bg-aura-paper"
         >
           <div className="flex flex-col gap-4 px-4 pb-4 pt-4">
             <h2 className="font-aura-display text-aura-2xl text-aura-ink">
-              {t.list.title} <span className="num text-aura-ink-muted">{matchCount}</span>
+              <span data-panel-copy>{t.list.title}</span>{" "}
+              <span className="num text-aura-ink-muted">{matchCount}</span>
             </h2>
             <RoomChips />
             <div className="flex flex-wrap gap-2">
@@ -164,32 +217,51 @@ function MobileBrowse() {
           <UnitList />
         </div>
       )}
-      {filtersOpen && <FilterSheet />}
+      {sheetMounted && <FilterSheet open={filtersOpen} onExited={() => setSheetMounted(false)} />}
     </>
   );
 }
 
-function FilterSheet() {
-  const { t, setFiltersOpen, resetFilters, matchCount, activeFilterCount, reducedMotion } = useViewer();
+function FilterSheet({ open, onExited }: { open: boolean; onExited: () => void }) {
+  const { t, setFiltersOpen, resetFilters, matchCount, activeFilterCount } = useViewer();
   const sheet = useRef<HTMLDivElement>(null);
+  const scrim = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const opener = useRef<Element | null>(null);
 
   useEffect(() => {
+    if (!open) return;
     opener.current = document.activeElement;
     titleRef.current?.focus();
     return () => {
       if (opener.current instanceof HTMLElement) opener.current.focus();
     };
-  }, []);
+  }, [open]);
 
+  // Sheet rises from the bottom (420ms in, 280ms out), scrim fades in step; the parent unmounts it
+  // once the exit has finished. Without motion it appears and disappears at once.
   useGSAP(
     () => {
-      if (reducedMotion || !sheet.current) return;
-      gsap.fromTo(sheet.current, { yPercent: 8, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.24, ease: "power3.out" });
+      const el = sheet.current;
+      const dim = scrim.current;
+      if (!el || !dim) return;
+      if (!window.matchMedia(MOTION_OK).matches) {
+        gsap.killTweensOf([el, dim]);
+        gsap.set([el, dim], { clearProps: "transform,opacity" });
+        if (!open) onExited();
+        return;
+      }
+      if (open) {
+        gsap.fromTo(el, { yPercent: 100 }, { yPercent: 0, ...UI_MOTION.panelIn, overwrite: true });
+        gsap.fromTo(dim, { opacity: 0 }, { opacity: 1, duration: UI_MOTION.panelIn.duration, ease: "power1.out", overwrite: true });
+      } else {
+        gsap.to(el, { yPercent: 100, ...UI_MOTION.panelOut, overwrite: true, onComplete: onExited });
+        gsap.to(dim, { opacity: 0, duration: UI_MOTION.panelOut.duration, ease: "power1.in", overwrite: true });
+      }
     },
-    { dependencies: [reducedMotion] },
+    { dependencies: [open] },
   );
+  useWordReplay(sheet, { active: open, preset: "auto", selector: "[data-panel-copy]" });
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
@@ -218,9 +290,10 @@ function FilterSheet() {
 
   return (
     <>
-      <div className="absolute inset-0 z-[44] bg-aura-scrim" onClick={() => setFiltersOpen(false)} aria-hidden="true" />
+      <div ref={scrim} className="absolute inset-0 z-[44] bg-aura-scrim" onClick={() => setFiltersOpen(false)} aria-hidden="true" />
       <div
         ref={sheet}
+        inert={!open}
         role="dialog"
         aria-modal="true"
         aria-labelledby="aura-filter-sheet-title"
@@ -230,6 +303,7 @@ function FilterSheet() {
         <div className="flex items-center justify-between gap-2 py-2 pl-4 pr-2">
           <h2
             id="aura-filter-sheet-title"
+            data-panel-copy
             ref={titleRef}
             tabIndex={-1}
             className="font-aura-display text-aura-2xl text-aura-ink"

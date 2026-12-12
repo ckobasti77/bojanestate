@@ -5,9 +5,13 @@ import { X } from "lucide-react";
 import { dictionary } from "@/lib/aura/dictionary";
 import type { Locale } from "@/lib/aura/nav";
 import { btnPrimary, h3 } from "@/lib/aura/ui";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { UI_MOTION } from "@/lib/aura/motion";
+import { prefersReducedMotion } from "@/lib/aura/text-reveal";
 import { cn } from "@/lib/utils";
 import { checkboxClass, fieldLabelClass, inputClass } from "./formStyles";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { Honeypot } from "./Honeypot";
 
 type EnquireModalProps = {
@@ -43,7 +47,57 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
   const [website, setWebsite] = useState("");
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
   useDialogFocus(open, onClose, dialogRef, closeRef);
+  // Heading, intro and the success line arrive word by word on every open (never the fields).
+  useWordReplay(dialogRef, {
+    active: open,
+    deps: [status === "success"],
+    preset: "auto",
+    selector: "[data-modal-copy]",
+  });
+
+  // Open / close: the sheet slides in from the right (full width on phones), scrim fades in step.
+  // The CSS state is closed (`invisible`); visibility flips on before the open tween and off after
+  // the close tween, and `overwrite` keeps a fast open -> close -> open from sticking half-way.
+  useGSAP(
+    () => {
+      const dialog = dialogRef.current;
+      const scrim = scrimRef.current;
+      if (!dialog || !scrim) return;
+      const wasShown = dialog.style.visibility === "visible";
+      const reduced = prefersReducedMotion();
+
+      if (open) {
+        dialog.inert = false;
+        gsap.set([dialog, scrim], { visibility: "visible" });
+        if (reduced) {
+          gsap.killTweensOf([dialog, scrim]);
+          gsap.set(dialog, { xPercent: 0 });
+          gsap.set(scrim, { opacity: 1 });
+          return;
+        }
+        gsap.to(dialog, { xPercent: 0, ...UI_MOTION.panelIn, overwrite: true });
+        gsap.to(scrim, { opacity: 1, duration: UI_MOTION.panelIn.duration, ease: "power1.out", overwrite: true });
+        return;
+      }
+
+      const hide = () => {
+        gsap.set([dialog, scrim], { visibility: "hidden" });
+        dialog.inert = true;
+      };
+      if (!wasShown || reduced) {
+        gsap.killTweensOf([dialog, scrim]);
+        gsap.set(dialog, { xPercent: 100 });
+        gsap.set(scrim, { opacity: 0 });
+        hide();
+        return;
+      }
+      gsap.to(dialog, { xPercent: 100, ...UI_MOTION.panelOut, overwrite: true, onComplete: hide });
+      gsap.to(scrim, { opacity: 0, duration: UI_MOTION.panelOut.duration, ease: "power1.in", overwrite: true });
+    },
+    { dependencies: [open] },
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -89,16 +143,13 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
   return (
     <>
       <div
-        className={`fixed inset-0 z-[80] bg-aura-scrim transition-opacity duration-300 ${
-          open ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        ref={scrimRef}
+        className="invisible fixed inset-0 z-[80] bg-aura-scrim opacity-0"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`fixed top-0 right-0 z-[90] h-dvh w-full overflow-y-auto border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink transition-transform duration-[420ms] ease-[cubic-bezier(0.16,1,0.3,1)] sm:w-120 ${
-          open ? "translate-x-0" : "invisible translate-x-full"
-        }`}
+        className="invisible fixed top-0 right-0 z-[90] h-dvh w-full overflow-y-auto border-l border-aura-line bg-aura-surface font-aura-ui text-aura-ink sm:w-120"
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
@@ -119,15 +170,15 @@ export function EnquireModal({ open, onClose, locale, apartment, unitId }: Enqui
         <div className="px-6 pt-8 pb-10">
           {status === "success" ? (
             <div role="status">
-              <p className={`${h3} mb-3`}>{d.successMessage}</p>
+              <p data-modal-copy className={`${h3} mb-3`}>{d.successMessage}</p>
               <button type="button" onClick={onClose} className={cn(btnPrimary, "mt-6 min-h-12 w-full lg:min-h-11")}>
                 {d.close}
               </button>
             </div>
           ) : (
             <>
-              <h2 className={`${h3} mb-3`}>{d.title}</h2>
-              <p className="mb-8 text-aura-md leading-relaxed text-aura-ink-muted">{d.intro}</p>
+              <h2 data-modal-copy className={`${h3} mb-3`}>{d.title}</h2>
+              <p data-modal-copy className="mb-8 text-aura-md leading-relaxed text-aura-ink-muted">{d.intro}</p>
               <form onSubmit={handleSubmit} className="relative flex flex-col gap-5">
                 <Honeypot value={website} onChange={setWebsite} />
                 <label className="flex min-h-12 items-center gap-3 text-aura-md text-aura-ink lg:min-h-0 lg:items-start">

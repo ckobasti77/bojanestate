@@ -3,15 +3,16 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { gsap } from "gsap";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { UI_MOTION } from "@/lib/aura/motion";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { cn } from "@/lib/utils";
 import { HEADER_H } from "./layout";
 import { useViewer } from "./ViewerContext";
@@ -76,6 +77,7 @@ export function MobileSheet({
   const side = usePhoneLandscape();
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const [snap, setSnapState] = useState<Snap>("peek");
   const snapRef = useRef<Snap>("peek");
   const wasOpenRef = useRef(false);
@@ -100,46 +102,76 @@ export function MobileSheet({
     return { full: 0, peek: h - visiblePeek, hidden: h + 8, visiblePeek };
   }, [peek]);
 
+  // Tweens created from handlers go through contextSafe, so they die with the component.
+  const { contextSafe } = useGSAP({ scope: rootRef });
+
   const moveTo = useCallback(
-    (to: Snap | "hidden", onDone?: () => void) => {
-      const el = rootRef.current;
-      if (!el) return;
-      const s = stops();
-      const prop = side ? { x: to === "hidden" ? el.offsetWidth + 8 : 0, y: 0 } : { y: s[to], x: 0 };
-      gsap.to(el, {
-        ...prop,
-        duration: reducedMotion ? 0 : to === "hidden" ? 0.28 : 0.42,
-        ease: to === "hidden" ? "power2.in" : "power3.out",
-        overwrite: true,
-        onComplete: onDone,
-      });
+    (to: Snap | "hidden", onDone?: () => void) =>
+      contextSafe(() => {
+        const el = rootRef.current;
+        if (!el) return;
+        const s = stops();
+        const prop = side ? { x: to === "hidden" ? el.offsetWidth + 8 : 0, y: 0 } : { y: s[to], x: 0 };
+        if (reducedMotion) {
+          gsap.killTweensOf(el);
+          gsap.set(el, prop);
+          onDone?.();
+          return;
+        }
+        gsap.to(el, {
+          ...prop,
+          ...(to === "hidden" ? UI_MOTION.panelOut : UI_MOTION.panelIn),
+          overwrite: true,
+          onComplete: onDone,
+        });
+      })(),
+    [contextSafe, side, stops, reducedMotion],
+  );
+
+  // A StrictMode remount reverts the context (inline transform and visibility are gone): start over.
+  useEffect(
+    () => () => {
+      wasOpenRef.current = false;
     },
-    [side, stops, reducedMotion],
+    [],
   );
 
   /* ── open / close ── */
-  useLayoutEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    const wasOpen = wasOpenRef.current;
-    wasOpenRef.current = open;
-    if (open && !wasOpen) {
-      setSnap("peek");
-      const s = stops();
-      gsap.set(el, { visibility: "visible" });
-      if (side) gsap.fromTo(el, { x: reducedMotion ? 0 : el.offsetWidth + 8, y: 0 }, { x: 0, duration: reducedMotion ? 0 : 0.42, ease: "power3.out", overwrite: true });
-      else gsap.fromTo(el, { y: reducedMotion ? s.peek : s.hidden, x: 0 }, { y: s.peek, duration: reducedMotion ? 0 : 0.42, ease: "power3.out", overwrite: true });
-    } else if (!open && wasOpen) {
-      moveTo("hidden", () => {
-        gsap.set(el, { visibility: "hidden" });
-        setMounted(false);
-      });
-    } else if (open) {
-      // Orientation changed while open: settle on the current stop.
-      gsap.killTweensOf(el);
-      gsap.set(el, side ? { x: 0, y: 0 } : { x: 0, y: stops()[snapRef.current] });
-    }
-  }, [open, side, stops, moveTo, setSnap, reducedMotion]);
+  useGSAP(
+    () => {
+      const el = rootRef.current;
+      if (!el) return;
+      const wasOpen = wasOpenRef.current;
+      wasOpenRef.current = open;
+      if (open && !wasOpen) {
+        setSnap("peek");
+        const s = stops();
+        gsap.set(el, { visibility: "visible" });
+        if (reducedMotion) {
+          gsap.killTweensOf(el);
+          gsap.set(el, side ? { x: 0, y: 0 } : { x: 0, y: s.peek });
+        } else if (side) {
+          gsap.fromTo(el, { x: el.offsetWidth + 8, y: 0 }, { x: 0, ...UI_MOTION.panelIn, overwrite: true });
+        } else {
+          gsap.fromTo(el, { y: s.hidden, x: 0 }, { y: s.peek, ...UI_MOTION.panelIn, overwrite: true });
+        }
+      } else if (!open && wasOpen) {
+        moveTo("hidden", () => {
+          gsap.set(el, { visibility: "hidden" });
+          setMounted(false);
+        });
+      } else if (open) {
+        // Orientation changed while open: settle on the current stop.
+        gsap.killTweensOf(el);
+        gsap.set(el, side ? { visibility: "visible", x: 0, y: 0 } : { visibility: "visible", x: 0, y: stops()[snapRef.current] });
+      }
+    },
+    { scope: rootRef, dependencies: [open, side, stops, moveTo, setSnap, reducedMotion] },
+  );
+
+  // Header (title, subtitle) arrives word by word on open and when the content changes in place
+  // (the floor sheet steps floors). The rows below are live data: never replayed.
+  useWordReplay(headerRef, { active: open, deps: [contentKey], preset: "auto" });
 
   /* ── report the covered area to the stage ── */
   useEffect(() => {
@@ -185,13 +217,16 @@ export function MobileSheet({
 
   /* ── content swap ── */
   const lastKey = useRef(contentKey);
-  useEffect(() => {
-    const body = bodyRef.current;
-    if (!body || contentKey === lastKey.current) return;
-    lastKey.current = contentKey;
-    body.scrollTop = 0;
-    if (!reducedMotion) gsap.fromTo(body, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", overwrite: true });
-  }, [contentKey, reducedMotion]);
+  useGSAP(
+    () => {
+      const body = bodyRef.current;
+      if (!body || contentKey === lastKey.current) return;
+      lastKey.current = contentKey;
+      body.scrollTop = 0;
+      if (!reducedMotion) gsap.fromTo(body, { opacity: 0 }, { opacity: 1, ...UI_MOTION.rowFade, overwrite: true });
+    },
+    { scope: rootRef, dependencies: [contentKey, reducedMotion] },
+  );
 
   /* ── Escape ── */
   useEffect(() => {
@@ -316,6 +351,7 @@ export function MobileSheet({
       )}
 
       <div
+        ref={headerRef}
         className={cn("flex shrink-0 items-start gap-3 px-5 pb-3", side ? "pt-4" : "touch-none pt-1")}
         onPointerDown={onDragDown}
         onPointerMove={onDragMove}
@@ -326,6 +362,7 @@ export function MobileSheet({
         <button
           type="button"
           data-no-drag
+          data-replay="off"
           onClick={onClose}
           className="inline-flex min-h-12 shrink-0 items-center gap-1.5 rounded-aura-control border border-aura-line-strong px-4 text-aura-body font-semibold text-aura-ink transition-[background-color,transform] duration-150 active:scale-[0.97] active:bg-aura-surface-2"
         >
