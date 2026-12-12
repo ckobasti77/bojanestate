@@ -2,18 +2,18 @@
 
 import { X } from "lucide-react";
 import { useId, useState, type KeyboardEvent } from "react";
-import { building, unitsById } from "@/lib/aura/units";
+import { building, formatArea, unitsById } from "@/lib/aura/units";
 import { adminBtn, adminInput, Chip } from "./ui";
 
 const ALL_UNIT_IDS = building.units.map((u) => u.id);
 
-/** "A1-500 · 2 sobe · 3. sprat · 58 m²" */
+/** Plain text for the datalist and chip titles: "2 sobe | 58 m², A1-500, 3. sprat" ("—" when the area is unknown). */
 export function unitSummary(id: string): string {
   const u = unitsById.get(id);
   if (!u) return id;
   const floor = u.floor === 0 ? "prizemlje" : `${u.floor}. sprat`;
   const rooms = u.rooms === 1 ? "1 soba" : `${u.rooms} sobe`;
-  return `${id} · ${rooms} · ${floor} · ${u.areaTotal.toLocaleString("sr-Latn-RS")} m²`;
+  return `${rooms} | ${formatArea(u.areaTotal, "sr")}, ${id}, ${floor}`;
 }
 
 /**
@@ -58,7 +58,7 @@ export function UnitPicker({
   return (
     <div className="flex flex-col gap-2">
       {value.length > 0 ? (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Izabrani stanovi">
+        <ul data-reveal="off" className="flex flex-wrap gap-1.5" aria-label="Izabrani stanovi">
           {value.map((u) => (
             <li key={u}>
               <Chip title={unitSummary(u)}>

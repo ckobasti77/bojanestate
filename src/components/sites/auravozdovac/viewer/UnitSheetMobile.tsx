@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { ChevronLeft, ChevronRight, FileText, MessageCircle, Phone, X, ZoomIn } from "lucide-react";
 import { PHONE_TEL, whatsappUrl } from "@/lib/aura/contact";
-import { floorNeighbors, formatArea, formatPrice, unitsById, type Unit } from "@/lib/aura/units";
+import { floorNeighbors, formatArea, unitsById, type Unit } from "@/lib/aura/units";
 import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
 import { MobileSheet } from "./MobileSheet";
 import { RoomSwatch, StatusSwatch } from "./swatches";
+import { UnitSummary } from "./UnitSummary";
 import { useViewer } from "./ViewerContext";
 
 const secondaryButton =
@@ -44,15 +46,7 @@ export function UnitSheetMobile() {
       peek={0.6}
       contentKey={unit?.id ?? null}
       header={
-        unit ? (
-          <h2
-            data-sheet-heading
-            tabIndex={-1}
-            className="num font-aura-display text-aura-3xl font-semibold leading-tight text-aura-ink outline-none"
-          >
-            {unit.id}
-          </h2>
-        ) : null
+        unit ? <SheetHeader unit={unit} locale={locale} open={selected !== null} /> : null
       }
     >
       {unit && (
@@ -67,6 +61,17 @@ export function UnitSheetMobile() {
         />
       )}
     </MobileSheet>
+  );
+}
+
+/** Rooms | area + price lead, the unit code and status follow; words replay when a unit opens or changes. */
+function SheetHeader({ unit, locale, open }: { unit: Unit; locale: ReturnType<typeof useViewer>["locale"]; open: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useWordReplay(ref, { active: open, deps: [unit.id], preset: "auto" });
+  return (
+    <div ref={ref}>
+      <UnitSummary unit={unit} locale={locale} variant="sheet" heading />
+    </div>
   );
 }
 
@@ -116,7 +121,7 @@ function UnitBody({ unit, neighbors, dialogRef, onSelect, onEnquire, t, locale }
         </Tile>
       </div>
 
-      {/* b. Price */}
+      {/* b. Notes (the price is in the header) */}
       <div className="mt-4">
         {soldLike ? (
           <p className="text-aura-md text-aura-ink-muted">
@@ -124,16 +129,6 @@ function UnitBody({ unit, neighbors, dialogRef, onSelect, onEnquire, t, locale }
           </p>
         ) : (
           <>
-            {unit.priceEur !== null ? (
-              <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="num text-aura-2xl font-semibold text-aura-ink">
-                  {formatPrice(unit.priceEur, locale)}
-                </span>
-                <span className="text-aura-label text-aura-ink-muted">{t.unit.vat}</span>
-              </p>
-            ) : (
-              <p className="text-aura-xl font-semibold text-aura-ink">{t.unit.priceOnRequest}</p>
-            )}
             <p className="mt-1 text-aura-label text-aura-ink-muted">
               {t.unit.parking}: {t.unit.parkingOnRequest}
             </p>

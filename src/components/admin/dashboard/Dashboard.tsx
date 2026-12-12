@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
@@ -15,7 +15,10 @@ import {
   type LeadStatus,
 } from "@/lib/admin/labels";
 import { EmptyState, PageHeader, Skeleton, SourceBadge, StatusBadge, adminCard } from "@/components/admin/ui";
+import { Panel as MotionPanel, useLiveFade } from "@/components/admin/motion";
 import { unitSummary } from "@/components/admin/UnitPicker";
+import { UnitSummary } from "@/components/sites/auravozdovac/viewer/UnitSummary";
+import { unitsById } from "@/lib/aura/units";
 
 type Summary = FunctionReturnType<typeof api.dashboard.summary>;
 type LeadSummary = Summary["overdue"][number];
@@ -57,7 +60,7 @@ export function Dashboard() {
 
 function Empty() {
   return (
-    <section className={adminCard}>
+    <MotionPanel className={adminCard}>
       <EmptyState title="Još nema lidova">
         Upiti sa sajta (kontakt forma i upit za stan) stižu ovde automatski. Lid možete dodati i ručno.
         <div className="mt-4">
@@ -69,7 +72,7 @@ function Empty() {
           </Link>
         </div>
       </EmptyState>
-    </section>
+    </MotionPanel>
   );
 }
 
@@ -89,13 +92,13 @@ function DashboardSkeleton() {
 
 function Panel({ title, className, children, aside }: { title: string; className?: string; children: ReactNode; aside?: ReactNode }) {
   return (
-    <section className={cn(adminCard, "min-w-0 p-4", className)}>
+    <MotionPanel className={cn(adminCard, "min-w-0 p-4", className)}>
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <h2 className="text-aura-md font-semibold text-aura-ink">{title}</h2>
         {aside}
       </div>
       {children}
-    </section>
+    </MotionPanel>
   );
 }
 
@@ -103,8 +106,8 @@ function Stat({ label, value, note, href, tone }: { label: string; value: number
   const body = (
     <>
       <p className="text-aura-xs font-medium text-aura-ink-muted">{label}</p>
-      <p className={cn("num mt-1 text-aura-3xl font-semibold leading-none text-aura-ink", tone === "alert" && "text-aura-danger")}>{value}</p>
-      <p className="mt-2 min-h-4 text-aura-xs text-aura-ink-faint">{note ?? " "}</p>
+      <p data-reveal="off" className={cn("num mt-1 text-aura-3xl font-semibold leading-none text-aura-ink", tone === "alert" && "text-aura-danger")}>{value}</p>
+      <p data-reveal="off" className="mt-2 min-h-4 text-aura-xs text-aura-ink-faint">{note ?? " "}</p>
     </>
   );
   const cls = cn(adminCard, "block p-4");
@@ -116,7 +119,9 @@ function Stat({ label, value, note, href, tone }: { label: string; value: number
       {body}
     </Link>
   ) : (
-    <div className={cls}>{body}</div>
+    <MotionPanel as="div" className={cls}>
+      {body}
+    </MotionPanel>
   );
 }
 
@@ -133,8 +138,12 @@ function Content({ data, now }: { data: Summary; now: number }) {
   const maxStatus = Math.max(1, ...LEAD_STATUSES.map((s) => data.byStatus[s]));
   const sourceTotal = Math.max(1, LEAD_SOURCES.reduce((sum, s) => sum + data.bySource[s], 0));
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  const signature = [data.overdue, data.upcoming, data.latest].map((l) => l.map((x) => x._id).join(",")).join("|") + data.topUnits.map((u) => u.unitId).join(",");
+  useLiveFade(rootRef, signature);
+
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <div ref={rootRef} className="grid grid-cols-1 gap-4 lg:grid-cols-12">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
         <Stat label="Novi lidovi ove nedelje" value={data.newThisWeek} note={deltaText(data.newThisWeek - data.newPrevWeek)} />
         <Stat label="Ukupno lidova" value={data.total} note={data.truncated ? "Prikazano prvih 5000" : undefined} />
@@ -149,26 +158,26 @@ function Content({ data, now }: { data: Summary; now: number }) {
       </div>
 
       <Panel title="Levak po statusu" className="lg:col-span-8">
-        <ul className="flex flex-col gap-0.5">
+        <ul data-reveal="off" className="flex flex-col gap-0.5">
           {funnelStatuses.map((s) => (
             <FunnelRow key={s} status={s} count={data.byStatus[s]} max={maxStatus} />
           ))}
         </ul>
         <div className="my-2 border-t border-dashed border-aura-line-strong" role="separator" />
-        <ul>
+        <ul data-reveal="off">
           <FunnelRow status={lostStatus} count={data.byStatus[lostStatus]} max={maxStatus} muted />
         </ul>
       </Panel>
 
       <Panel title="Po izvoru" className="lg:col-span-4">
-        <ul className="flex flex-col gap-0.5">
+        <ul data-reveal="off" className="flex flex-col gap-0.5">
           {LEAD_SOURCES.map((s) => {
             const n = data.bySource[s];
             return (
-              <li key={s}>
+              <li key={s} data-live-row="">
                 <Link href={`/admin/lidovi?source=${s}`} className={cn(rowLink, "justify-between")}>
                   <span className="min-w-0 truncate text-aura-sm text-aura-ink">{SOURCE_LABEL[s]}</span>
-                  <span className="num shrink-0 text-aura-sm text-aura-ink">
+                  <span data-reveal="off" className="num shrink-0 text-aura-sm text-aura-ink">
                     <span className="font-semibold">{n}</span>
                     <span className="ml-2 text-aura-xs text-aura-ink-muted">{Math.round((n / sourceTotal) * 100)}%</span>
                   </span>
@@ -183,7 +192,7 @@ function Content({ data, now }: { data: Summary; now: number }) {
         {data.overdue.length === 0 ? (
           <p className="py-4 text-aura-sm text-aura-ink-muted">Nema zakasnelih follow-up-a.</p>
         ) : (
-          <ul className="flex flex-col gap-0.5">
+          <ul data-reveal="off" className="flex flex-col gap-0.5">
             {data.overdue.map((l) => (
               <LeadRow key={l._id} lead={l} when={l.nextFollowUpAt === null ? "" : formatRelative(l.nextFollowUpAt, now)} danger />
             ))}
@@ -194,7 +203,7 @@ function Content({ data, now }: { data: Summary; now: number }) {
         {data.upcoming.length === 0 ? (
           <p className="text-aura-sm text-aura-ink-muted">Ništa zakazano.</p>
         ) : (
-          <ul className="flex flex-col gap-0.5">
+          <ul data-reveal="off" className="flex flex-col gap-0.5">
             {data.upcoming.map((l) => (
               <LeadRow key={l._id} lead={l} when={l.nextFollowUpAt === null ? "" : formatRelative(l.nextFollowUpAt, now)} />
             ))}
@@ -204,9 +213,9 @@ function Content({ data, now }: { data: Summary; now: number }) {
 
       <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
         <Panel title="Najnoviji lidovi">
-          <ul className="flex flex-col gap-0.5">
+          <ul data-reveal="off" className="flex flex-col gap-0.5">
             {data.latest.map((l) => (
-              <li key={l._id}>
+              <li key={l._id} data-live-row="">
                 <Link href={`/admin/lidovi/${l._id}`} className={cn(rowLink, "flex-wrap justify-between gap-y-1")}>
                   <span className="min-w-0 flex-1 basis-40">
                     <span className="block truncate text-aura-sm font-medium text-aura-ink">{l.name}</span>
@@ -226,18 +235,22 @@ function Content({ data, now }: { data: Summary; now: number }) {
           {data.topUnits.length === 0 ? (
             <p className="py-2 text-aura-sm text-aura-ink-muted">Još nijedan lid nije vezan za stan.</p>
           ) : (
-            <ul className="flex flex-col gap-0.5">
-              {data.topUnits.map((u) => (
-                <li key={u.unitId}>
-                  <Link href={`/admin/lidovi?unitId=${encodeURIComponent(u.unitId)}`} className={cn(rowLink, "justify-between")}>
-                    <span className="min-w-0 truncate text-aura-sm text-aura-ink">
-                      <span className="num font-semibold">{u.unitId}</span>
-                      <span className="ml-2 text-aura-ink-muted">{unitSummary(u.unitId)}</span>
-                    </span>
-                    <span className="num shrink-0 text-aura-sm font-semibold text-aura-ink">{u.count}</span>
-                  </Link>
-                </li>
-              ))}
+            <ul data-reveal="off" className="flex flex-col gap-0.5">
+              {data.topUnits.map((u) => {
+                const unit = unitsById.get(u.unitId);
+                return (
+                  <li key={u.unitId} data-live-row="">
+                    <Link href={`/admin/lidovi?unitId=${encodeURIComponent(u.unitId)}`} className={cn(rowLink, "justify-between")}>
+                      {unit ? (
+                        <UnitSummary unit={unit} locale="sr" variant="admin" className="min-w-0 flex-1" />
+                      ) : (
+                        <span className="min-w-0 truncate text-aura-sm text-aura-ink">{unitSummary(u.unitId)}</span>
+                      )}
+                      <span className="num shrink-0 text-aura-sm font-semibold text-aura-ink">{u.count}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </Panel>
@@ -254,7 +267,7 @@ function Content({ data, now }: { data: Summary; now: number }) {
 
 function FunnelRow({ status, count, max, muted }: { status: LeadStatus; count: number; max: number; muted?: boolean }) {
   return (
-    <li>
+    <li data-live-row="">
       <Link href={`/admin/lidovi?status=${status}`} className={cn(rowLink, "gap-3")}>
         <span className="w-32 shrink-0 truncate text-aura-sm text-aura-ink sm:w-40">{STATUS_LABEL[status]}</span>
         <span className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-aura-surface-2" aria-hidden="true">
@@ -271,7 +284,7 @@ function FunnelRow({ status, count, max, muted }: { status: LeadStatus; count: n
 
 function LeadRow({ lead, when, danger }: { lead: LeadSummary; when: string; danger?: boolean }) {
   return (
-    <li>
+    <li data-live-row="">
       <Link href={`/admin/lidovi/${lead._id}`} className={cn(rowLink, "flex-wrap justify-between gap-y-1")}>
         <span className="min-w-0 flex-1 basis-40 truncate text-aura-sm font-medium text-aura-ink">{lead.name}</span>
         <span className="flex shrink-0 items-center gap-3">

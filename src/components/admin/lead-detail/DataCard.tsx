@@ -15,10 +15,20 @@ import {
   type Temperature,
 } from "@/lib/admin/labels";
 import { adminBtn, adminCard, adminInput, adminSelect, adminTextarea, Chip, Field, adminCheckbox } from "../ui";
+import { Panel } from "../motion";
+import { UnitSummary } from "@/components/sites/auravozdovac/viewer/UnitSummary";
+import { unitsById } from "@/lib/aura/units";
 import { UnitPicker, unitSummary } from "../UnitPicker";
 import type { AdminOption } from "./types";
 
 const MAX_TAGS = 20;
+
+/** A lead's apartment: rooms | area and price lead, code and status follow (unknown ids stay plain text). */
+function AdminUnit({ id }: { id: string }) {
+  const unit = unitsById.get(id);
+  if (!unit) return <span className="num">{unitSummary(id)}</span>;
+  return <UnitSummary unit={unit} locale="sr" variant="admin" className="max-w-md" />;
+}
 
 type Draft = {
   name: string;
@@ -222,9 +232,9 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
 
   if (!draft) {
     return (
-      <section className={`${adminCard} p-4`}>
+      <Panel className={`${adminCard} p-4`}>
         {header}
-        <dl className="divide-y divide-aura-line">
+        <dl data-reveal="off" className="divide-y divide-aura-line">
           <Row label="Ime">{lead.name}</Row>
           <Row label="Email">{lead.email ?? dash}</Row>
           <Row label="Telefon">{lead.phone ?? dash}</Row>
@@ -234,10 +244,10 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
           <Row label="Budžet">{budget ? <span className="num">{budget}</span> : dash}</Row>
           <Row label="Stanovi">
             {lead.unitIds.length ? (
-              <ul className="flex flex-col gap-1">
+              <ul data-reveal="off" className="flex flex-col gap-2">
                 {lead.unitIds.map((u) => (
-                  <li key={u} className="num">
-                    {unitSummary(u)}
+                  <li key={u}>
+                    <AdminUnit id={u} />
                   </li>
                 ))}
               </ul>
@@ -262,12 +272,12 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
           <Row label="Marketing saglasnost">{lead.consentMarketing ? "Da" : "Ne"}</Row>
           {readOnly}
         </dl>
-      </section>
+      </Panel>
     );
   }
 
   return (
-    <section className={`${adminCard} p-4`}>
+    <Panel className={`${adminCard} p-4`}>
       {header}
       <form onSubmit={save} className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -319,10 +329,10 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
         <Field label="Stanovi" htmlFor={`${uid}-units`}>
           <UnitPicker id={`${uid}-units`} value={draft.unitIds} onChange={(v) => set("unitIds", v)} />
           {draft.unitIds.length ? (
-            <ul className="flex flex-col gap-0.5 text-aura-xs text-aura-ink-muted">
+            <ul data-reveal="off" className="flex flex-col gap-1.5">
               {draft.unitIds.map((u) => (
-                <li key={u} className="num">
-                  {unitSummary(u)}
+                <li key={u}>
+                  <AdminUnit id={u} />
                 </li>
               ))}
             </ul>
@@ -335,9 +345,9 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
           <input type="checkbox" className={adminCheckbox} checked={draft.consentMarketing} onChange={(e) => set("consentMarketing", e.target.checked)} />
           Marketing saglasnost
         </label>
-        <dl className="divide-y divide-aura-line border-t border-aura-line">{readOnly}</dl>
+        <dl data-reveal="off" className="divide-y divide-aura-line border-t border-aura-line">{readOnly}</dl>
         {error ? (
-          <p role="alert" className="text-aura-sm text-aura-danger">
+          <p role="alert" aria-live="assertive" className="text-aura-sm text-aura-danger">
             {error}
           </p>
         ) : null}
@@ -350,6 +360,6 @@ export function DataCard({ lead, admins }: { lead: Lead; admins: AdminOption[] }
           </button>
         </div>
       </form>
-    </section>
+    </Panel>
   );
 }

@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useViewer } from "./ViewerContext";
-import { RoomSwatch, StatusSwatch } from "./swatches";
-import { formatArea, formatPrice, isSoldLike, type Unit } from "@/lib/aura/units";
-import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
+import { UnitSummary, unitSummaryLabel } from "./UnitSummary";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { UI_MOTION } from "@/lib/aura/motion";
+import type { Unit } from "@/lib/aura/units";
+import { floorText } from "@/lib/aura/viewer-dictionary";
 import { cn } from "@/lib/utils";
 
 type SortKey = "floor" | "area" | "price";
@@ -19,17 +21,42 @@ function compare(key: SortKey): (a: Unit, b: Unit) => number {
     (a.priceEur ?? Number.POSITIVE_INFINITY) - (b.priceEur ?? Number.POSITIVE_INFINITY) || byId(a, b);
 }
 
-const GRID = "grid grid-cols-[4.75rem_minmax(0,1fr)_4rem_4.5rem] gap-x-2";
+/** Desktop list rows are one two-line UnitSummary: facts + code on the left, price + status on the right. */
+const HEAD = "flex items-baseline justify-between gap-3";
 
 export function UnitList() {
   const {
     t, locale, units, matches, matchCount, resetFilters, selectedId, selectUnit,
-    hoveredId, hoverSource, hoverUnit, reducedMotion, isDesktop,
+    hoveredId, hoverSource, hoverUnit, reducedMotion, isDesktop, floorSheet, openFloor,
   } = useViewer();
   const [sort, setSort] = useState<SortKey>("floor");
   const rows = useRef(new Map<string, HTMLButtonElement>());
+  const scopeRef = useRef<HTMLDivElement>(null);
+  const seenIds = useRef<Set<string> | null>(null);
 
-  const list = useMemo(() => units.filter(matches).sort(compare(sort)), [units, matches, sort]);
+  // Desktop only: a floor picked on the building narrows the list (the filters still apply).
+  const floorFilter = isDesktop ? floorSheet : null;
+  const list = useMemo(
+    () => units.filter((u) => matches(u) && (floorFilter === null || u.floor === floorFilter)).sort(compare(sort)),
+    [units, matches, sort, floorFilter],
+  );
+  const listKey = list.map((u) => u.id).join("|");
+
+  // Rows that appear after a filter change fade in (150ms); rows that stay are never touched.
+  useGSAP(
+    () => {
+      const root = scopeRef.current;
+      const prev = seenIds.current;
+      seenIds.current = new Set(list.map((u) => u.id));
+      if (!root || !prev || reducedMotion) return;
+      const fresh = Array.from(root.querySelectorAll<HTMLElement>("[data-row-id]")).filter(
+        (el) => !prev.has(el.dataset.rowId ?? ""),
+      );
+      if (fresh.length === 0) return;
+      gsap.fromTo(fresh, { opacity: 0 }, { opacity: 1, ...UI_MOTION.rowFade, clearProps: "opacity" });
+    },
+    { dependencies: [listKey, reducedMotion], scope: scopeRef },
+  );
 
   useEffect(() => {
     if (hoverSource !== "stage" || !hoveredId) return;
@@ -47,7 +74,7 @@ export function UnitList() {
 
   if (!isDesktop) {
     return (
-      <div className="flex flex-col gap-4 px-4 pb-6">
+      <div ref={scopeRef} className="flex flex-col gap-4 px-4 pb-6">
         <div>
           <span id="aura-sort-label" className="mb-2 block text-aura-label text-aura-ink-muted">
             {t.list.sort}
@@ -89,38 +116,20 @@ export function UnitList() {
           <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
             {list.map((u) => {
               const sel = selectedId === u.id;
-              const dim = isSoldLike(u.status);
               return (
-                <li key={u.id}>
+                <li key={u.id} data-row-id={u.id}>
                   <button
                     type="button"
                     aria-pressed={sel}
+                    aria-label={unitSummaryLabel(u, locale)}
                     onClick={() => selectUnit(u.id)}
                     style={sel ? { boxShadow: "inset 0 0 0 2px var(--aura-accent)" } : undefined}
                     className={cn(
-                      "flex min-h-[72px] w-full items-center gap-3 rounded-aura-control px-4 py-3 text-left active:scale-[0.97]",
+                      "flex min-h-[72px] w-full items-center rounded-aura-control px-3.5 py-3 text-left active:scale-[0.97]",
                       sel ? "bg-aura-raised" : "bg-aura-surface",
-                      dim ? "text-aura-ink-muted" : "text-aura-ink",
                     )}
                   >
-                    <RoomSwatch rooms={u.rooms} size={16} />
-                    <span className="min-w-0 flex-1">
-                      <span className="num block text-aura-lead font-semibold">{u.id}</span>
-                      <span className="block text-aura-md text-aura-ink-muted">
-                        {floorText(t, u.floor)}, {roomsText(t, u.rooms)}, <span className="num">{formatArea(u.areaTotal, locale)}</span>
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 flex-col items-end gap-0.5 text-right">
-                      <span className="flex items-center gap-2 text-aura-md">
-                        <StatusSwatch status={u.status} size={16} />
-                        {t.status[u.status]}
-                      </span>
-                      {!dim && (
-                        <span className="num text-aura-body font-semibold">
-                          {u.priceEur === null ? t.unit.priceOnRequest : formatPrice(u.priceEur, locale)}
-                        </span>
-                      )}
-                    </span>
+                    <UnitSummary unit={u} locale={locale} variant="row" className="w-full" />
                   </button>
                 </li>
               );
@@ -132,7 +141,7 @@ export function UnitList() {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div ref={scopeRef} className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center gap-2 px-3 py-2">
         <span id="aura-sort-label" className="text-aura-sm text-aura-ink-muted">
           {t.list.sort}
@@ -155,7 +164,22 @@ export function UnitList() {
         </div>
       </div>
 
-      {matchCount === 0 ? (
+      {floorFilter !== null && (
+        <div className="flex flex-wrap items-center gap-2 px-3 pb-2">
+          <span className="inline-flex min-h-8 items-center rounded-aura-control border border-aura-line-strong bg-aura-surface-2 px-3 text-aura-sm text-aura-ink">
+            {t.floorFilter.label.replace("{floor}", floorText(t, floorFilter))}
+          </span>
+          <button
+            type="button"
+            onClick={() => openFloor(null)}
+            className="min-h-8 rounded-aura-control px-2 text-aura-sm text-aura-ink underline underline-offset-4 hover:bg-aura-surface-2"
+          >
+            {t.floorFilter.clear}
+          </button>
+        </div>
+      )}
+
+      {matchCount === 0 || list.length === 0 ? (
         <div className="flex flex-col items-start gap-3 px-4 py-6">
           <p className="text-aura-md text-aura-ink">{t.filters.none}</p>
           <button
@@ -168,23 +192,20 @@ export function UnitList() {
         </div>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
-          {isDesktop && (
-            <div className={cn(GRID, "sticky top-0 z-10 border-y border-aura-line bg-aura-surface px-4 py-1.5 text-aura-xs text-aura-ink-muted")}>
-              <span>{t.list.colUnit}</span>
-              <span>{t.list.colFloor}</span>
-              <span>{t.list.colRooms}</span>
-              <span className="text-right">{t.list.colArea}</span>
-              <span className="sr-only">{t.list.colStatus}</span>
-              <span className="sr-only">{t.list.colPrice}</span>
-            </div>
-          )}
+          <div className={cn(HEAD, "sticky top-0 z-10 border-y border-aura-line bg-aura-surface px-4 py-1.5 text-aura-xs text-aura-ink-muted")}>
+            <span>
+              {t.list.colRooms}, {t.list.colArea}
+            </span>
+            <span>
+              {t.list.colPrice}
+            </span>
+          </div>
           <ul role="list" className="m-0 list-none p-0">
             {list.map((u) => {
               const sel = selectedId === u.id;
               const hov = hoveredId === u.id;
-              const dim = isSoldLike(u.status);
               return (
-                <li key={u.id} className="border-b border-aura-line">
+                <li key={u.id} data-row-id={u.id} className="border-b border-aura-line">
                   <button
                     type="button"
                     ref={(el) => {
@@ -192,6 +213,7 @@ export function UnitList() {
                       else rows.current.delete(u.id);
                     }}
                     aria-pressed={sel}
+                    aria-label={unitSummaryLabel(u, locale)}
                     onClick={() => selectUnit(u.id)}
                     onPointerEnter={() => hoverUnit(u.id, "list")}
                     onPointerLeave={() => hoverUnit(null)}
@@ -199,26 +221,11 @@ export function UnitList() {
                     onBlur={() => hoverUnit(null)}
                     style={sel ? { boxShadow: "inset 0 0 0 2px var(--aura-accent)" } : undefined}
                     className={cn(
-                      GRID,
-                      "min-h-14 w-full items-center px-4 py-2.5 text-left text-aura-sm tabular-nums transition-[opacity] active:bg-aura-raised",
+                      "flex min-h-14 w-full items-center px-4 py-2.5 text-left transition-[background-color] active:bg-aura-raised",
                       sel ? "bg-aura-raised" : hov ? "bg-aura-surface-2" : "hover:bg-aura-surface-2",
-                      dim ? "text-aura-ink-faint" : "text-aura-ink",
                     )}
                   >
-                    <span className="flex items-center gap-1.5 font-semibold">
-                      <RoomSwatch rooms={u.rooms} size={12} />
-                      {u.id}
-                    </span>
-                    <span>{floorText(t, u.floor)}</span>
-                    <span>{roomsText(t, u.rooms)}</span>
-                    <span className="text-right">{formatArea(u.areaTotal, locale)}</span>
-                    <span className="col-start-2 mt-1 flex items-center gap-1.5">
-                      <StatusSwatch status={u.status} size={12} />
-                      {t.status[u.status]}
-                    </span>
-                    <span className="col-span-2 col-start-3 mt-1 text-right">
-                      {dim ? "—" : u.priceEur === null ? t.unit.priceOnRequest : formatPrice(u.priceEur, locale)}
-                    </span>
+                    <UnitSummary unit={u} locale={locale} variant="compact" className="w-full" />
                   </button>
                 </li>
               );

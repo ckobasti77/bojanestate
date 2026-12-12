@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { gsap, useGSAP } from "@/lib/aura/gsap";
+import { useWordReplay } from "@/hooks/useWordReplay";
 import { FileText, X, ZoomIn } from "lucide-react";
-import { formatArea, formatPrice, isSoldLike, unitsById, type Unit } from "@/lib/aura/units";
-import { floorText, roomsText } from "@/lib/aura/viewer-dictionary";
+import { formatArea, isSoldLike, unitsById, type Unit } from "@/lib/aura/units";
+import { floorText } from "@/lib/aura/viewer-dictionary";
 import { useViewer } from "./ViewerContext";
-import { RoomSwatch, StatusSwatch } from "./swatches";
+import { UnitSummary } from "./UnitSummary";
 import { UnitSheetMobile } from "./UnitSheetMobile";
 
 const primaryButton =
@@ -32,6 +32,7 @@ function UnitPanelDesktop() {
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const wasOpenRef = useRef(false);
   const lastIdRef = useRef<string | null>(null);
@@ -78,6 +79,9 @@ function UnitPanelDesktop() {
     },
     { dependencies: [open, reducedMotion], scope: rootRef },
   );
+
+  /* ── header words replay when a unit opens or changes (the dialog-like panel is skipped by the global pass) ── */
+  useWordReplay(headerRef, { active: open, deps: [selectedId], preset: "auto" });
 
   /* ── content swap: cross-fade the body, reset scroll ── */
   useEffect(() => {
@@ -180,27 +184,12 @@ function UnitPanelDesktop() {
         ref={bodyRef}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-5"
       >
-        {/* 1. Heading */}
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          className="num pr-12 font-aura-display text-aura-4xl leading-tight text-aura-ink outline-none"
-        >
-          {unit.id}
-        </h2>
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-aura-md text-aura-ink-muted">
-          <span className="inline-flex items-center gap-2">
-            <RoomSwatch rooms={unit.rooms} />
-            <span className="tabular-nums">{roomsText(t, unit.rooms)}</span>
-          </span>
-          <span className="tabular-nums">{floorText(t, unit.floor)}</span>
-          <span className="inline-flex items-center gap-2 text-aura-ink">
-            <StatusSwatch status={unit.status} />
-            <span>{t.status[unit.status]}</span>
-          </span>
+        {/* 1. Heading: rooms | area and price lead; the unit code and status are the dimmer lines */}
+        <div ref={headerRef} className="pr-11">
+          <UnitSummary unit={unit} locale={locale} variant="header" heading headingRef={headingRef} />
         </div>
 
-        {/* 2. Price */}
+        {/* 2. Notes: sold / reserved + parking (the price is in the heading) */}
         <div className="mt-5 rounded-aura-control border border-aura-line bg-aura-surface/60 p-4">
           {sold ? (
             <p className="text-aura-md text-aura-ink-muted">
@@ -208,17 +197,7 @@ function UnitPanelDesktop() {
             </p>
           ) : (
             <>
-              {unit.priceEur !== null ? (
-                <p className="flex flex-wrap items-baseline gap-x-2">
-                  <span className="num text-aura-2xl font-semibold text-aura-ink">
-                    {formatPrice(unit.priceEur, locale)}
-                  </span>
-                  <span className="text-aura-sm text-aura-ink-muted">{t.unit.vat}</span>
-                </p>
-              ) : (
-                <p className="text-aura-lg font-semibold text-aura-ink">{t.unit.priceOnRequest}</p>
-              )}
-              <p className="mt-2 text-aura-sm text-aura-ink-muted">
+              <p className="text-aura-sm text-aura-ink-muted">
                 {t.unit.parking}: {t.unit.parkingOnRequest}
               </p>
               {unit.status === "reserved" && (

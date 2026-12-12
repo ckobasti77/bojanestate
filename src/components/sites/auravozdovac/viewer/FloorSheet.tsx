@@ -2,20 +2,11 @@
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import {
-  FLOORS,
-  floorUnitsBySide,
-  formatArea,
-  formatPrice,
-  isSoldLike,
-  sidesById,
-  unitsOnSideFloor,
-  type Unit,
-} from "@/lib/aura/units";
-import { floorText, roomsText, unitsText } from "@/lib/aura/viewer-dictionary";
+import { FLOORS, floorUnitsBySide, sidesById, unitsOnSideFloor, type Unit } from "@/lib/aura/units";
+import { floorText, unitsText } from "@/lib/aura/viewer-dictionary";
 import { cn } from "@/lib/utils";
 import { MobileSheet } from "./MobileSheet";
-import { RoomSwatch, StatusSwatch } from "./swatches";
+import { UnitSummary, unitSummaryLabel } from "./UnitSummary";
 import { useViewer } from "./ViewerContext";
 
 /** Bottom sheet (docked right in phone landscape) listing the apartments of one floor. */
@@ -109,34 +100,19 @@ function FloorStepper({ floor, onGo }: { floor: number; onGo: (floor: number) =>
 }
 
 function UnitRow({ unit: u, dim, onSelect }: { unit: Unit; dim: boolean; onSelect: () => void }) {
-  const { t, locale } = useViewer();
-  const sold = isSoldLike(u.status);
-  const facts = [roomsText(t, u.rooms), formatArea(u.areaTotal, locale)].join(", ");
-  const status = t.status[u.status];
-  const price = sold ? null : u.priceEur === null ? t.unit.priceOnRequest : `${formatPrice(u.priceEur, locale)} ${t.unit.vat}`;
+  const { locale } = useViewer();
 
   return (
     <button
       type="button"
       onClick={onSelect}
-      aria-label={[u.id, facts, status, price].filter(Boolean).join(", ")}
+      aria-label={unitSummaryLabel(u, locale)}
       className={cn(
-        "flex min-h-16 w-full items-center gap-3 rounded-aura-control bg-aura-surface-2 px-4 py-3 text-left transition-[transform,opacity] duration-150 active:scale-[0.97]",
+        "flex min-h-16 w-full items-center rounded-aura-control bg-aura-surface-2 px-3.5 py-3 text-left transition-[transform,opacity] duration-150 active:scale-[0.97]",
         dim && "opacity-60",
       )}
     >
-      <RoomSwatch rooms={u.rooms} size={16} />
-      <span className="min-w-0 flex-1">
-        <span className="num block text-aura-lead font-semibold text-aura-ink">{u.id}</span>
-        <span className="num block text-aura-md text-aura-ink-muted">{facts}</span>
-      </span>
-      <span className="flex shrink-0 flex-col items-end text-right">
-        <span className={cn("inline-flex items-center gap-2 text-aura-md", sold ? "text-aura-ink-muted" : "text-aura-ink")}>
-          <StatusSwatch status={u.status} size={16} />
-          {status}
-        </span>
-        {price && <span className="num text-aura-md text-aura-ink-muted">{price}</span>}
-      </span>
+      <UnitSummary unit={u} locale={locale} variant="row" className="w-full" />
     </button>
   );
 }
